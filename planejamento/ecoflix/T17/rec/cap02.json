@@ -1,6 +1,6 @@
 {
  "name": "t17-cap02",
- "title": "T17 · Cap. 2 · Veículo e motorista (narração 68,7 s ESTIMADA; marcas L1..L9 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T09:30:00-03:00)",
+ "title": "T17 · Cap. 2 · Veículo e motorista (narração 57,5 s; marcas L1..L9 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T09:30:00-03:00)",
  "seed": "t17-cap02",
  "pace": 0.5,
  "cps": 9,
@@ -128,7 +128,7 @@
     "exact": true,
     "within": "[aria-label='Navegação da seção']"
    },
-   "at": 5.22,
+   "at": 3.4,
    "label": "aba Frota"
   },
   {
@@ -141,7 +141,7 @@
    "target": {
     "selector": "main button:has-text('FKD2E41'):not([aria-label])"
    },
-   "at": 6.08,
+   "at": 4.38,
    "label": "FKD2E41 (Caminhão truck) na lista"
   },
   {
@@ -151,7 +151,7 @@
     "exact": true
    },
    "seconds": 0.6,
-   "at": 10.88,
+   "at": 9.12,
    "label": "mesma frota da pesagem",
    "optional": true,
    "timeout": 4
@@ -159,7 +159,7 @@
   {
    "do": "mark",
    "name": "L2",
-   "at": 12.32
+   "at": 9.68
   },
   {
    "do": "hover",
@@ -169,7 +169,7 @@
     "within": "main section"
    },
    "seconds": 0.4,
-   "at": 14.65,
+   "at": 11.28,
    "label": "painel: Dados de transporte",
    "optional": true,
    "timeout": 4
@@ -182,7 +182,7 @@
     "exact": true,
     "within": "main"
    },
-   "at": 17.59,
+   "at": 13.58,
    "label": "Editar o FKD2E41"
   },
   {
@@ -193,12 +193,12 @@
   {
    "do": "mark",
    "name": "L3",
-   "at": 19.05
+   "at": 14.88
   },
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}const se=document.scrollingElement;return se&&se.scrollHeight>se.clientHeight+4?se:null};const el=[...document.querySelectorAll(\"[role=dialog] *\")].find(e=>e.children.length===0&&e.offsetParent!==null&&e.textContent.trim()===\"Dados de transporte (MDF-e / NF-e)\");if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';const dy=Math.round(el.getBoundingClientRect().top-110);if(Math.abs(dy)<3)return 'ok';const y0=c.scrollTop,t0=performance.now();await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/900),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTo({top:y0+dy*e,behavior:'instant'});p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 19.19,
+   "at": 15.18,
    "label": "janela desce até Dados de transporte"
   },
   {
@@ -206,13 +206,13 @@
    "target": {
     "selector": "#veiculo-uf"
    },
-   "at": 19.79,
+   "at": 15.22,
    "label": "UF de licenciamento: SP (abre)"
   },
   {
    "do": "press",
    "key": "S",
-   "at": 20.79,
+   "at": 16.16,
    "label": "UF de licenciamento: SP"
   },
   {
@@ -229,7 +229,7 @@
    "target": {
     "selector": "#veiculo-categoria"
    },
-   "at": 21.15,
+   "at": 16.64,
    "label": "Tipo: Veículo único (abre)"
   },
   {
@@ -238,7 +238,7 @@
     "role": "option",
     "name": "Veículo único"
    },
-   "at": 22.95,
+   "at": 18.12,
    "label": "Tipo: Veículo único"
   },
   {
@@ -246,7 +246,7 @@
    "target": {
     "selector": "#veiculo-rodado"
    },
-   "at": 24.57,
+   "at": 19.6,
    "label": "Tipo de rodado: Truck (abre)"
   },
   {
@@ -256,7 +256,7 @@
     "name": "Truck",
     "exact": true
    },
-   "at": 25.55,
+   "at": 20.54,
    "label": "Tipo de rodado: Truck"
   },
   {
@@ -264,7 +264,7 @@
    "target": {
     "selector": "#veiculo-carroceria"
    },
-   "at": 26.31,
+   "at": 21.04,
    "label": "Tipo de carroceria: Aberta (abre)"
   },
   {
@@ -274,13 +274,13 @@
     "name": "Aberta",
     "exact": true
    },
-   "at": 27.6,
+   "at": 22.3,
    "label": "Tipo de carroceria: Aberta"
   },
   {
    "do": "mark",
    "name": "L4",
-   "at": 28.66
+   "at": 23.24
   },
   {
    "do": "hover",
@@ -288,7 +288,7 @@
     "selector": "#veiculo-tara"
    },
    "seconds": 0.8,
-   "at": 28.66,
+   "at": 23.24,
    "label": "Tara (kg)",
    "optional": true,
    "timeout": 4
@@ -299,7 +299,7 @@
     "selector": "#veiculo-cap-kg"
    },
    "seconds": 0.8,
-   "at": 36.6,
+   "at": 29.72,
    "label": "Capacidade (kg)",
    "optional": true,
    "timeout": 4
@@ -307,14 +307,14 @@
   {
    "do": "mark",
    "name": "L5",
-   "at": 39.56
+   "at": 31.88
   },
   {
    "do": "click",
    "target": {
     "selector": "#veiculo-cap-m3"
    },
-   "at": 39.97,
+   "at": 32.34,
    "label": "Capacidade (m³): 30 (campo)"
   },
   {
@@ -324,7 +324,7 @@
    },
    "text": "30",
    "cps": 40,
-   "at": 42.29,
+   "at": 34.59,
    "label": "Capacidade (m³): 30",
    "noClick": true
   },
@@ -335,7 +335,7 @@
     "within": "[role=dialog]"
    },
    "seconds": 0.4,
-   "at": 43.57,
+   "at": 35.34,
    "label": "ajuda: máx. 999 m³",
    "optional": true,
    "timeout": 4
@@ -343,7 +343,7 @@
   {
    "do": "mark",
    "name": "L6",
-   "at": 47.2
+   "at": 38.52
   },
   {
    "do": "click",
@@ -353,7 +353,7 @@
     "exact": true,
     "within": "[role=dialog]"
    },
-   "at": 47.2,
+   "at": 38.52,
    "label": "Salvar o veículo"
   },
   {
@@ -369,7 +369,7 @@
     "within": "main section"
    },
    "seconds": 0.6,
-   "at": 49.02,
+   "at": 39.9,
    "label": "painel: Dados de transporte preenchido",
    "optional": true,
    "timeout": 4
@@ -377,7 +377,7 @@
   {
    "do": "mark",
    "name": "L7",
-   "at": 51.34
+   "at": 41.56
   },
   {
    "do": "click",
@@ -386,7 +386,7 @@
     "name": "Motoristas",
     "exact": true
    },
-   "at": 51.35,
+   "at": 41.56,
    "label": "aba Motoristas"
   },
   {
@@ -395,7 +395,7 @@
     "selector": "main section[aria-label='Detalhes de Edson Moura'] h2"
    },
    "seconds": 0.4,
-   "at": 52.53,
+   "at": 42.68,
    "label": "Edson Moura (já na lista)",
    "optional": true,
    "timeout": 4
@@ -406,7 +406,7 @@
     "selector": "main section[aria-label='Detalhes de Edson Moura'] button",
     "hasText": "Editar"
    },
-   "at": 55.4,
+   "at": 45.22,
    "label": "Editar o Edson"
   },
   {
@@ -417,20 +417,20 @@
   {
    "do": "mark",
    "name": "L8",
-   "at": 56.85
+   "at": 46.36
   },
   {
    "do": "click",
    "target": {
     "selector": "#motorista-doc"
    },
-   "at": 57.6,
+   "at": 47.02,
    "label": "CPF (campo)"
   },
   {
    "do": "eval",
    "js": "(()=>{const el=document.querySelector(\"#motorista-doc\");if(!el)return 'SEM ALVO';el.focus();el.select&&el.select();document.execCommand('insertText',false,\"31847265090\");return 'colado: '+el.value.slice(0,60)})()",
-   "at": 58.55,
+   "at": 47.97,
    "label": "CPF: 318.472.650-90"
   },
   {
@@ -438,13 +438,13 @@
    "target": {
     "selector": "#motorista-cnh"
    },
-   "at": 59.31,
+   "at": 48.66,
    "label": "CNH (campo)"
   },
   {
    "do": "eval",
    "js": "(()=>{const el=document.querySelector(\"#motorista-cnh\");if(!el)return 'SEM ALVO';el.focus();el.select&&el.select();document.execCommand('insertText',false,\"04728193604\");return 'colado: '+el.value.slice(0,60)})()",
-   "at": 60.1,
+   "at": 49.24,
    "label": "CNH: 04728193604"
   },
   {
@@ -452,7 +452,7 @@
    "target": {
     "selector": "#motorista-cnh-cat"
    },
-   "at": 61.92,
+   "at": 51.14,
    "label": "Categoria: C (abre)"
   },
   {
@@ -462,7 +462,7 @@
     "name": "C",
     "exact": true
    },
-   "at": 62.6,
+   "at": 52.34,
    "label": "Categoria: C"
   },
   {
@@ -470,7 +470,7 @@
    "target": {
     "selector": "[role=dialog] label[for='motorista-cnh-val']"
    },
-   "at": 63.16,
+   "at": 52.8,
    "label": "Validade da CNH (campo)"
   },
   {
@@ -480,14 +480,14 @@
    },
    "text": "18032029",
    "cps": 40,
-   "at": 63.86,
+   "at": 53.5,
    "label": "Validade da CNH: 18/03/2029",
    "noClick": true
   },
   {
    "do": "mark",
    "name": "L9",
-   "at": 64.87
+   "at": 54.36
   },
   {
    "do": "click",
@@ -497,7 +497,7 @@
     "exact": true,
     "within": "[role=dialog]"
    },
-   "at": 64.87,
+   "at": 54.36,
    "label": "Salvar o motorista"
   },
   {
@@ -513,7 +513,7 @@
     "within": "main section"
    },
    "seconds": 0.8,
-   "at": 66.11,
+   "at": 55.76,
    "label": "painel: Carteira de habilitação",
    "optional": true,
    "timeout": 4
@@ -526,7 +526,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 68.71
+   "at": 57.52
   }
  ]
 }

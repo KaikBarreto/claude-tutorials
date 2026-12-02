@@ -1,6 +1,6 @@
 {
  "name": "t17-cap12",
- "title": "T17 · Cap. 12 · Entrada, saída e saldo (narração 93,4 s ESTIMADA; marcas L1..L9 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T14:40:00-03:00)",
+ "title": "T17 · Cap. 12 · Entrada, saída e saldo (narração 72,7 s; marcas L1..L9 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T14:40:00-03:00)",
  "seed": "t17-cap12",
  "pace": 0.5,
  "cps": 9,
@@ -166,7 +166,7 @@
    "by": 0,
    "duration": 0.3,
    "after": 0,
-   "at": 4.72,
+   "at": 3.16,
    "label": "o cursor entra no menu recolhido: ele abre por cima da tela (1.60.45)"
   },
   {
@@ -192,7 +192,7 @@
     "exact": true,
     "within": "aside, [data-sidebar=sidebar]"
    },
-   "at": 5.72,
+   "at": 4.16,
    "label": "Relatório/Estoque Fiscal no menu (abre no Saldo atual)"
   },
   {
@@ -208,7 +208,7 @@
     "exact": true,
     "within": "[aria-label='Navegação da seção']"
    },
-   "at": 8.53,
+   "at": 6.48,
    "label": "aba NF-e"
   },
   {
@@ -222,7 +222,7 @@
     "selector": "main button[role=combobox]",
     "hasText": "Este mês"
    },
-   "at": 11.84,
+   "at": 9.18,
    "label": "período: Mês passado (abre)",
    "noScroll": true
   },
@@ -233,7 +233,7 @@
     "name": "Mês passado",
     "exact": true
    },
-   "at": 13.21,
+   "at": 10.28,
    "label": "período: Mês passado"
   },
   {
@@ -244,7 +244,7 @@
   {
    "do": "mark",
    "name": "L2",
-   "at": 15.27
+   "at": 11.92
   },
   {
    "do": "hover",
@@ -254,7 +254,7 @@
     "within": "main"
    },
    "seconds": 0.6,
-   "at": 16.54,
+   "at": 12.8,
    "label": "cartão Entrada",
    "optional": true,
    "timeout": 4
@@ -267,7 +267,7 @@
     "within": "main"
    },
    "seconds": 0.6,
-   "at": 17.68,
+   "at": 13.76,
    "label": "cartão Saída",
    "optional": true,
    "timeout": 4
@@ -275,7 +275,7 @@
   {
    "do": "mark",
    "name": "L3",
-   "at": 20.1
+   "at": 15.84
   },
   {
    "do": "hover",
@@ -285,7 +285,7 @@
     "within": "main"
    },
    "seconds": 1.4,
-   "at": 20.1,
+   "at": 15.84,
    "label": "cartão Saldo (Saída − Entrada)",
    "optional": true,
    "timeout": 4
@@ -293,7 +293,7 @@
   {
    "do": "mark",
    "name": "L4",
-   "at": 29.64
+   "at": 23.4
   },
   {
    "do": "hover",
@@ -303,7 +303,7 @@
     "within": "main"
    },
    "seconds": 1.4,
-   "at": 29.64,
+   "at": 23.4,
    "label": "cartão Pendentes + Rejeitadas",
    "optional": true,
    "timeout": 4
@@ -311,7 +311,7 @@
   {
    "do": "mark",
    "name": "L5",
-   "at": 40.54
+   "at": 32.6
   },
   {
    "do": "hover",
@@ -321,7 +321,7 @@
     "within": "main"
    },
    "seconds": 0.6,
-   "at": 40.98,
+   "at": 32.84,
    "label": "cartão Entrada (R$ 97.315,00)",
    "optional": true,
    "timeout": 4
@@ -334,7 +334,7 @@
     "within": "main"
    },
    "seconds": 1.5,
-   "at": 45.0,
+   "at": 36.2,
    "label": "zoom: 9 notas (todas emitidas pela Recicla Vale)",
    "optional": true,
    "timeout": 4
@@ -347,7 +347,7 @@
   {
    "do": "mark",
    "name": "L6",
-   "at": 59.95
+   "at": 47.5
   },
   {
    "do": "hover",
@@ -357,7 +357,7 @@
     "within": "main"
    },
    "seconds": 1.0,
-   "at": 62.2,
+   "at": 49.26,
    "label": "o cartão Entrada (as notas de fornecedor entram nele, separadas)",
    "optional": true,
    "timeout": 4
@@ -365,12 +365,12 @@
   {
    "do": "mark",
    "name": "L7",
-   "at": 67.89
+   "at": 53.26
   },
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}const se=document.scrollingElement;return se&&se.scrollHeight>se.clientHeight+4?se:null};const el=[...document.querySelectorAll(\"main *\")].filter(e=>e.offsetParent!==null&&e.textContent.trim().startsWith(\"Entrada × Saída no período\")).sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';const dy=Math.round(el.getBoundingClientRect().top-110);if(Math.abs(dy)<3)return 'ok';const y0=c.scrollTop,t0=performance.now();await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/900),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTo({top:y0+dy*e,behavior:'instant'});p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 67.89,
+   "at": 53.26,
    "label": "rola até o gráfico do mês"
   },
   {
@@ -380,7 +380,7 @@
     "within": "main"
    },
    "seconds": 0.3,
-   "at": 68.47,
+   "at": 53.66,
    "label": "Entrada × Saída no período",
    "optional": true,
    "timeout": 4
@@ -392,7 +392,7 @@
     "within": "main"
    },
    "seconds": 0.3,
-   "at": 70.9,
+   "at": 55.74,
    "label": "Distribuição por status",
    "optional": true,
    "timeout": 4
@@ -400,7 +400,7 @@
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}const se=document.scrollingElement;return se&&se.scrollHeight>se.clientHeight+4?se:null};const el=[...document.querySelectorAll(\"main *\")].filter(e=>e.offsetParent!==null&&e.textContent.trim().startsWith(\"Top Fornecedores\")).sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';const dy=Math.round(el.getBoundingClientRect().top-250);if(Math.abs(dy)<3)return 'ok';const y0=c.scrollTop,t0=performance.now();await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/700),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTo({top:y0+dy*e,behavior:'instant'});p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 71.84,
+   "at": 56.72,
    "label": "rola até os rankings"
   },
   {
@@ -410,7 +410,7 @@
     "within": "main"
    },
    "seconds": 0.3,
-   "at": 72.65,
+   "at": 57.26,
    "label": "Top Fornecedores",
    "optional": true,
    "timeout": 4
@@ -422,7 +422,7 @@
     "within": "main"
    },
    "seconds": 0.6,
-   "at": 74.09,
+   "at": 58.38,
    "label": "Top Clientes",
    "optional": true,
    "timeout": 4
@@ -430,12 +430,12 @@
   {
    "do": "mark",
    "name": "L8",
-   "at": 75.6
+   "at": 59.58
   },
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}const se=document.scrollingElement;return se&&se.scrollHeight>se.clientHeight+4?se:null};const el=document.querySelector('main h1, main h2, main table, main [role=tablist]');const c=rolagem(el);if(!c)return 'SEM ROLAGEM';const y0=c.scrollTop,t0=performance.now();if(y0<3)return 'ok';await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/600),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTo({top:y0*(1-e),behavior:'instant'});p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return 'topo'})()",
-   "at": 75.6,
+   "at": 59.58,
    "label": "volta ao topo"
   },
   {
@@ -446,7 +446,7 @@
     "exact": true,
     "within": "[aria-label='Navegação da seção']"
    },
-   "at": 76.19,
+   "at": 60.2,
    "label": "aba NFS-e (do lado)"
   },
   {
@@ -475,7 +475,7 @@
     "within": "main"
    },
    "seconds": 0.5,
-   "at": 82.56,
+   "at": 64.62,
    "label": "Serviços autorizados",
    "optional": true,
    "timeout": 4
@@ -488,7 +488,7 @@
     "within": "main"
    },
    "seconds": 0.5,
-   "at": 83.78,
+   "at": 65.58,
    "label": "ISS apurado",
    "optional": true,
    "timeout": 4
@@ -501,7 +501,7 @@
     "within": "main"
    },
    "seconds": 0.8,
-   "at": 86.05,
+   "at": 67.18,
    "label": "Retenções federais",
    "optional": true,
    "timeout": 4
@@ -514,12 +514,12 @@
   {
    "do": "mark",
    "name": "L9",
-   "at": 87.64
+   "at": 68.35
   },
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}const se=document.scrollingElement;return se&&se.scrollHeight>se.clientHeight+4?se:null};const el=[...document.querySelectorAll(\"main *\")].filter(e=>e.offsetParent!==null&&e.textContent.trim().startsWith(\"Top tomadores\")).sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';const dy=Math.round(el.getBoundingClientRect().top-250);if(Math.abs(dy)<3)return 'ok';const y0=c.scrollTop,t0=performance.now();await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/700),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTo({top:y0+dy*e,behavior:'instant'});p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 87.64,
+   "at": 68.35,
    "label": "rola até os rankings de serviço"
   },
   {
@@ -529,7 +529,7 @@
     "within": "main"
    },
    "seconds": 0.6,
-   "at": 88.98,
+   "at": 69.55,
    "label": "Top tomadores",
    "optional": true,
    "timeout": 4
@@ -541,7 +541,7 @@
     "within": "main"
    },
    "seconds": 0.8,
-   "at": 90.35,
+   "at": 70.75,
    "label": "Top serviços",
    "optional": true,
    "timeout": 4
@@ -554,7 +554,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 93.37
+   "at": 72.72
   }
  ]
 }

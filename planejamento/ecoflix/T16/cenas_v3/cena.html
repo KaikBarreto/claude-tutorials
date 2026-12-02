@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- T16 "Nota Fiscal de mercadoria (NF-e)" · ilustrações no kit v3 (perfis/ecoflix/cenas_v3/LEIA.md), fechamento de 02/12 (app 1.60.45).
+     Só as ideias que a tela do app não conta sozinha; voz real 1.60.45 ($TUT_HOME/t16/narracao, com os respiros do pausas.py).
+     Molde: T21/cenas_v3/cena.html (mesmos ajudantes). Todas no clima escuro (documento fiscal, regra, numeração: mundo dos dados).
+       cap00 · abertura    ilu00_abertura         "Oi! Neste tutorial a gente vai do certificado digital até a nota fiscal autorizada, na Recicla Vale Metais.
+                                                   A Fundição Bandeira do Vale compra cobre dela toda semana. E a carga só sai do pátio com a nota ..."
+       cap02 · assinaOrdem ilu02_assina_ordem     "É o certificado digital que assina a nota ... chega na SEFAZ." e, descendo, "Por isso o certificado é a primeira
+                                                   etapa. Depois vêm os dados da empresa, e por último os impostos." (duas estações, a câmera desce de uma à outra)
+       cap08 · cota        ilu08_cota             "Toda nota que você emite conta ... Aí é subir de nível, e vale na hora." (o que conta; a barra: âmbar, vermelho, +5, cadeado)
+       cap11 · origem      ilu11b_origem_imposto  "É assim que a nota se monta: o cenário muda só o que ele diz, o cadastro do cliente entra com a parte dele,
+                                                   e o resto vem do padrão. Se algum código parecer estranho, quem confirma é o contador."
+       cap15 · rejeitada   ilu15b_rejeitada       "Nota rejeitada não foi autorizada, então não vale como nota. E o número dela não foi usado na SEFAZ. Por isso
+                                                   não é caso de cancelar: é corrigir e mandar de novo."
+             · recusas     ilu15c_recusas         "As recusas mais comuns são quatro. ... E uma nota recusada não trava a emissão das próximas." (linhas 9 e 10)
+       cap16 · prazo       ilu16b_prazo           "O prazo normal de cancelamento é de vinte e quatro horas. ... o caminho é a nota de devolução ..."
+       cap18 · diferenca   ilu18b_diferenca       "O preço combinado ... quarenta e oito e quarenta o quilo, e a nota saiu a quarenta e sete e noventa. ... complementar ..."
+       cap19 · inutilizar  ilu13_inutilizar       "a sequência pulou dois números: a mil duzentos e quarenta e seis e a mil duzentos e quarenta e sete ... Inutilizar ..."
+     Os papéis reais (Comprovante (Notinha) do cap20 e a DANFE de demonstração v2 nos caps 20 e 24) estão em comprovante.html.
+     Ícones lucide usados: 'shield-check' 'building-2' 'percent' 'sliders-horizontal' 'user-check' 'layers' 'file-text' 'user' 'file-x' 'circle-x'
+     'hash' 'ban' 'refresh-cw' 'badge-check' 'clock' 'hourglass' 'lock' 'undo-2' 'handshake' 'file-check' 'file-plus'
+     'building' 'file-key' 'cloud-off' 'send' 'check' 'circle-alert' 'key-round' 'list-checks' 'factory' 'truck' 'landmark' 'gauge' 'briefcase'
+     'recycle' 'inbox' 'circle-arrow-up' 'plus'
+     Auditoria: auditar.cjs --aula planejamento/ecoflix/T16 --larg 1422 -->
+</head><body>
+<script type="module">
+import { pr, eo, W, ic, vis, pulso, titulo, posTitulo, GL, camera, cena, clima, lugar, htmlChip, htmlCartao, htmlFluxo, fluxo, enquadraRet, uneRet }
+  from '../../../../perfis/ecoflix/cenas_v3/motor.js';
+import { mundoEscuro } from '../../../../perfis/ecoflix/cenas_v3/fundo.js';
+import { htmlFluxoCartoes, fluxoCartoes, parte } from '../../../../perfis/ecoflix/cenas_v3/dados/fluxoCartoes.js';
+import { htmlLinhaTempo, linhaTempo } from '../../../../perfis/ecoflix/cenas_v3/dados/linhaTempo.js';
+import { htmlCadeado, cadeado } from '../../../../perfis/ecoflix/cenas_v3/dados/cadeado.js';
+
+const EE = .0112;
+// o mundo escuro: planos no eixo dado; X = posição em px do desenho (y para baixo)
+function mundo(pos = [0, 0, 0]) {
+  const EIXO = lugar(pos), E = mundoEscuro(EIXO, 0, EE), X = (html, x, y, o = {}) => E(html, x * EE, -y * EE, 0, o);
+  return { EIXO, E, X };
+}
+const cartaoP = (icone, rot, sub, cls, cw = 190) => htmlFluxoCartoes({ cartoes: [[icone, rot, sub, cls]], cw });
+const um = (p, t, T, b = 1e9) => p.e.querySelector('.cartao') ? fluxoCartoes(p.e, t, T - .4, b, { tempos: [T - .1] }) : vis(p.e, t, T - .1, b, { dy: 10 });
+const chip = (X, icone, txt, x, y, cls = '', w = 0) => X(`<div class="chip ${cls}" style="position:relative${w ? `;width:${w}px;box-sizing:border-box` : ''}">${ic(icone, 18)}${txt}</div>`, x, y);
+function fios(X, L, o = {}) {   // L = [{ pts: [a, b] }]: curva em S de a até b
+  const all = L.flatMap(l => l.pts), pad = 12, x0 = Math.min(...all.map(p => p[0])) - pad, y0 = Math.min(...all.map(p => p[1])) - pad,
+    w = Math.max(...all.map(p => p[0])) + pad - x0, h = Math.max(...all.map(p => p[1])) + pad - y0;
+  const ds = L.map(l => { const q = l.pts.map(p => [p[0] - x0, p[1] - y0]); const m = (q[0][0] + q[1][0]) / 2;
+    return `M${q[0][0]} ${q[0][1]}C${m} ${q[0][1]} ${m} ${q[1][1]} ${q[1][0]} ${q[1][1]}`; });
+  return X(htmlFluxo(w, h, ds, o), x0, y0, { anc: [0, 0], z: -40 });
+}
+const aparece = (p, t, a) => { p.e.style.opacity = eo(pr(t, a, .4)).toFixed(3); };
+const deriva = (S, k = .985, az = 0) => ({ ...S, d: S.d * k, az: S.az + az });
+const abre = (tit, t0) => { clima(1); GL.style.visibility = 'hidden'; };
+
+// =====================================================================================================================
+// cap00, linhas 0 e 1 · abertura: do certificado digital até a nota autorizada, na Recicla Vale; a Fundição compra cobre toda semana; a carga só
+// sai do pátio com a NF-e.
+function abertura() {
+  const t0 = W(0, 'oi'), tCe = W(0, 'certificado'), tAu = W(0, 'autorizada'), tRe = W(0, 'recicla'), tFu = W(1, 'fundicao'), tSe = W(1, 'semana'),
+    tCa = W(1, 'carga'), tMe = W(1, 'mercadoria'), tfim = W(1, 'mercadoria', 1, 'e') + .6;
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const r1 = X(htmlFluxoCartoes({ cartoes: [['shield-check', 'Certificado digital', 'o começo', 'n'], ['badge-check', 'Nota fiscal autorizada', 'aonde a gente chega', 'res']], cw: 300 }), 0, -120);
+  const r2 = X(htmlFluxoCartoes({ cartoes: [['building-2', 'Recicla Vale Metais', 'vende o cobre', 'n'], ['factory', 'Fundição Bandeira do Vale', 'compra toda semana', 'n']], cw: 300 }), 0, 30);
+  const cg = chip(X, 'truck', 'A carga só sai do pátio com a NF-e', 0, 150);
+  const tit = titulo('Nota Fiscal de mercadoria', 'Do certificado à nota autorizada', 'escuro');
+  const S = enquadraRet(EIXO, uneRet(r1.ret(), r2.ret(), cg.ret()), { az: -.02, max: 1.4 / EE, margem: 84 });
+  camera([[t0 - 3, S], [tFu, deriva(S, .985, .03), 'lin'], [tfim + 2.5, deriva(S, .97, -.015), 'lin']]);
+  return t => {
+    abre(); posTitulo(tit, t, t0 - .9, t0 - .45);
+    fluxoCartoes(r1.e, t, tCe - .5, 1e9, { tempos: [tCe - .1, tAu - .1] }); fluxoCartoes(r2.e, t, tRe - .5, 1e9, { tempos: [tRe - .1, tFu - .1] });
+    pulso(parte(r2.e, 1), t, tSe, .04, .8); um(cg, t, tCa); pulso(cg.e, t, tMe + .3, .04, .8);
+  };
+}
+
+// =====================================================================================================================
+// cap02, linhas 3 e 4 · duas estações. (1) o certificado assina a nota como a empresa e ela chega na SEFAZ; sem ele, nada chega. (2) a câmera
+// desce para a ordem da configuração: o certificado é a primeira etapa, depois a empresa, por último os impostos.
+function assinaOrdem() {
+  const t0 = W(3, 'e'), tCe = W(3, 'certificado'), tAs = W(3, 'assina'), tEm = W(3, 'empresa'), tSem = W(3, 'sem'), tSz = W(3, 'sefaz'),
+    tPo = W(4, 'por'), tC2 = W(4, 'certificado'), tPr = W(4, 'primeira'), tE2 = W(4, 'empresa'), tIm = W(4, 'impostos'), tfim = W(4, 'impostos', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false }); E.fundo(0, 420, { aneis: false });
+  const a = X(htmlFluxoCartoes({ cartoes: [['file-key', 'Certificado digital', 'assina como a empresa', 'n'], ['file-text', 'NF-e', 'assinada', 'n'], ['landmark', 'SEFAZ', 'recebe a nota', 'res']], cw: 230 }), 0, -40);
+  const sm = chip(X, 'circle-x', 'Sem o certificado, nada chega na SEFAZ', 0, 70, 'n');
+  const f = X(htmlFluxoCartoes({ cartoes: [['shield-check', 'Certificado digital', 'primeira etapa', 'res'], ['building-2', 'Empresa', 'os dados da empresa', 'n'], ['percent', 'Impostos', 'por último', 'n']], cw: 230 }), 0, 440);
+  const tit1 = titulo('Certificado', 'Quem assina a nota', 'escuro'), tit2 = titulo('Configuração fiscal', 'A ordem das etapas', 'escuro');
+  const S1 = enquadraRet(EIXO, uneRet(a.ret(), sm.ret()), { az: -.02, max: 1.5 / EE, margem: 84 }), S2 = enquadraRet(EIXO, f.ret(), { az: -.02, max: 1.5 / EE, margem: 84 });
+  camera([[t0 - 3, S1], [tPo - .35, deriva(S1, .985, .03), 'lin'], [tPo + 1.0, S2], [tfim + 2.5, deriva(S2, .98, -.01), 'lin']]);
+  return t => {
+    abre(); posTitulo(tit1, t, t0 - .9, t0 - .45, tPo - .4); posTitulo(tit2, t, tPo + .35, tPo + .7);
+    fluxoCartoes(a.e, t, tCe - .5, 1e9, { tempos: [tCe - .1, tAs - .1, tSz - .45] }); pulso(parte(a.e, 0), t, tEm, .04, .8); um(sm, t, tSem);
+    fluxoCartoes(f.e, t, tC2 - .5, 1e9, { tempos: [tC2 - .1, tE2 - .1, tIm - .1] }); pulso(parte(f.e, 0), t, tPr, .04, .8);
+  };
+}
+
+// =====================================================================================================================
+// cap08, linhas 2 a 5 · duas estações. (1) o que conta na cota do mês, cada um na sua palavra, e a nota cancelada que continua contando.
+// (2) a câmera desce para a barra: âmbar perto do limite, vermelho no limite, mais cinco de tolerância; depois dos cinco, o cadeado: a emissão
+// trava com o aviso e o caminho é subir de nível.
+function cota() {
+  const t0 = W(2, 'toda'), tN = [W(2, 'mercadoria'), W(2, 'servico'), W(2, 'manifesto'), W(2, 'mtr'), W(2, 'cdf'), W(2, 'recebidas')], tCa = W(3, 'cancelada'), tDe = W(3, 'devolve'),
+    tL4 = W(4, 'o'), tAm = W(4, 'ambar'), tVe = W(4, 'vermelho'), tCi = W(4, 'cinco'), tTo = W(4, 'tolerancia'), tTr = W(5, 'trava'), tAv = W(5, 'suas'), tSu = W(5, 'subir'), tfim = W(5, 'hora', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false }); E.fundo(0, 460, { aneis: false });
+  const hd = X(cartaoP('gauge', 'Cota do mês', 'toda nota que você emite conta', 'res', 300), 0, -150);
+  const IT = [['file-text', 'Nota de mercadoria'], ['briefcase', 'Nota de serviço'], ['truck', 'Manifesto de transporte'], ['recycle', 'MTR'], ['file-check', 'CDF'], ['inbox', 'Notas recebidas, depois de ativar']];
+  const CW = 370, its = IT.map(([i, r], k) => chip(X, i, r, (k % 2 ? 1 : -1) * (CW / 2 + 10), -40 + Math.floor(k / 2) * 54, k === 5 ? 'n' : '', CW));
+  const cc = chip(X, 'file-x', 'Nota cancelada continua contando', 0, 128, 'n');
+  // a barra (desenho sem texto): verde até 80 %, âmbar até o limite, o traço vermelho no limite e o trecho listrado dos +5
+  const YB = 440, BW = 760, BX = 110;
+  const barra = X(`<div style="position:relative;width:${BW + BX}px;height:34px">
+    <div style="position:absolute;left:0;top:8px;width:${BW}px;height:18px;border-radius:9px;background:rgba(255,255,255,.10)"></div>
+    <div class="g" style="position:absolute;left:0;top:8px;height:18px;width:0;border-radius:9px 0 0 9px;background:linear-gradient(90deg,#2FB271,#6CF0A8)"></div>
+    <div class="a" style="position:absolute;left:${BW * .8}px;top:8px;height:18px;width:0;background:linear-gradient(90deg,#F7C24F,#F59E0B)"></div>
+    <div class="r" style="position:absolute;left:${BW - 3}px;top:0;width:6px;height:34px;border-radius:3px;background:#EF4444;opacity:0"></div>
+    <div class="x" style="position:absolute;left:${BW + 4}px;top:8px;height:18px;width:0;border-radius:0 9px 9px 0;background:repeating-linear-gradient(45deg,rgba(245,158,11,.95) 0 8px,rgba(245,158,11,.4) 8px 16px)"></div></div>`, 0, YB);
+  const x0 = -(BW + BX) / 2, ca = chip(X, 'triangle-alert', 'Perto do limite', x0 + BW * .9 - 120, YB + 52, 'n'), cv = chip(X, 'circle-alert', 'No limite', x0 + BW, YB - 50, 'n'),
+    c5 = chip(X, 'plus', '5 documentos de tolerância', x0 + BW + 70, YB + 52, 'n');
+  const cad = X(htmlCadeado({ px: 58 }), x0 + BW + BX + 52, YB);
+  const fim = X(htmlFluxoCartoes({ cartoes: [['lock', 'Suas notas do mês acabaram', 'a emissão trava', 'a'], ['circle-arrow-up', 'Subir de nível', 'vale na hora', 'res']], cw: 280 }), 0, YB + 150);
+  const tit = titulo('Cota', 'O que conta e o limite', 'escuro');
+  const SA = enquadraRet(EIXO, uneRet(hd.ret(), ...its.map(p => p.ret()), cc.ret()), { az: -.02, max: 1.4 / EE, margem: 84 });
+  const SB = enquadraRet(EIXO, uneRet(barra.ret(), ca.ret(), cv.ret(), c5.ret(), cad.ret(), fim.ret()), { az: -.02, max: 1.4 / EE, margem: 84 });
+  camera([[t0 - 3, SA], [tL4 - .35, deriva(SA, .985, .03), 'lin'], [tL4 + 1.0, SB], [tfim + 2.5, deriva(SB, .975, -.015), 'lin']]);
+  const g = barra.e.querySelector('.g'), am = barra.e.querySelector('.a'), rv = barra.e.querySelector('.r'), xx = barra.e.querySelector('.x');
+  return t => {
+    abre(); posTitulo(tit, t, t0 - .9, t0 - .45);
+    const sai = tL4 - .45;   // a 1ª estação sai antes de a câmera descer (nada passa por baixo do título)
+    um(hd, t, t0 + .1, sai); its.forEach((c, k) => um(c, t, tN[k], sai)); um(cc, t, tCa, sai); pulso(cc.e, t, tDe, .04, .8);
+    vis(barra.e, t, tL4 + .2, 1e9, { dy: 10 });
+    g.style.width = (BW * .8 * eo(pr(t, tL4 + .5, 1.2))).toFixed(1) + 'px'; am.style.width = (BW * .2 * eo(pr(t, tAm - .1, .6))).toFixed(1) + 'px';
+    rv.style.opacity = eo(pr(t, tVe - .1, .3)).toFixed(3); xx.style.width = (BX - 6) * eo(pr(t, tCi - .1, .7)) + 'px';
+    um(ca, t, tAm); um(cv, t, tVe); um(c5, t, tTo); cadeado(cad.e, t, tTr - .2);
+    fluxoCartoes(fim.e, t, tAv - .5, 1e9, { tempos: [tAv - .1, tSu - .1] });
+  };
+}
+
+// =====================================================================================================================
+// cap11, linha 3 · de onde vem cada parte da nota: o cenário (só o que ele diz), o cadastro do cliente (a parte dele) e o padrão (o resto);
+// os três fios chegam na nota; no fim, quem confirma um código estranho é o contador.
+function origem() {
+  const t0 = W(3, 'e'), tNo = W(3, 'nota'), tCe = W(3, 'cenario'), tCa = W(3, 'cadastro'), tPa = W(3, 'padrao'), tCo = W(3, 'contador'), tfim = W(3, 'contador', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const XL = -300, XN = 290, YS = [-120, 0, 120], CW = 300;
+  const src = [['sliders-horizontal', 'Cenário', 'muda só o que ele diz'], ['user-check', 'Cadastro do cliente', 'entra com a parte dele'], ['layers', 'Padrão', 'o resto vem dele']]
+    .map(([i, r, s], k) => X(cartaoP(i, r, s, 'n', CW), XL, YS[k]));
+  const nota = X(cartaoP('file-text', 'A nota', 'monta com as três partes', 'res', 260), XN, 0);
+  const xa = XL + src[0].w / 2 + 10, xb = XN - nota.w / 2 - 10;
+  const F = fios(X, YS.map((y, i) => ({ pts: [[xa, y], [xb, (i - 1) * 14]] })));
+  const ct = chip(X, 'user', 'Código estranho? Quem confirma é o contador', 0, 222, 'n');
+  const tit = titulo('Impostos', 'Como a nota se monta', 'escuro');
+  const S = enquadraRet(EIXO, uneRet(...src.map(p => p.ret()), nota.ret(), F.ret(), ct.ret()), { az: -.02, max: 1.4 / EE });
+  camera([[t0 - 3, S], [tCa, deriva(S, .985, .03), 'lin'], [tfim + 2.5, deriva(S, .97, -.015), 'lin']]);
+  return t => {
+    abre(); posTitulo(tit, t, t0 - .9, t0 - .45);
+    um(nota, t, tNo); aparece(F, t, tCe - .5);
+    [tCe, tCa, tPa].forEach((T, i) => { um(src[i], t, T); fluxo(F.e, i, t, T + .1, .8, { luz: [T + .3, .9], fica: .55 }); });
+    pulso(parte(nota.e, 0), t, tPa + 1.0, .04, .8); um(ct, t, tCo);
+  };
+}
+
+// =====================================================================================================================
+// cap15, linha 1 · rejeitada não é cancelada: a 1252 não vale como nota e o número não foi usado; o caminho é corrigir e mandar de novo.
+// cap15, linhas 9 e 10 · as recusas mais comuns e o conserto de cada uma, mais a instabilidade da SEFAZ (outro lugar do mesmo mundo).
+function sefaz() {
+  // ---- janela 1
+  const a0 = W(1, 'nota'), aRe = W(1, 'rejeitada'), aVa = W(1, 'vale'), aNu = W(1, 'numero'), aCa = W(1, 'cancelar'), aCo = W(1, 'corrigir'), afim = W(1, 'novo', 1, 'e');
+  const A = mundo(); A.E.fundo(0, 0, { aneis: false });
+  const n = A.X(htmlCartao('file-x', 'NF-e nº 1252', 'voltou da SEFAZ', 'Rejeitada', { w: 330, h: 132, fn: 30, cls: 'a' }), 0, -128);
+  const v1 = chip(A.X, 'circle-x', 'Não vale como nota', -200, 20, 'n', 330), v2 = chip(A.X, 'hash', 'Número não usado na SEFAZ', 200, 20, 'n', 330);
+  const ca = A.X(cartaoP('ban', 'Cancelar', 'não é o caso', 'n', 260), -200, 132), co = A.X(cartaoP('refresh-cw', 'Corrigir e mandar de novo', 'o mesmo número', 'res', 260), 200, 132);
+  const titA = titulo('Rejeição', 'Rejeitada não é cancelada', 'escuro');
+  const SA = enquadraRet(A.EIXO, uneRet(n.ret(), v1.ret(), v2.ret(), ca.ret(), co.ret()), { az: -.02, max: 1.4 / EE });
+  // ---- janela 2 (o mesmo mundo, 60 m à direita)
+  const b0 = W(9, 'as'), bQu = W(9, 'quatro'), B1 = W(9, 'cnpj'), B1f = W(9, 'contador'), B2 = W(9, 'inscricao'), B2f = W(9, 'corrige'), B3 = W(9, 'ncm'), B3f = W(9, 'corrige', 2),
+    B4 = W(9, 'certificado'), B4f = W(9, 'envia'), B5 = W(10, 'instabilidade'), B5f = W(10, 'esperar'), B6 = W(10, 'trava'), bfim = W(10, 'proximas', 1, 'e');
+  const B = mundo([60, 0, 0]); B.E.fundo(0, 0, { aneis: false });
+  const LIN = [['building', 'CNPJ não habilitado', 'shield-check', 'O contador credencia na SEFAZ'], ['user', 'Inscrição estadual do cliente', 'user-check', 'Corrige no cadastro'],
+    ['hash', 'NCM que não existe', 'list-checks', 'Corrige no item e no material'], ['file-key', 'Certificado vencido ou de outro CNPJ', 'key-round', 'Envia o A1 certo'],
+    ['cloud-off', 'Instabilidade da SEFAZ', 'send', 'Espera uns minutos e envia de novo']];
+  const YL = [-192, -106, -20, 66, 152], CWB = 430;   // cw que cabe o texto mais comprido das duas colunas: as fileiras alinham
+  const rows = LIN.map(([i1, r1, i2, r2], k) => B.X(htmlFluxoCartoes({ cartoes: [[i1, r1, '', 'a'], [i2, r2, '', 'res']], cw: CWB }), 0, YL[k]));
+  const pr6 = chip(B.X, 'check', 'Uma nota recusada não trava as próximas', 0, 232, 'n');
+  const titB = titulo('Rejeição', 'As recusas mais comuns', 'escuro');
+  const SB = enquadraRet(B.EIXO, uneRet(...rows.map(p => p.ret()), pr6.ret()), { az: -.02, max: 1.3 / EE });
+  camera([[a0 - 3, SA], [aCa, deriva(SA, .985, .03), 'lin'], [afim + 2.5, deriva(SA, .97, -.015), 'lin'],
+    [b0 - 3, SB], [B3, deriva(SB, .99, .02), 'lin'], [bfim + 2.5, deriva(SB, .975, -.015), 'lin']]);
+  const TT = [[B1, B1f], [B2, B2f], [B3, B3f], [B4, B4f], [B5, B5f]];
+  return t => {
+    abre();   // as duas janelas animam sempre: os tempos são de linhas distantes, e cada grupo fica longe do outro (a câmera só vê um)
+    posTitulo(titA, t, a0 - .9, a0 - .45, afim + 2); posTitulo(titB, t, b0 - .9, b0 - .45);
+    um(n, t, a0 + .1); pulso(n.e.querySelector('.num'), t, aRe + .2, .05, .7); um(v1, t, aVa); um(v2, t, aNu); um(ca, t, aCa); um(co, t, aCo);
+    rows.forEach((r, k) => fluxoCartoes(r.e, t, TT[k][0] - .5, 1e9, { tempos: [TT[k][0] - .1, TT[k][1] - .1] })); um(pr6, t, B6);
+  };
+}
+
+// =====================================================================================================================
+// cap16, linha 3 · o prazo de cancelar: 24 horas (prazo normal), até 20 dias (fora do prazo normal), depois só a nota de devolução.
+function prazo() {
+  const t0 = W(3, 'o'), tVq = W(3, 'vinte'), tAt = W(3, 'ate'), tFo = W(3, 'fora'), tPa = W(3, 'passou'), tDe = W(3, 'devolucao'), tfim = W(3, 'pouco', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const lt = X(htmlLinhaTempo({ etapas: [['badge-check', 'Autorizada', 'a nota vale'], ['clock', '24 horas', 'prazo normal'], ['hourglass', 'Até 20 dias', 'fora do prazo normal', 'a'], ['lock', 'Depois de 20 dias', 'não cancela mais', 'n']], w: 880 }), 0, -40);
+  const dv = X(cartaoP('undo-2', 'Nota de devolução', 'o caminho depois do prazo', 'res', 300), 0, 120);
+  const tit = titulo('Cancelamento', 'O prazo para cancelar', 'escuro');
+  const S = enquadraRet(EIXO, uneRet(lt.ret(), dv.ret()), { az: -.02, max: 1.4 / EE });
+  camera([[t0 - 3, S], [tAt, deriva(S, .985, .03), 'lin'], [tfim + 2.5, deriva(S, .97, -.015), 'lin']]);
+  return t => {
+    abre(); posTitulo(tit, t, t0 - .9, t0 - .45);
+    // pendente: só entra na conta do trilho a etapa que já começou a acender (no linhaTempo.js, a etapa futura puxa o trilho até a anterior)
+    const TP = [t0 + .2, tVq - .1, tAt - .1, tPa - .1], pend = TP.filter(x => t >= x - .45).length;
+    linhaTempo(lt.e, t, t0 - .1, 1e9, { tempos: TP, pendente: pend }); um(dv, t, tDe);
+  };
+}
+
+// =====================================================================================================================
+// cap18, linha 0 · o combinado (R$ 48,40 o quilo) e a nota (R$ 47,90): valor não se corrige com carta de correção; a complementar leva só a
+// diferença (R$ 0,50 o quilo).
+function diferenca() {
+  const t0 = W(0, 'ultimo'), tPr = W(0, 'preco'), tNo = W(0, 'nota', 2), tVa = W(0, 'valor', 2), tCo = W(0, 'complementar'), tDi = W(0, 'diferenca'), tfim = W(0, 'diferenca', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const CW = 330, CX = 200;
+  const a = X(htmlCartao('handshake', 'Combinado com a Fundição', 'preço do cobre mel', 'R$ 48,40/kg', { w: CW, h: 132, fn: 32 }), -CX, -110);
+  const b = X(htmlCartao('file-check', 'NF-e nº 1250', 'saiu com', 'R$ 47,90/kg', { w: CW, h: 132, fn: 32 }), CX, -110);
+  const cc = chip(X, 'circle-alert', 'Valor não se corrige com carta de correção', 0, 18, 'n');
+  const c = X(htmlCartao('file-plus', 'Nota complementar', 'leva só a diferença', 'R$ 0,50/kg', { w: CW, h: 132, fn: 32, res: true }), 0, 132);
+  const tit = titulo('Complementar', 'Só a diferença', 'escuro');
+  const S = enquadraRet(EIXO, uneRet(a.ret(), b.ret(), cc.ret(), c.ret()), { az: -.02, max: 1.4 / EE });
+  camera([[t0 - 3, S], [tVa, deriva(S, .985, .03), 'lin'], [tfim + 2.5, deriva(S, .97, -.015), 'lin']]);
+  return t => {
+    abre(); posTitulo(tit, t, t0 - .9, t0 - .45);
+    um(a, t, tPr); um(b, t, tNo); um(cc, t, tVa); um(c, t, tCo); pulso(c.e.querySelector('.num'), t, tDi, .06, .8);
+  };
+}
+
+// =====================================================================================================================
+// cap19, linhas 0 e 1 · a sequência pulou 1246 e 1247 (ficaram em aberto na SEFAZ); 1248, 1249 e 1250 viraram nota; inutilizar tranca os dois.
+function inutilizar() {
+  const t0 = W(0, 'em'), tPu = W(0, 'pulou'), t46 = W(0, 'seis'), t47 = W(0, 'sete'), tAb = W(0, 'aberto'), tIn = W(1, 'inutilizar'), tAv = W(1, 'avisar'), tfim = W(1, 'nota', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const NUM = [1246, 1247, 1248, 1249, 1250], DX = 170, CWN = 150;
+  const vazio = 'border:2px dashed rgba(255,255,255,.28);background:transparent;box-shadow:none';
+  const cs = NUM.map((nn, k) => X(`<div class="chip ${k < 2 ? 'n' : ''}" style="position:relative;width:${CWN}px;box-sizing:border-box;justify-content:center;${k < 2 ? vazio : ''}">${ic(k < 2 ? 'hash' : 'check', 18)}${nn}</div>`, (k - 2) * DX, -40));
+  const s1 = chip(X, 'hash', 'Nunca viraram nota · em aberto na SEFAZ', -DX / 2 - 2 * DX + DX, 40, 'n'), s2 = chip(X, 'file-check', 'Viraram nota', DX, 40);
+  const cad = [0, 1].map(k => X(htmlCadeado({ px: 64 }), (k - 2) * DX, -118));
+  const iu = X(cartaoP('lock', 'Inutilizar', 'avisar a SEFAZ que não vão virar nota', 'res', 300), -DX * 1.5, 150);
+  const tit = titulo('Numeração', 'Números que ficaram em aberto', 'escuro');
+  const S = enquadraRet(EIXO, uneRet(...cs.map(p => p.ret()), s1.ret(), s2.ret(), ...cad.map(p => p.ret()), iu.ret()), { az: -.02, max: 1.4 / EE });
+  camera([[t0 - 3, S], [tAb, deriva(S, .985, .03), 'lin'], [tfim + 2.5, deriva(S, .97, -.015), 'lin']]);
+  return t => {
+    abre(); posTitulo(tit, t, t0 - .9, t0 - .45);
+    [2, 3, 4].forEach((k, i) => um(cs[k], t, t0 + .2 + i * .15)); um(s2, t, t0 + .6);
+    um(cs[0], t, t46); um(cs[1], t, t47); um(s1, t, tAb);
+    cad.forEach((c, k) => cadeado(c.e, t, tIn - .1 + k * .15)); um(iu, t, tAv);
+  };
+}
+
+const CAPS = { 0: abertura, 2: assinaOrdem, 8: cota, 11: origem, 15: sefaz, 16: prazo, 18: diferenca, 19: inutilizar };
+cena(d => CAPS[d.cap](d), { fov: 26 });
+</script></body></html>

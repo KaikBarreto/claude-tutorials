@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- T16 "Nota Fiscal de mercadoria (NF-e)" · os PAPÉIS na tela (kit v3, clima claro: papel é mundo físico). Molde: T21/cenas_v3/comprovante.html.
+     Sem redesenho: só a câmera passeia e o marca-texto verde acompanha a fala. Imagens fora do git, em $TUT_HOME/t16/edit/out/comprovantes
+     (passadas com --anexo):
+       notinha.png  o Comprovante (Notinha) REAL da NF-e 1250, que o app abre na aba nova (o robô devolve o PDF: rec/t16/t16_pdf.py ->
+                    rec/t16/arquivos/cap20-comprovante-notinha-1250.pdf); pdftoppm -r 720; papel de 226,77 x 510,24 pt, 1,5 px por pt.
+       danfe.png    a DANFE de DEMONSTRAÇÃO v2 do Kaik ($TUT_HOME/t16/papel/danfe-1250-demonstracao-v2.pdf, dados todos fictícios; nunca outra);
+                    pdftoppm -r 360; A4 de 595,28 x 841,89 pt, 0,9 px por pt.
+     cap20, linhas 2 e 3 (uma janela só: os dois papéis lado a lado, a câmera vai de um ao outro)
+       2 "Os dois ficam no menu da nota. Ali também tem o Comprovante, a Notinha: um resumo da nota pra imprimir na impressora térmica."
+       3 "Download DANFE abre o PDF, pronto pra imprimir e mandar junto com a carga."
+     cap24, linha 4 · "... e baixou o DANFE e o XML." (2 s: a DANFE sobe e o marca-texto passa no título)
+     Coordenadas (pt, pdftotext -bbox). Notinha: RESUMO DA NOTA FISCAL [41.4,128,185.7,138.3]; Nº 1250 Série 1 [14.2,164,83.5,171.9];
+     Destinatário [14.2,229,208.7,237.1]; Cobre mel [18.4,291,208.7,298.1]; TOTAL [22.7,343,204.6,354]. DANFE: DANFE [256.1,71.6,313.7,96.6];
+     Nº 000.001.250 SÉRIE 1 [243.8,127.8,313,147.1]; Fundição Bandeira do Vale Ltda [17,224.6,121.3,231.3]; transportador [17,420.2,564.2,426.9].
+     Ícones lucide usados: 'printer' 'file-text' 'truck' 'file-code' -->
+</head><body>
+<script type="module">
+import { pr, eo, W, ic, vis, titulo, posTitulo, GL, mancha, piso, U, camera, plano, cena, estilo, enquadraRet, uneRet, htmlChip }
+  from '../../../../perfis/ecoflix/cenas_v3/motor.js';
+import { ceuClaro } from '../../../../perfis/ecoflix/cenas_v3/fundo.js';
+
+const E = .01, YC = 4.35;
+function papel(src, lpt, hpt, K, marcas, raso = false) {
+  estilo('cupom', `
+.cupom{position:relative;background:#fff;border-radius:7px;box-shadow:0 34px 60px -18px rgba(30,80,60,.38),0 8px 16px -6px rgba(30,80,60,.14)}
+.cupom.raso{border-radius:7px 7px 0 0}
+.cupom img{display:block;border-radius:inherit}
+.cupom .z{position:absolute;left:0;bottom:-8px;display:block}
+.cupom .mk{position:absolute;border-radius:4px;background:rgba(80,208,136,.46);mix-blend-mode:multiply;transform-origin:0 50%;transform:scaleX(0)}`);
+  const w = Math.round(lpt * K), h = Math.round(hpt * K), n = Math.round(w / 14), z = Array.from({ length: n + 1 }, (_, i) => `${(i * w / n).toFixed(1)},${i % 2 ? 8 : 0}`).join(' ');
+  const mk = Object.entries(marcas).map(([id, [x0, y0, x1, y1]]) =>
+    `<i class="mk" data-m="${id}" style="left:${(x0 * K - 3).toFixed(1)}px;top:${(y0 * K - 2).toFixed(1)}px;width:${((x1 - x0) * K + 6).toFixed(1)}px;height:${((y1 - y0) * K + 4).toFixed(1)}px"></i>`).join('');
+  return { w, h, K, html: `<div class="cupom ${raso ? 'raso' : ''}" style="width:${w}px;height:${h}px"><img src="${src}" style="width:${w}px;height:${h}px" alt="">${mk}${raso ? `<svg class="z" width="${w}" height="8"><polygon points="0,0 ${z} ${w},0" fill="#fff"/></svg>` : ''}</div>` };
+}
+const marca = (e, id, t, a) => { const m = (e._mk ??= {})[id] ??= e.querySelector(`[data-m="${id}"]`); m.style.transform = `scaleX(${eo(pr(t, a, .45)).toFixed(4)})`; };
+// retângulo (m) de uma faixa do papel P centrado em cx: de y0 a y1 (pt), na largura inteira ou de x0 a x1 (pt)
+const faixa = (P, cx, y0, y1, x0 = null, x1 = null) => {
+  const L = P.w * E / 2, a = x0 === null ? cx - L : cx - L + x0 * P.K * E, b = x1 === null ? cx + L : cx - L + x1 * P.K * E;
+  return [a, YC + (P.h / 2 - y1 * P.K) * E, b, YC + (P.h / 2 - y0 * P.K) * E];
+};
+const yv = (P, pt) => YC + (P.h / 2 - pt * P.K) * E;
+const palco = (hx = .2) => { piso({ r: 30, x: 0, z: -2, passo: 1.3 }); U.uNevoa.value.set(.955, .975, .965, .8); ceuClaro({ halo: [hx, 3.4, -12] }); };
+const chipEm = (icone, txt, x, y, cls = '') => plano(htmlChip(`${ic(icone, 18)}${txt}`, cls), { pos: [x, y, 0], esc: E * 1.05, anc: [0, .5] });
+const DANFE_M = { danfe: [256.1, 71.6, 313.7, 96.6], num: [243.8, 127.8, 313, 147.1], dest: [17, 224.6, 121.3, 231.3], transp: [17, 420.2, 564.2, 426.9] };
+
+// cap20 · a Notinha à esquerda, a DANFE à direita. (1) a Notinha inteira sob o título; (2) no "resumo" a câmera desce ao bloco do resumo
+// (marca-texto no RESUMO DA NOTA FISCAL e no número), "impressora térmica" vira chip; (3) no "Download" a câmera atravessa até o alto da
+// DANFE: marca-texto em DANFE, no número e na série e, no "carga", na linha do transportador (o caminhão da carga).
+function papeis20(d) {
+  const t0 = W(2, 'ali'), tCo = W(2, 'comprovante'), tRe = W(2, 'resumo'), tIm = W(2, 'imprimir'), tTe = W(2, 'termica'),
+    tDo = W(3, 'download'), tDa = W(3, 'danfe'), tPd = W(3, 'pdf'), tPi = W(3, 'imprimir'), tCa = W(3, 'carga'), tfim = W(3, 'carga', 1, 'e');
+  palco(.6);
+  const XN = -3.1, XD = 2.9;
+  const N = papel(`${d.anexo}/notinha.png`, 226.77, 510.24, 1.5, { res: [41.4, 128, 185.7, 138.3], num: [14.2, 164, 83.5, 171.9] }, true);
+  const D = papel(`${d.anexo}/danfe.png`, 595.28, 841.89, .9, DANFE_M);
+  const pn = plano(N.html, { pos: [XN, YC, 0], esc: E, sangra: true }), pd = plano(D.html, { pos: [XD, YC, 0], esc: E, sangra: true });
+  const sn = mancha(3.6, 1.2, [XN, 0, .1], { op: 0 }), sd = mancha(5.6, 1.4, [XD, 0, .1], { op: 0 });
+  const cT = chipEm('printer', 'Impressora térmica', XN + N.w * E / 2 + .3, yv(N, 150));
+  const xd = XD + D.w * E / 2 + .3, cP = chipEm('file-text', 'PDF', xd, yv(D, 100)), cI = chipEm('printer', 'Pronto pra imprimir', xd, yv(D, 100) - .62, 'n'),
+    cC = chipEm('truck', 'Vai junto com a carga', xd, yv(D, 423.5));
+  const tit = titulo('Documentos', 'A Notinha e a DANFE');
+  const S1 = enquadraRet(null, faixa(N, XN, 0, 510.24), { topo: 150, margem: 56, el: .02, az: .04 });
+  const S2 = enquadraRet(null, uneRet(faixa(N, XN, 118, 245), cT.ret()), { topo: 70, margem: 56, max: 2.6 / E, el: .015, az: .03 });
+  const S3 = enquadraRet(null, uneRet(faixa(D, XD, 60, 440), cP.ret(), cI.ret(), cC.ret()), { topo: 70, margem: 48, el: .015, az: -.02 });
+  camera([[t0 - 3, S1], [tRe - .6, { ...S1, d: S1.d * .975, az: .03 }, 'lin'], [tRe + .5, S2], [tDo - .5, { ...S2, d: S2.d * .98, az: .02 }, 'lin'],
+    [tDo + .9, S3], [tfim + 2, { ...S3, d: S3.d * .975, az: -.035 }, 'lin']]);
+  return t => {
+    GL.style.opacity = eo(pr(t, t0 + .08, .5)).toFixed(3); posTitulo(tit, t, t0 - 1.5, t0 - 1.05, tRe - .7);   // sai antes do mergulho
+    vis(pn.e, t, tCo - .25, 1e9, { dy: 30 }); sn.material.uniforms.uOp.value = .55 * (+pn.e.style.opacity || 0);
+    vis(pd.e, t, tDo - .5, 1e9, { dy: 30 }); sd.material.uniforms.uOp.value = .55 * (+pd.e.style.opacity || 0);
+    marca(pn.e, 'res', t, tRe - .05); marca(pn.e, 'num', t, tRe + .45); vis(cT.e, t, tTe - .1, tDo - .2, { dy: 10 });
+    marca(pd.e, 'danfe', t, tDa - .05); marca(pd.e, 'num', t, tDa + .35); vis(cP.e, t, tPd - .1, 1e9, { dy: 10 }); vis(cI.e, t, tPi - .1, 1e9, { dy: 10 });
+    marca(pd.e, 'transp', t, tCa - .1); vis(cC.e, t, tCa - .1, 1e9, { dy: 10 });
+  };
+}
+
+// cap24 · recapitulação, 2 s: a DANFE sobe já enquadrada no alto (título, número e destinatário), marca-texto em DANFE; "XML" vira chip.
+function danfe24(d) {
+  const t0 = W(4, 'baixou'), tDa = W(4, 'danfe'), tXm = W(4, 'xml'), tfim = W(4, 'xml', 1, 'e');
+  palco(.3);
+  const D = papel(`${d.anexo}/danfe.png`, 595.28, 841.89, .9, DANFE_M);
+  const pd = plano(D.html, { pos: [0, YC, 0], esc: E, sangra: true }), sd = mancha(5.6, 1.4, [0, 0, .1], { op: 0 });
+  const cX = chipEm('file-code', 'XML', D.w * E / 2 + .3, yv(D, 100));
+  const tit = titulo('Recapitulando', 'A DANFE e o XML');
+  const S = enquadraRet(null, uneRet(faixa(D, 0, 40, 250), cX.ret()), { topo: 150, margem: 56, el: .015, az: .03 });
+  camera([[t0 - 3, { ...S, d: S.d * 1.02 }], [tfim + 2, { ...S, d: S.d * .97, az: -.01 }, 'lin']]);
+  return t => {
+    GL.style.opacity = eo(pr(t, t0 - .4, .4)).toFixed(3); posTitulo(tit, t, t0 - 1.2, t0 - .8);
+    vis(pd.e, t, t0 - .35, 1e9, { dy: 24 }); sd.material.uniforms.uOp.value = .55 * (+pd.e.style.opacity || 0);
+    marca(pd.e, 'danfe', t, tDa - .05); vis(cX.e, t, tXm - .1, 1e9, { dy: 10 });
+  };
+}
+
+const CAPS = { 20: papeis20, 24: danfe24 };
+cena(d => CAPS[d.cap](d), { fov: 26 });
+</script></body></html>

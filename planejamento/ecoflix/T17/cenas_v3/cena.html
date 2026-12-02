@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- T17 "Transporte, serviço e o contador" · ilustrações no kit v3 (perfis/ecoflix/cenas_v3/LEIA.md), clima escuro (documentos e fluxos do sistema).
+     Só as ideias que a tela não conta sozinha. Voz real 1.60.45 ($TUT_HOME/t17/narracao). Linhas e palavras: W(linha, 'palavra'), linha de 0 a n.
+       cap00 · dia          ilu00_dia                 "...o que acompanha a carga na estrada, o que cobra um serviço e o pacote que o contador pede todo mês." + "Hoje sai um caminhão..."
+       cap01 · manifesto    ilu01_manifesto           "Imagina o caminhão saindo com alumínio de duas vendas... o MDF-e é o documento da viagem..." + "emitido antes de sair e encerrado..."
+       cap03 · percurso     ilu03_percurso            "Agora, o percurso... Taubaté, Rio de Janeiro, Minas... o estado do meio do caminho vai no Percurso..."
+       cap05 · encerrar     ilu05_encerrar            "Uma dica: encerrar não é cancelar..."
+       cap06 · recusas      ilu06_recusas             "E se a SEFAZ recusar um encerramento ou um cancelamento, o manifesto continua valendo..."
+       cap07 · servico      ilu06_servico             "Pensa assim: quando a Recicla Vale vende sucata... NF-e... coleta com caçamba... NFS-e, que é da prefeitura."
+       cap16 · estorno      ilu15_estorno             "O sistema não apaga a nota. Ele devolve a quantidade na hora em que o cancelamento aconteceu..."
+       cap16 · devolucao    ilu15_devolucao           "Devolução de venda, o material volta. Devolução de compra, o material sai..."  (as duas na mesma cena, em estações separadas no tempo)
+       cap17 · fiscalOp     ilu10_fiscal_operacional  "Foi uma venda pra Fundição Bandeira do Vale: a nota saiu no dia trinta de outubro, mas o pedido só foi finalizado no dia três de novembro..."
+       cap19 · pacote       ilu12_pacote              "E o que vai dentro dele?..." até "...além da que fica com o contador." (duas estações: o que vai no pacote; para onde ele vai)
+     Ícones lucide usados: 'truck' 'receipt' 'package' 'file-text' 'user' 'route' 'circle-check' 'flag' 'map-pin' 'clock' 'ban' 'check' 'flag-triangle-right' 'circle-x' 'shield-check' 'eye' 'refresh-cw'
+     'landmark' 'rotate-ccw' 'undo-2' 'boxes' 'search' 'calendar-days' 'arrow-right-left' 'trending-up' 'file-archive' 'folder' 'file-spreadsheet' 'mail' 'folder-open' 'calculator' 'hard-drive' 'book-open' 'phone-call' 'users'
+     Auditoria: auditar.cjs --aula planejamento/ecoflix/T17 --larg 1422 -->
+</head><body>
+<script type="module">
+import { pr, eo, eio, eo5, W, ic, vis, pulso, ondaEm, titulo, posTitulo, GL, camera, cena, clima, lugar, plano, piso, U, mancha, htmlChip, htmlCartao, htmlFluxo, fluxo, enquadraRet, uneRet }
+  from '../../../../perfis/ecoflix/cenas_v3/motor.js';
+import { ceuClaro, mundoEscuro } from '../../../../perfis/ecoflix/cenas_v3/fundo.js';
+import { htmlFluxoCartoes, fluxoCartoes, parte } from '../../../../perfis/ecoflix/cenas_v3/dados/fluxoCartoes.js';
+
+const EE = .0112, CH = 38;
+function mundo() {
+  const EIXO = lugar([0, 0, 0]), E = mundoEscuro(EIXO, 0, EE), X = (html, x, y, o = {}) => E(html, x * EE, -y * EE, 0, o);
+  return { EIXO, E, X };
+}
+const cartaoP = (icone, rot, sub, cls, cw = 190) => htmlFluxoCartoes({ cartoes: [[icone, rot, sub, cls]], cw });
+const um = (p, t, T, b = 1e9) => p.e.querySelector('.cartao') ? fluxoCartoes(p.e, t, T - .4, b, { tempos: [T - .1] }) : vis(p.e, t, T - .1, b, { dy: 10 });
+const subDe = (card, t, T) => { const s = card.querySelector('.d-s'); if (s) s.style.opacity = eo(pr(t, T - .1, .4)).toFixed(3); };
+const chip = (X, icone, txt, x, y, cls = '', w = 0) => X(`<div class="chip ${cls}" style="position:relative${w ? `;width:${w}px;box-sizing:border-box` : ''}">${icone ? ic(icone, 18) : ''}${txt}</div>`, x, y);
+const pth = (q, r = 22) => { let d = `M${q[0][0]} ${q[0][1]}`;
+  for (let i = 1; i < q.length - 1; i++) { const [a, b, c] = [q[i - 1], q[i], q[i + 1]], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), rr = Math.min(r, l1 / 2, l2 / 2);
+    d += `L${b[0] - (b[0] - a[0]) / l1 * rr} ${b[1] - (b[1] - a[1]) / l1 * rr}Q${b[0]} ${b[1]} ${b[0] + (c[0] - b[0]) / l2 * rr} ${b[1] + (c[1] - b[1]) / l2 * rr}`; }
+  const z = q[q.length - 1]; return d + `L${z[0]} ${z[1]}`; };
+function fios(X, L, o = {}) {   // L = [{ pts, cv }]: cv = curva em S entre o primeiro e o último ponto
+  const all = L.flatMap(l => l.pts), pad = 12, x0 = Math.min(...all.map(p => p[0])) - pad, y0 = Math.min(...all.map(p => p[1])) - pad,
+    w = Math.max(...all.map(p => p[0])) + pad - x0, h = Math.max(...all.map(p => p[1])) + pad - y0;
+  const ds = L.map(l => { const q = l.pts.map(p => [p[0] - x0, p[1] - y0]); const m = (q[0][0] + q[1][0]) / 2;
+    return l.cv ? `M${q[0][0]} ${q[0][1]}C${m} ${q[0][1]} ${m} ${q[1][1]} ${q[1][0]} ${q[1][1]}` : pth(q); });
+  return X(htmlFluxo(w, h, ds, o), x0, y0, { anc: [0, 0], z: -40 });
+}
+const aparece = (p, t, a, b = 1e9) => { p.e.style.opacity = Math.min(eo(pr(t, a, .4)), 1 - eo(pr(t, b, .3))).toFixed(3); };
+const gi = (p, i, t, a) => { p.e.children[i].style.opacity = eo(pr(t, a, .35)).toFixed(3); };   // cada fio só aparece quando o cartão dele chega (sem toco antes)
+const deriva = (S, k = .985, az = 0) => ({ ...S, d: S.d * k, az: S.az + az });
+const cam3 = (S, t0, tMeio, tfim) => camera([[t0 - 3, S], [tMeio, deriva(S, .985, .03), 'lin'], [tfim + 2.5, deriva(S, .985, -.015), 'lin']]);
+const ret = (...ps) => uneRet(...ps.map(p => p.ret()));
+const SEG = { max: 1.3 / EE, az: -.02 };
+
+// =====================================================================================================================
+// cap00 · linhas 0 e 1 · "...o que acompanha a carga na estrada, o que cobra um serviço e o pacote que o contador pede todo mês." / "Hoje sai um caminhão ..."
+function dia() {
+  const t0 = W(0, 'recicla'), tCar = W(0, 'carga'), tSer = W(0, 'servico'), tPac = W(0, 'pacote'), tHoje = W(1, 'hoje'), tMin = W(1, 'minas'), tCol = W(1, 'coleta'), tOut = W(1, 'outubro'), tfim = W(1, 'contador', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const DX = 395, CW = 340, Y = -20;
+  const c = [['truck', 'Carga na estrada', 'o que acompanha a carga', -DX], ['receipt', 'Cobrança de serviço', 'o que cobra um serviço', 0], ['package', 'Pacote do mês', 'o que o contador pede', DX]]
+    .map(([i, r, s, x]) => X(cartaoP(i, r, s, 'n', CW), x, Y));
+  const k = [['map-pin', 'Taubaté para Itamonte (MG)', -DX], ['building-2', 'Coleta na Aços Quiririm', 0], ['calendar-days', 'Outubro, com o contador', DX]].map(([i, r, x]) => chip(X, i, r, x, Y + 100, '', CW));
+  const tit = titulo('Recicla Vale Metais', 'Terça, 10 de novembro', 'escuro');
+  const S = enquadraRet(EIXO, ret(...c, ...k), { ...SEG, max: 1.5 / EE });
+  cam3(S, t0, tHoje, tfim);
+  return t => {
+    clima(1); GL.style.visibility = 'hidden'; posTitulo(tit, t, t0 - .9, t0 - .45);
+    um(c[0], t, tCar); um(c[1], t, tSer); um(c[2], t, tPac);
+    um(k[0], t, tMin); um(k[1], t, tCol); um(k[2], t, tOut);
+    pulso(c[0].e, t, tMin + .2, .03, .7); pulso(c[1].e, t, tCol + .2, .03, .7); pulso(c[2].e, t, tOut + .2, .03, .7);
+  };
+}
+
+// =====================================================================================================================
+// cap01 · linhas 1 e 2 · "Imagina o caminhão saindo com alumínio de duas vendas. Cada venda tem a sua nota fiscal. O manifesto, o MDF-e, é o documento da viagem: ele junta as notas
+// da carga, o caminhão e o motorista." / "Ele é emitido antes de o caminhão sair e encerrado quando a viagem termina."
+function manifesto() {
+  const t0 = W(1, 'imagina'), tVen = W(1, 'vendas'), tMan = W(1, 'manifesto'), tJun = W(1, 'junta'), tCam = W(1, 'caminhao', 2), tMot = W(1, 'motorista'),
+    tEmi = W(2, 'emitido'), tEnc = W(2, 'encerrado'), tfim = W(2, 'termina', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const XL = -430, XM = -20, XR = 420, CW = 270, YS = [-156, -52, 52, 156];
+  const l = [['file-text', 'NF-e', 'Alumínio perfil', 'n'], ['file-text', 'NF-e', 'Alumínio bloco', 'n'], ['truck', 'Caminhão', 'FKD2E41', 'n'], ['user', 'Motorista', '', 'n']].map(([i, r, s, c], k) => X(cartaoP(i, r, s, c, CW), XL, YS[k]));
+  const m = X(cartaoP('route', 'MDF-e', 'o documento da viagem', 'res', 310), XM, 0);
+  const r = [['circle-check', 'Autorizado', 'antes de sair', 'n', -52], ['flag', 'Encerrado', 'no fim da viagem', 'n', 52]].map(([i, ro, s, c, y]) => X(cartaoP(i, ro, s, c, CW), XR, y));
+  const xa = XL + l[0].w / 2 + 10, xb = XM - m.w / 2 - 10, xc = XM + m.w / 2 + 10, xd = XR - r[0].w / 2 - 10;
+  const F = fios(X, YS.map(y => ({ pts: [[xa, y], [xb, y * .22]], cv: true }))), G = fios(X, [{ pts: [[xc, -12], [xd, -52]], cv: true }, { pts: [[xc, 12], [xd, 52]], cv: true }]);
+  const tit = titulo('Transporte', 'O documento da viagem', 'escuro');
+  const S = enquadraRet(EIXO, ret(...l, m, ...r, F, G), SEG);
+  cam3(S, t0, tMan, tfim);
+  return t => {
+    clima(1); GL.style.visibility = 'hidden'; posTitulo(tit, t, t0 - .9, t0 - .45);
+    um(l[0], t, tVen - .1); um(l[1], t, tVen + .2); um(m, t, tMan);
+    um(l[2], t, tCam); um(l[3], t, tMot);
+    [tJun - .1, tJun + .05, tCam - .25, tMot - .25].forEach((a, i) => { gi(F, i, t, a - .2); fluxo(F.e, i, t, a, .7, { luz: [a + .15, .8], fica: .5 }); });
+    gi(G, 0, t, tEmi - .35); fluxo(G.e, 0, t, tEmi - .2, .8, { luz: [tEmi, 1], fica: .55 }); um(r[0], t, tEmi + .1);
+    gi(G, 1, t, tEnc - .45); fluxo(G.e, 1, t, tEnc - .3, .8, { luz: [tEnc - .1, 1], fica: .55 }); um(r[1], t, tEnc);
+  };
+}
+
+// =====================================================================================================================
+// cap03 · linhas 3 a 5 · "Agora, o percurso... Ele sai de Taubaté, passa pelo Rio de Janeiro e sobe pra Minas. São Paulo é a origem, Minas Gerais é o destino, e o Rio de Janeiro é o estado
+// do meio do caminho." / "O estado do meio do caminho vai no Percurso. E isso a gente preenche em cada manifesto, na hora de emitir."
+function percurso() {
+  const t0 = W(3, 'agora'), tSerra = W(3, 'serra'), tTau = W(4, 'taubate'), tRio = W(4, 'rio'), tMin = W(4, 'minas'), tOri = W(4, 'origem'), tDes = W(4, 'destino'), tMeio = W(4, 'meio'),
+    tPer = W(5, 'percurso'), tCada = W(5, 'cada'), tfim = W(5, 'emitir', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const DX = 410, CW = 290, Y = 10;
+  const h = chip(X, 'truck', 'Alumínio pra Serra Fina, em Itamonte', 0, -170, 'n');
+  const sp = X(cartaoP('map-pin', 'São Paulo', 'Taubaté', 'n', CW), -DX, Y), rj = X(cartaoP('map-pin', 'Rio de Janeiro', '', 'n', CW), 0, Y), mg = X(cartaoP('map-pin', 'Minas Gerais', 'Itamonte', 'res', CW), DX, Y);
+  const o1 = chip(X, 'flag-triangle-right', 'Carregamento (Origem)', -DX, Y - 92, '', 340), o2 = chip(X, 'flag', 'Descarregamento (Destino)', DX, Y - 92, '', 340), o3 = chip(X, 'route', 'Meio do caminho', 0, Y - 92, 'n', CW);
+  const p1 = chip(X, 'route', 'Percurso (UFs Atravessadas)', 0, Y + 100, '', 360), p2 = chip(X, 'file-text', 'Preenchido em cada manifesto', 0, Y + 156, 'n', 360);
+  const xa = -DX + sp.w / 2 + 10, xb = -rj.w / 2 - 10, xc = rj.w / 2 + 10, xd = DX - mg.w / 2 - 10;
+  const F = fios(X, [{ pts: [[xa, Y], [xb, Y]] }, { pts: [[xc, Y], [xd, Y]] }]);
+  const tit = titulo('Transporte', 'O percurso', 'escuro');
+  const S = enquadraRet(EIXO, ret(h, sp, rj, mg, o1, o2, o3, p1, p2, F), SEG);
+  cam3(S, t0, tRio, tfim);
+  return t => {
+    clima(1); GL.style.visibility = 'hidden'; posTitulo(tit, t, t0 - .9, t0 - .45);
+    um(h, t, tSerra); um(sp, t, tTau); gi(F, 0, t, tTau + .1); fluxo(F.e, 0, t, tTau + .3, .8, { luz: [tTau + .4, 1], fica: .5 }); um(rj, t, tRio);
+    gi(F, 1, t, tRio + .3); fluxo(F.e, 1, t, tRio + .4, .8, { luz: [tRio + .5, 1], fica: .5 }); um(mg, t, tMin);
+    um(o1, t, tOri); um(o2, t, tDes); um(o3, t, tMeio); pulso(rj.e, t, tMeio, .04, .8);
+    um(p1, t, tPer); um(p2, t, tCada);
+  };
+}
+
+// =====================================================================================================================
+// cap05 · linha 1 · "Uma dica: encerrar não é cancelar. Encerrar é o fim normal da viagem. Cancelar é anular um manifesto que não deveria existir, e tem prazo curto."
+function encerrar() {
+  const t0 = W(1, 'uma'), tEnc = W(1, 'encerrar'), tNao = W(1, 'nao'), tCan = W(1, 'cancelar'), tFim = W(1, 'fim'), tAnu = W(1, 'anular'), tPra = W(1, 'prazo'), tfim = W(1, 'curto', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const DX = 330, CW = 400;
+  const a = X(cartaoP('flag-triangle-right', 'Encerrar', '', 'res', CW), -DX, -40), b = X(cartaoP('circle-x', 'Cancelar', '', 'n', CW), DX, -40);
+  const ne = X('<div class="chip n" style="position:relative;font-size:34px;font-weight:800;height:54px;line-height:54px;padding:0 24px">≠</div>', 0, -40);
+  const c1 = chip(X, 'check', 'Fim normal da viagem', -DX, 62, '', CW), c2 = chip(X, 'ban', 'Anula o que não deveria existir', DX, 62, '', CW), c3 = chip(X, 'clock', 'Prazo curto', DX, 118, 'n', CW);
+  const tit = titulo('Manifesto', 'Encerrar × cancelar', 'escuro');
+  const S = enquadraRet(EIXO, ret(a, b, ne, c1, c2, c3), { ...SEG, max: 1.6 / EE });
+  cam3(S, t0, tCan, tfim);
+  return t => {
+    clima(1); GL.style.visibility = 'hidden'; posTitulo(tit, t, t0 - .9, t0 - .45);
+    um(a, t, tEnc); um(ne, t, tNao); um(b, t, tCan); um(c1, t, tFim); um(c2, t, tAnu); um(c3, t, tPra);
+  };
+}
+
+// =====================================================================================================================
+// cap06 · linha 4 · "E se a SEFAZ recusar um encerramento ou um cancelamento, o manifesto continua valendo. É só ver o erro e pedir de novo."
+function recusas() {
+  const t0 = W(4, 'e'), tEnc = W(4, 'encerramento'), tCan = W(4, 'cancelamento'), tVal = W(4, 'valendo'), tVer = W(4, 'ver'), tPed = W(4, 'pedir'), tfim = W(4, 'novo', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const XL = -420, XM = 20, XR = 430, CW = 330;
+  const a = X(cartaoP('circle-x', 'Encerramento recusado', '', 'n', CW), XL, -56), b = X(cartaoP('circle-x', 'Cancelamento recusado', '', 'n', CW), XL, 56);
+  const m = X(cartaoP('shield-check', 'O manifesto continua valendo', 'Autorizado', 'res', 340), XM, 0);
+  const v = chip(X, 'eye', 'Ver Erro', XR, -56, '', 230), p = chip(X, 'refresh-cw', 'Pedir de novo', XR, 56, '', 230);
+  const xa = XL + Math.max(a.w, b.w) / 2 + 10, xb = XM - m.w / 2 - 10, xc = XM + m.w / 2 + 10, xd = XR - 230 / 2 - 10;
+  const F = fios(X, [{ pts: [[xa, -56], [xb, -12]], cv: true }, { pts: [[xa, 56], [xb, 12]], cv: true }]), G = fios(X, [{ pts: [[xc, -12], [xd, -56]], cv: true }, { pts: [[xc, 12], [xd, 56]], cv: true }]);
+  const tit = titulo('Manifesto', 'Quando a SEFAZ recusa', 'escuro');
+  const S = enquadraRet(EIXO, ret(a, b, m, v, p, F, G), { ...SEG, max: 1.5 / EE });
+  cam3(S, t0, tVal, tfim);
+  return t => {
+    clima(1); GL.style.visibility = 'hidden'; posTitulo(tit, t, t0 - .9, t0 - .45);
+    um(a, t, tEnc); um(b, t, tCan);
+    gi(F, 0, t, tVal - .6); gi(F, 1, t, tVal - .6); fluxo(F.e, 0, t, tVal - .5, .8, { luz: [tVal - .3, .9], fica: .5 }); fluxo(F.e, 1, t, tVal - .45, .8, { luz: [tVal - .25, .9], fica: .5 }); um(m, t, tVal);
+    gi(G, 0, t, tVer - .4); fluxo(G.e, 0, t, tVer - .35, .7, { luz: [tVer - .2, .8], fica: .5 }); um(v, t, tVer);
+    gi(G, 1, t, tPed - .55); fluxo(G.e, 1, t, tPed - .45, .7, { luz: [tPed - .3, .8], fica: .5 }); um(p, t, tPed);
+  };
+}
+
+// =====================================================================================================================
+// cap07 · linhas 1 e 2 · "Pensa assim: quando a Recicla Vale vende sucata, a mercadoria sai do pátio. A nota dessa venda é a nota fiscal de mercadoria, a NF-e." /
+// "Quando ela cobra um trabalho, como a coleta com caçamba, não sai mercadoria nenhuma. Essa é a nota de serviço, a NFS-e, que é da prefeitura."
+function servico() {
+  const t0 = W(1, 'pensa'), tVen = W(1, 'vende'), tSai = W(1, 'sai'), tNfe = W(1, 'nf-e'), tCob = W(2, 'cobra'), tCol = W(2, 'coleta'), tNao = W(2, 'nao'), tNfs = W(2, 'nfs-e'), tPre = W(2, 'prefeitura'), tfim = W(2, 'prefeitura', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const X1 = -400, X2 = 60, X3 = 470, CW = 350, Y1 = -88, Y2 = 88;
+  const a = X(cartaoP('package', 'Venda de sucata', 'a mercadoria sai do pátio', 'n', CW), X1, Y1), b = X(cartaoP('file-text', 'NF-e', 'nota fiscal de mercadoria', 'res', CW), X2, Y1);
+  const c = X(cartaoP('truck', 'Coleta com caçamba', 'Aços Quiririm · não sai mercadoria', 'n', CW), X1, Y2), d = X(cartaoP('receipt', 'NFS-e', 'nota de serviço', 'res', CW), X2, Y2);
+  const e = chip(X, 'landmark', 'É da prefeitura', X3, Y2, '', 250);
+  const xa = X1 + a.w / 2 + 10, xb = X2 - b.w / 2 - 10, xc = X2 + d.w / 2 + 10, xd = X3 - 250 / 2 - 10;
+  const F = fios(X, [{ pts: [[xa, Y1], [xb, Y1]] }, { pts: [[xa, Y2], [xb, Y2]] }, { pts: [[xc, Y2], [xd, Y2]] }]);
+  const tit = titulo('Nota fiscal', 'Mercadoria × serviço', 'escuro');
+  const S = enquadraRet(EIXO, ret(a, b, c, d, e, F), SEG);
+  cam3(S, t0, tCob, tfim);
+  return t => {
+    clima(1); GL.style.visibility = 'hidden'; posTitulo(tit, t, t0 - .9, t0 - .45);
+    um(a, t, tVen); gi(F, 0, t, tSai); fluxo(F.e, 0, t, tNfe - .6, .8, { luz: [tNfe - .4, .9], fica: .5 }); um(b, t, tNfe);
+    um(c, t, tCol); gi(F, 1, t, tNfs - .7); fluxo(F.e, 1, t, tNfs - .6, .8, { luz: [tNfs - .4, .9], fica: .5 }); um(d, t, tNfs);
+    gi(F, 2, t, tPre - .6); fluxo(F.e, 2, t, tPre - .5, .7, { luz: [tPre - .3, .9], fica: .5 }); um(e, t, tPre);
+  };
+}
+
+// =====================================================================================================================
+// cap16 · duas ilustrações em estações separadas no tempo (a página não sabe qual janela está sendo renderizada)
+// linha 2 · "O sistema não apaga a nota. Ele devolve a quantidade na hora em que o cancelamento aconteceu. Assim, uma posição consultada entre os dois momentos mostra o saldo como era."
+// linha 5 · "Devolução de venda, o material volta. Devolução de compra, o material sai. E vale igual pra dentro e pra fora do estado."
+function estornoDevolucao() {
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false }); const OX = 2600; E.fundo(OX * EE, 0, { aneis: false });
+  const Z = (html, x, y, o) => X(html, x + OX, y, o);
+  // --- estorno
+  const t0 = W(2, 'o'), tApa = W(2, 'apaga'), tDev = W(2, 'devolve'), tHora = W(2, 'hora'), tPos = W(2, 'posicao'), tMos = W(2, 'mostra'), tfim = W(2, 'era', 1, 'e');
+  const hd = chip(X, 'boxes', 'Alumínio perfil · 10/11', 0, -240, 'n');
+  const A = X(cartaoP('file-text', 'Nota 1249 autorizada', '−320 kg', 'n', 290), -160, -140), B = X(cartaoP('rotate-ccw', 'Cancelada · estorno', '+320 kg', 'res', 290), 160, -140);
+  const graf = X(`<div style="position:relative;width:820px;height:230px"><svg width="820" height="230" viewBox="0 0 820 230" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:block;overflow:visible">
+      <text x="40" y="26" fill="rgba(255,255,255,.62)" font-size="18" font-weight="600" font-family="M">saldo</text>
+      <path d="M40 50H780" stroke="rgba(255,255,255,.08)" stroke-width="2"/><path d="M40 170H780" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+      <path class="gp" d="M40 50H250V170H570V50H780" pathLength="100" stroke="#6CF0A8" stroke-width="5" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+      <path class="gh" d="M250 170H570" stroke="#fff" stroke-width="7" opacity="0"/>
+      <line class="pn" x1="410" y1="176" x2="410" y2="218" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="5 7" opacity="0"/>
+      <circle class="da" cx="250" cy="110" r="9" fill="#fff" opacity="0"/><circle class="db" cx="570" cy="110" r="9" fill="#fff" opacity="0"/></svg></div>`, 0, 70);
+  const pin = chip(X, 'search', 'Posição consultada aqui: o saldo como era', 0, 250, '', 460);
+  const tit = titulo('Estoque fiscal', 'Nota cancelada', 'escuro');
+  const S1 = enquadraRet(EIXO, ret(hd, A, B, graf, pin), { ...SEG, max: 1.3 / EE });
+  const gp = graf.e.querySelector('.gp'), gh = graf.e.querySelector('.gh'), pn = graf.e.querySelector('.pn'), da = graf.e.querySelector('.da'), db = graf.e.querySelector('.db');
+  // --- devolução
+  const u0 = W(5, 'devolucao'), uVen = W(5, 'venda'), uVol = W(5, 'volta'), uCom = W(5, 'compra'), uSai = W(5, 'sai'), uVal = W(5, 'vale'), uFora = W(5, 'fora'), ufim = W(5, 'estado', 1, 'e');
+  const a = Z(cartaoP('undo-2', 'Devolução de venda', 'Fundição Bandeira do Vale', 'n', 340), -440, -10), e = Z(cartaoP('boxes', 'Estoque fiscal', '', 'res', 240), 0, -10), c = Z(cartaoP('undo-2', 'Devolução de compra', '', 'n', 340), 440, -10);
+  const k1 = chip(Z, 'arrow-right-left', 'O material volta pro estoque', -230, 88, '', 330), k2 = chip(Z, 'arrow-right-left', 'O material sai do estoque', 230, 88, 'n', 330);
+  const k3 = chip(Z, 'map-pin', 'Vale igual dentro e fora do estado', 0, 160, '', 420);
+  const xa = -440 + a.w / 2 + 10 + OX, xb = OX - e.w / 2 - 10, xc = OX + e.w / 2 + 10, xd = OX + 440 - c.w / 2 - 10;
+  const F = fios(X, [{ pts: [[xa, -10], [xb, -10]] }, { pts: [[xc, -10], [xd, -10]] }]);
+  const tit2 = titulo('Estoque fiscal', 'Devolução', 'escuro');
+  const S2 = enquadraRet(EIXO, ret(a, e, c, k1, k2, k3, F), { ...SEG, max: 1.4 / EE });
+  camera([[t0 - 3, S1], [tHora, deriva(S1, .985, .03), 'lin'], [tfim + 2.5, deriva(S1, .985, -.015), 'lin'], [u0 - 4, S2], [uSai, deriva(S2, .985, .03), 'lin'], [ufim + 2.5, deriva(S2, .985, -.015), 'lin']]);
+  return t => {
+    clima(1); GL.style.visibility = 'hidden';
+    // estorno
+    posTitulo(tit, t, t0 - .9, t0 - .45, tfim + 2);
+    um(hd, t, t0 + .1, tfim + 3); um(A, t, tApa, tfim + 3); um(B, t, tDev + .1, tfim + 3);
+    const pg = .337 * eo(pr(t, tApa - .35, .9)) + .449 * eo(pr(t, tDev - .35, 1.1)) + .214 * eo(pr(t, tPos, 1.0));
+    gp.setAttribute('stroke-dashoffset', (100 * (1 - pg)).toFixed(2)); graf.e.style.opacity = eo(pr(t, t0 - .2, .4)).toFixed(3);
+    da.setAttribute('opacity', eo(pr(t, tApa + .4, .3)).toFixed(3)); db.setAttribute('opacity', eo(pr(t, tDev + .9, .3)).toFixed(3));
+    pn.setAttribute('opacity', eo(pr(t, tPos, .4)).toFixed(3)); gh.setAttribute('opacity', (.9 * eo(pr(t, tMos, .5))).toFixed(3));
+    um(pin, t, tPos, tfim + 3); pulso(B.e, t, tHora, .03, .7);
+    // devolução
+    posTitulo(tit2, t, u0 - .9, u0 - .45);
+    um(a, t, uVen); gi(F, 0, t, uVol - .7); fluxo(F.e, 0, t, uVol - .6, .8, { luz: [uVol - .4, .9], fica: .5 }); um(e, t, uVol - .1); um(k1, t, uVol);
+    um(c, t, uCom); gi(F, 1, t, uSai - .7); fluxo(F.e, 1, t, uSai - .6, .8, { luz: [uSai - .4, .9], fica: .5 }); um(k2, t, uSai);
+    um(k3, t, uVal); pulso(k3.e, t, uFora, .03, .7);
+  };
+}
+
+// =====================================================================================================================
+// cap17 · linhas 4 e 5 · "Foi uma venda pra Fundição Bandeira do Vale: a nota saiu no dia trinta de outubro, mas o pedido só foi finalizado no dia três de novembro." /
+// "O fiscal segue as notas. O operacional segue as compras, os pedidos e o pátio. Por isso, os dois podem dar diferente."  (a tela mostra Saídas: "+600 nota a mais")
+function fiscalOp() {
+  const t0 = W(4, 'foi'), tVen = W(4, 'venda'), tNota = W(4, 'nota', 2), tSaiu = W(4, 'saiu'), tOut = W(4, 'outubro'), tPed = W(4, 'pedido'), tNov = W(4, 'novembro'),
+    tFis = W(5, 'fiscal'), tNts = W(5, 'notas'), tOpe = W(5, 'operacional'), tCom = W(5, 'compras'), tDif = W(5, 'diferente'), tfim = W(5, 'diferente', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const XL = -470, XN = -60, XP = 300, XT = 120, YF = -30, YO = 95, CW = 250;
+  const hd = chip(X, 'factory', 'Venda · Metal amarelo · Fundição Bandeira do Vale', 0, -190, 'n');
+  const lf = X(cartaoP('file-text', 'Fiscal', 'segue as notas', 'n', 300), XL, YF), lo = X(cartaoP('package', 'Operacional', 'segue as compras, os pedidos e o pátio', 'n', 300), XL, YO);
+  const nf = X(cartaoP('file-text', 'NF-e', '30/10', 'n', CW), XN, YF), pd = X(cartaoP('package', 'Pedido finalizado', '03/11', 'n', CW), XP, YO);
+  const res = X(cartaoP('trending-up', 'Nota a mais', '+600 kg em outubro', 'res', CW), XP, YF);
+  const fm = chip(X, 'calendar-days', 'Fim de outubro', XT, -125, '', 220);
+  const lin = fios(X, [{ pts: [[XT, -96], [XT, 176]] }], { base: 'rgba(255,255,255,.3)', lw: 3 });
+  const dd = chip(X, 'arrow-right-left', 'Os dois podem dar diferente', 0, 205, 'n', 430);
+  const tit = titulo('Estoque fiscal', 'Fiscal × operacional', 'escuro');
+  const S = enquadraRet(EIXO, ret(hd, lf, lo, nf, pd, res, fm, lin, dd), { ...SEG, max: 1.3 / EE });
+  cam3(S, t0, tNota, tfim);
+  return t => {
+    clima(1); GL.style.visibility = 'hidden'; posTitulo(tit, t, t0 - .9, t0 - .45);
+    um(res, t, t0 + .05); um(hd, t, tVen); um(lf, t, tNota - .1); um(nf, t, tSaiu); um(fm, t, tOut); aparece(lin, t, tOut + .1); fluxo(lin.e, 0, t, tOut + .15, 1.0, { luz: [tOut + .4, 1.2], fica: .6 });
+    um(lo, t, tPed - .15); um(pd, t, tPed + .15); pulso(pd.e, t, tNov, .035, .7);
+    subDe(parte(lf.e, 0), t, tFis); subDe(parte(lo.e, 0), t, tOpe); pulso(lf.e, t, tNts, .03, .7); pulso(lo.e, t, tCom, .03, .7);
+    um(dd, t, tDif - .6);
+  };
+}
+
+// =====================================================================================================================
+// cap19 · linhas 0 a 3 · duas estações: o que vai no pacote (linha 0) e para onde ele vai (linhas 1 a 3)
+function pacote() {
+  const t0 = W(0, 'e'), tXml = W(0, 'xml'), tPdf = W(0, 'pdf'), tPla = W(0, 'planilha'), tRes = W(0, 'resumo'), tMar = W(0, 'marcou'), tAfim = W(0, 'fornecedores', 1, 'e'),
+    tMan = W(1, 'manda'), tPac = W(1, 'pacote'), tCt1 = W(1, 'contador'), tEma = W(1, 'e-mail'), tPas = W(1, 'pasta'),
+    tCon = W(2, 'confere'), tLan = W(2, 'lanca'), tCha = W(2, 'chama'), tXm = W(3, 'xml'), tBai = W(3, 'baixe'), tCop = W(3, 'copia'), tfim = W(3, 'contador', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false }); const OX = 1700; E.fundo(OX * EE, 0, { aneis: false });
+  const Z = (html, x, y, o) => X(html, x + OX, y, o);
+  // estação A
+  const zip = chip(X, 'file-archive', 'Exportação Contábil - Recicla Vale Metais - Outubro de 2026.zip', 0, -150, 'n', 780);
+  const XA = -270, XB = 270, CWA = 470;
+  const ca = [['folder', 'xmls', 'saída e entrada', XA, -52], ['file-text', 'danfes', 'o PDF de cada nota', XA, 54], ['folder', 'destinadas', 'notas dos fornecedores, se marcado', XA, 160],
+    ['file-spreadsheet', 'Relacao-Notas-Fiscais.xlsx', 'a planilha com a relação das notas', XB, -52], ['file-text', 'Relacao-Notas-Fiscais.pdf', 'o resumo em PDF', XB, 54]]
+    .map(([i, r, s, x, y]) => X(cartaoP(i, r, s, 'n', CWA), x, y));
+  const tit = titulo('Contador', 'O pacote do mês', 'escuro');
+  const SA = enquadraRet(EIXO, ret(zip, ...ca), { ...SEG, max: 1.3 / EE });
+  // estação B
+  const pc = Z(cartaoP('file-archive', 'Pacote do mês', 'Outubro de 2026', 'res', 300), -450, -70), cp = Z(cartaoP('hard-drive', 'Cópia com você', 'guarde os XML todo mês', 'n', 300), -450, 80);
+  const em = chip(Z, 'mail', 'Por e-mail', -30, -128, '', 340), pa = chip(Z, 'folder-open', 'Numa pasta compartilhada', -30, -34, '', 340);
+  const ct = Z(cartaoP('calculator', 'Contador', '', 'n', 300), 400, -70);
+  const s = [['check', 'Confere as notas do mês', 28], ['book-open', 'Lança na contabilidade', 82], ['phone-call', 'Te chama se algo não bater', 136]].map(([i, r, y]) => chip(Z, i, r, 400, y, '', 320));
+  const rp = chip(Z, 'shield-check', 'Guardar os XML é responsabilidade da empresa', -30, 195, 'n', 580);
+  const xa = -450 + pc.w / 2 + 10, xb = 400 - ct.w / 2 - 10;
+  const F = fios(X, [{ pts: [[xa + OX, -70], [OX - 30 - 170 - 10, -128]], cv: true }, { pts: [[xa + OX, -70], [OX - 30 - 170 - 10, -34]], cv: true }, { pts: [[OX - 30 + 170 + 10, -128], [xb + OX, -76]], cv: true }, { pts: [[OX - 30 + 170 + 10, -34], [xb + OX, -64]], cv: true }]);
+  const SB = enquadraRet(EIXO, ret(pc, cp, em, pa, ct, ...s, rp, F), { ...SEG, max: 1.3 / EE });
+  const tOutA = tAfim + .3, tChega = tMan + .15;
+  camera([[t0 - 3, SA], [tAfim + .05, deriva(SA, .985, .03), 'lin'], [tChega, SB], [tCon, deriva(SB, .985, .03), 'lin'], [tfim + 2.5, deriva(SB, .985, -.015), 'lin']]);
+  return t => {
+    clima(1); GL.style.visibility = 'hidden'; posTitulo(tit, t, t0 - .9, t0 - .45);
+    um(zip, t, t0 + .3, tOutA);
+    um(ca[0], t, tXml, tOutA); um(ca[1], t, tPdf, tOutA); um(ca[3], t, tPla, tOutA); um(ca[4], t, tRes, tOutA); um(ca[2], t, tMar, tOutA);
+    um(pc, t, tPac); um(ct, t, tCt1 + .1); gi(F, 0, t, tEma - .45); gi(F, 1, t, tPas - .45); gi(F, 2, t, tPas); gi(F, 3, t, tPas + .15);
+    um(em, t, tEma); um(pa, t, tPas); fluxo(F.e, 0, t, tEma - .35, .6, { luz: [tEma - .2, .8], fica: .5 }); fluxo(F.e, 1, t, tPas - .35, .6, { luz: [tPas - .2, .8], fica: .5 });
+    fluxo(F.e, 2, t, tPas + .1, .7, { luz: [tPas + .25, .8], fica: .5 }); fluxo(F.e, 3, t, tPas + .25, .7, { luz: [tPas + .4, .8], fica: .5 });
+    um(s[0], t, tCon); um(s[1], t, tLan); um(s[2], t, tCha);
+    um(rp, t, tXm); um(cp, t, tCop);
+  };
+}
+
+const CAPS = { 0: dia, 1: manifesto, 3: percurso, 5: encerrar, 6: recusas, 7: servico, 16: estornoDevolucao, 17: fiscalOp, 19: pacote };
+cena(d => CAPS[d.cap](d), { fov: 26 });
+</script></body></html>

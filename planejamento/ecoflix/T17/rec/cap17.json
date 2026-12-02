@@ -1,6 +1,6 @@
 {
  "name": "t17-cap17",
- "title": "T17 · Cap. 17 · Fiscal e operacional (narração 84,7 s ESTIMADA; marcas L1..L8 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T14:40:00-03:00)",
+ "title": "T17 · Cap. 17 · Fiscal e operacional (narração 70,2 s; marcas L1..L8 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T14:40:00-03:00)",
  "seed": "t17-cap17",
  "pace": 0.5,
  "cps": 9,
@@ -111,7 +111,7 @@
     "exact": true,
     "within": "[aria-label='Navegação da seção']"
    },
-   "at": 1.14,
+   "at": 0.62,
    "label": "aba Fiscal × operacional"
   },
   {
@@ -121,7 +121,7 @@
     "within": "main"
    },
    "seconds": 0.4,
-   "at": 6.25,
+   "at": 4.8,
    "label": "Comparação por material",
    "optional": true,
    "timeout": 4
@@ -132,7 +132,7 @@
     "selector": "main button[role=combobox]",
     "hasText": "Este mês"
    },
-   "at": 9.04,
+   "at": 7.42,
    "label": "período: Mês passado (abre)",
    "noScroll": true
   },
@@ -143,13 +143,13 @@
     "name": "Mês passado",
     "exact": true
    },
-   "at": 10.4,
+   "at": 8.6,
    "label": "período: Mês passado"
   },
   {
    "do": "mark",
    "name": "L2",
-   "at": 12.47
+   "at": 10.32
   },
   {
    "do": "hover",
@@ -159,7 +159,7 @@
     "within": "main"
    },
    "seconds": 0.6,
-   "at": 19.51,
+   "at": 15.6,
    "label": "Entradas com diferença (Compras × notas de entrada)",
    "optional": true,
    "timeout": 4
@@ -172,7 +172,7 @@
     "within": "main"
    },
    "seconds": 0.6,
-   "at": 21.25,
+   "at": 16.8,
    "label": "Saídas com diferença (Vendas × notas de saída)",
    "optional": true,
    "timeout": 4
@@ -185,7 +185,7 @@
     "within": "main"
    },
    "seconds": 0.6,
-   "at": 22.62,
+   "at": 17.92,
    "label": "Materiais conferindo (Pedidos e notas batem)",
    "optional": true,
    "timeout": 4
@@ -198,7 +198,7 @@
     "within": "main"
    },
    "seconds": 0.8,
-   "at": 23.68,
+   "at": 18.96,
    "label": "Alertas",
    "optional": true,
    "timeout": 4
@@ -206,12 +206,12 @@
   {
    "do": "mark",
    "name": "L3",
-   "at": 25.11
+   "at": 20.16
   },
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}const se=document.scrollingElement;return se&&se.scrollHeight>se.clientHeight+4?se:null};const el=[...document.querySelectorAll(\"main *\")].find(e=>e.children.length===0&&e.offsetParent!==null&&e.textContent.trim()===\"Metal amarelo (latão)\");if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';const dy=Math.round(el.getBoundingClientRect().top-420);if(Math.abs(dy)<3)return 'ok';const y0=c.scrollTop,t0=performance.now();await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/900),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTo({top:y0+dy*e,behavior:'instant'});p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 25.11,
+   "at": 20.16,
    "label": "rola até o metal amarelo"
   },
   {
@@ -220,7 +220,7 @@
     "selector": "main tbody tr:has-text('Metal amarelo') td >> nth=3"
    },
    "seconds": 1.6,
-   "at": 27.02,
+   "at": 22.03,
    "label": "Metal amarelo, Entradas: compras 500, notas 0, diferença −500 sem nota",
    "optional": true,
    "timeout": 4
@@ -228,7 +228,7 @@
   {
    "do": "mark",
    "name": "L4",
-   "at": 33.81
+   "at": 27.77
   },
   {
    "do": "hover",
@@ -236,7 +236,7 @@
     "selector": "main tbody tr:has-text('Metal amarelo') td >> nth=3"
    },
    "seconds": 1.2,
-   "at": 40.4,
+   "at": 33.29,
    "label": "(continua) compra de pessoa física sem nota",
    "optional": true,
    "timeout": 4
@@ -244,7 +244,7 @@
   {
    "do": "mark",
    "name": "L5",
-   "at": 43.73
+   "at": 36.09
   },
   {
    "do": "hover",
@@ -252,7 +252,7 @@
     "selector": "main tbody tr:has-text('Metal amarelo') td >> nth=6"
    },
    "seconds": 1.6,
-   "at": 43.73,
+   "at": 36.11,
    "label": "Metal amarelo, Saídas: vendas 500, notas 1.100, diferença +600 nota a mais",
    "optional": true,
    "timeout": 4
@@ -276,23 +276,23 @@
    "by": 0,
    "duration": 0.3,
    "after": 0,
-   "at": 47.47,
+   "at": 39.87,
    "label": "cursor em repouso (a ilustração fiscal × operacional entra)"
   },
   {
    "do": "mark",
    "name": "L6",
-   "at": 58.58
+   "at": 48.43
   },
   {
    "do": "mark",
    "name": "L7",
-   "at": 68.19
+   "at": 56.83
   },
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}const se=document.scrollingElement;return se&&se.scrollHeight>se.clientHeight+4?se:null};const el=[...document.querySelectorAll(\"main *\")].filter(e=>e.offsetParent!==null&&e.textContent.trim().startsWith(\"Como ler a diferença (notas − pedidos)\")).sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';const dy=Math.round(el.getBoundingClientRect().top-260);if(Math.abs(dy)<3)return 'ok';const y0=c.scrollTop,t0=performance.now();await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/900),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTo({top:y0+dy*e,behavior:'instant'});p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 68.19,
+   "at": 56.83,
    "label": "rola até Como ler a diferença"
   },
   {
@@ -302,7 +302,7 @@
     "within": "main"
    },
    "seconds": 2.0,
-   "at": 70.9,
+   "at": 59.87,
    "label": "Como ler a diferença: Sem nota, Nota a mais, Pedidos não finalizados",
    "optional": true,
    "timeout": 4
@@ -310,12 +310,12 @@
   {
    "do": "mark",
    "name": "L8",
-   "at": 77.04
+   "at": 64.73
   },
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}const se=document.scrollingElement;return se&&se.scrollHeight>se.clientHeight+4?se:null};const el=document.querySelector('main h1, main h2, main table, main [role=tablist]');const c=rolagem(el);if(!c)return 'SEM ROLAGEM';const y0=c.scrollTop,t0=performance.now();if(y0<3)return 'ok';await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/600),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTo({top:y0*(1-e),behavior:'instant'});p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return 'topo'})()",
-   "at": 77.04,
+   "at": 64.73,
    "label": "volta ao topo"
   },
   {
@@ -325,7 +325,7 @@
     "name": "Exportar",
     "exact": true
    },
-   "at": 77.63,
+   "at": 65.35,
    "label": "Exportar (abre)",
    "noScroll": true
   },
@@ -336,7 +336,7 @@
     "name": "PDF"
    },
    "seconds": 0.5,
-   "at": 79.55,
+   "at": 66.43,
    "label": "Exportar estoque fiscal: PDF",
    "noScroll": true,
    "optional": true,
@@ -349,7 +349,7 @@
     "name": "Excel"
    },
    "seconds": 0.8,
-   "at": 80.77,
+   "at": 67.47,
    "label": "Exportar estoque fiscal: Excel",
    "noScroll": true,
    "optional": true,
@@ -358,7 +358,7 @@
   {
    "do": "press",
    "key": "Escape",
-   "at": 82.97,
+   "at": 69.37,
    "label": "fecha o menu (sem baixar)"
   },
   {
@@ -369,7 +369,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 84.68
+   "at": 70.16
   }
  ]
 }

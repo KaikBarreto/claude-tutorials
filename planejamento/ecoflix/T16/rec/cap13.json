@@ -1,6 +1,6 @@
 {
  "name": "t16-cap13",
- "title": "T16 · Cap. 13 · Outras operações (narração ESTIMADA 65,7 s; marcas L1..L4 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
+ "title": "T16 · Cap. 13 · Outras operações (narração 57,1 s; marcas L1..L4 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
  "seed": "t16-cap13",
  "pace": 0.5,
  "cps": 40,
@@ -93,6 +93,11 @@
  ],
  "steps": [
   {
+   "do": "mark",
+   "name": "L1",
+   "at": 0
+  },
+  {
    "do": "click",
    "target": {
     "role": "button",
@@ -104,16 +109,11 @@
    "label": "Nova Nota"
   },
   {
-   "do": "mark",
-   "name": "L1",
-   "at": 0.4
-  },
-  {
    "do": "click",
    "target": {
     "selector": "[role=dialog] :text-is('NF-e de Saída')"
    },
-   "at": 1.57,
+   "at": 0.9,
    "label": "NF-e de Saída"
   },
   {
@@ -126,7 +126,7 @@
    "target": {
     "selector": "[role=dialog] div:has(> label:text-is('Natureza da Operação')) button[role=combobox]"
    },
-   "at": 3.5,
+   "at": 2.38,
    "label": "zoom: Natureza da Operação (abre a lista)"
   },
   {
@@ -136,7 +136,7 @@
     "name": "Remessa para conserto"
    },
    "seconds": 0.3,
-   "at": 7.32,
+   "at": 5.76,
    "label": "Remessa para conserto",
    "noScroll": true,
    "optional": true,
@@ -148,8 +148,8 @@
     "role": "option",
     "name": "Remessa para demonstração"
    },
-   "seconds": 0.26,
-   "at": 9.14,
+   "seconds": 0.15,
+   "at": 7.04,
    "label": "Remessa para demonstração",
    "noScroll": true,
    "optional": true,
@@ -162,7 +162,7 @@
     "name": "Transferência de mercadorias"
    },
    "seconds": 0.3,
-   "at": 10.35,
+   "at": 8.08,
    "label": "Transferência de mercadorias",
    "noScroll": true,
    "optional": true,
@@ -175,7 +175,7 @@
     "name": "Baixa de estoque por perda"
    },
    "seconds": 0.3,
-   "at": 12.78,
+   "at": 9.84,
    "label": "Baixa de estoque por perda",
    "noScroll": true,
    "optional": true,
@@ -187,8 +187,8 @@
     "role": "option",
     "name": "Outra operação"
    },
-   "seconds": 1.0,
-   "at": 16.95,
+   "seconds": 0.99,
+   "at": 13.6,
    "label": "Outra operação",
    "noScroll": true,
    "optional": true,
@@ -197,7 +197,7 @@
   {
    "do": "mark",
    "name": "L2",
-   "at": 19.89
+   "at": 15.54
   },
   {
    "do": "click",
@@ -205,7 +205,7 @@
     "role": "option",
     "name": "Baixa de estoque por perda"
    },
-   "at": 24.36,
+   "at": 19.5,
    "label": "escolhe Baixa de estoque por perda",
    "noScroll": true
   },
@@ -215,7 +215,7 @@
     "selector": "[role=dialog] :text-matches('^Nota emitida contra a própria empresa')"
    },
    "seconds": 1.0,
-   "at": 27.47,
+   "at": 22.06,
    "label": "zoom: Nota emitida contra a própria empresa",
    "optional": true,
    "timeout": 4
@@ -226,7 +226,7 @@
     "selector": "[role=dialog] label:text-is('CFOP')"
    },
    "seconds": 0.8,
-   "at": 31.04,
+   "at": 24.54,
    "label": "CFOP 5927",
    "optional": true,
    "timeout": 4
@@ -237,16 +237,11 @@
    "label": "confere baixa por perda: CFOP 5927, sem cliente"
   },
   {
-   "do": "mark",
-   "name": "L3",
-   "at": 36.79
-  },
-  {
    "do": "click",
    "target": {
     "selector": "[role=dialog] button:text-is('Avançar')"
    },
-   "at": 37.39,
+   "at": 29.72,
    "label": "Avançar",
    "noScroll": true
   },
@@ -296,11 +291,16 @@
    "clear": true
   },
   {
+   "do": "mark",
+   "name": "L3",
+   "at": 34.52
+  },
+  {
    "do": "click",
    "target": {
     "selector": "[role=dialog] button:has-text('Incluir')"
    },
-   "at": 38.13,
+   "at": 35.52,
    "label": "Incluir (80 kg de Papelão)"
   },
   {
@@ -308,7 +308,7 @@
    "target": {
     "selector": "[role=dialog] button:text-is('Dados')"
    },
-   "at": 39.85,
+   "at": 36.7,
    "label": "aba Dados"
   },
   {
@@ -317,7 +317,7 @@
     "selector": "[role=dialog] label[for='baixa-estoque-perda']"
    },
    "seconds": 1.0,
-   "at": 42.25,
+   "at": 38.74,
    "label": "zoom: Dar baixa no estoque físico ao autorizar (desmarcado)",
    "optional": true,
    "timeout": 4
@@ -333,7 +333,7 @@
     "selector": "#baixa-estoque-perda"
    },
    "seconds": 1.5,
-   "at": 47.26,
+   "at": 43.06,
    "label": "a caixa de marcar (sem marcar)",
    "optional": true,
    "timeout": 4
@@ -341,14 +341,14 @@
   {
    "do": "mark",
    "name": "L4",
-   "at": 56.34
+   "at": 49.72
   },
   {
    "do": "click",
    "target": {
     "selector": "[role=dialog] button[aria-label='Sair da nova nota fiscal']"
    },
-   "at": 63.02,
+   "at": 55.22,
    "label": "Sair",
    "noScroll": true
   },
@@ -374,7 +374,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 65.66
+   "at": 57.08
   }
  ]
 }

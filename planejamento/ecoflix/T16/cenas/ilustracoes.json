@@ -1,32 +1,305 @@
 [
- {"cap": 0, "id": "ilu00_carga", "de": [0, "Oi", 1], "ate": [1, "NF-e", 1], "cauda": 0.6, "3d": "cenas3d/cena3d.html", "resumo": "o pátio carrega o cobre e a carga só sai pela cancela com a nota, rumo à fundição", "mostra": ["NF-e", "Recicla Vale Metais", "Fundição", "cobre toda semana"]},
- {"cap": 1, "id": "ilu01_entrada_saida", "de": [4, "nota", 1], "ate": [4, "fornecedor", 1], "cauda": 0.6, "resumo": "saída é a nota da venda (o caminhão vai ao cliente); entrada é a da compra (a catadora chega do fornecedor)", "mostra": ["Recicla Vale Metais", "Saída", "NF-e", "Cliente", "Entrada", "Fornecedor"]},
- {"cap": 2, "id": "ilu02_assina", "de": [3, "certificado", 1], "ate": [3, "SEFAZ", 1], "cauda": 0.6, "resumo": "o certificado assina a nota e ela chega na SEFAZ; sem a assinatura, bate na barreira e volta", "mostra": ["Certificado digital", "CNPJ da empresa", "NF-e", "SEFAZ"]},
- {"cap": 2, "id": "ilu02_ordem", "de": [4, "certificado", 1], "ate": [4, "impostos", 1], "cauda": 0.6, "resumo": "a ordem da configuração: o certificado é a primeira etapa, depois a empresa, por último os impostos", "mostra": ["Certificado", "Empresa", "Impostos"], "clima": "dados", "v3": "pendente"},
- {"cap": 3, "id": "ilu03_validade", "de": [5, "A1", 1], "ate": [5, "CNPJ", 1], "cauda": 0.6, "resumo": "o A1 do CNPJ cabe em um ano; o arquivo da certificadora passa do ano e a validade não confere", "mostra": ["1 ano", "A1 do CNPJ", "Arquivo da certificadora", "Validade não confere"]},
- {"cap": 4, "id": "ilu04_padrao", "de": [12, "Tudo", 1], "ate": [12, "aplica", 1], "cauda": 0.6, "resumo": "a configuração de impostos vale para toda nota em que nenhum cenário se aplica", "mostra": ["Impostos: o padrão", "NF-e", "Venda", "Compra", "nenhum cenário"]},
- {"cap": 5, "id": "ilu05_cenarios", "de": [7, "Cadastre", 1], "ate": [7, "específica", 1], "cauda": 0.6, "resumo": "funil do padrão à exceção: a nota da Fundição serve em duas regras e vale a mais específica", "mostra": ["Impostos (padrão)", "Toda venda", "regra geral", "Venda para a Fundição", "exceção", "Venda de cobre", "Fundição Bandeira do Vale"]},
- {"cap": 6, "id": "ilu06_sequencia", "de": [1, "Quem", 1], "ate": [1, "dali", 1], "cauda": 0.6, "resumo": "a fila de notas da série 1 termina na última; a numeração continua dali com a próxima", "mostra": ["Série 1", "Nº 1248", "última", "Nº 1249", "próxima"]},
- {"cap": 7, "id": "ilu07_placa", "de": [2, "Veículo", 1], "ate": [2, "entrega", 1], "cauda": 0.6, "3d": "cenas3d/cena3d.html", "resumo": "a placa sai do caminhão e pousa no quadro Transporte da nota", "mostra": ["NF-e", "Transporte", "FJR3B27"]},
- {"cap": 8, "id": "ilu08_cota", "de": [2, "Toda", 1], "ate": [5, "hora", 1], "cauda": 0.6, "resumo": "o que entra na cota do mês (cancelada também) e o limite: âmbar perto, vermelho no limite, +5 de tolerância, cadeado e subir de nível (as duas marcações do roteiro numa janela só)", "mostra": ["Cota do mês", "nota de mercadoria", "nota de serviço", "manifesto de transporte", "MTR", "CDF", "notas recebidas", "nota cancelada", "depois de ativar", "0", "limite", "+5", "tolerância", "subir de nível"]},
- {"cap": 9, "id": "ilu09_caminho", "de": [12, "Quando", 1], "ate": [12, "vale", 1], "cauda": 0.6, "resumo": "o certificado assina, a nota vai à SEFAZ, é conferida, autorizada e volta com o protocolo", "mostra": ["Certificado digital", "NF-e", "SEFAZ", "Protocolo", "Autorizada"]},
- {"cap": 10, "id": "ilu10_liquido", "de": [4, "peso", 1], "ate": [5, "líquido", 1], "cauda": 0.6, "3d": "cenas3d/cena3d.html", "resumo": "a balança marca o bruto, a tara e a impureza saem, o líquido vai para a nota; o ticket (bruto) não é a nota (líquido)", "mostra": ["PESO BRUTO", "PESO LÍQUIDO", "506 kg", "500 kg", "Tara e impureza", "6 kg", "NF-e", "Cobre mel", "R$ 47,90/kg", "Total", "R$ 23.950,00", "Ticket de pesagem", "Peso bruto", "≠"]},
- {"cap": 11, "id": "ilu11b_origem_imposto", "de": [3, "cenário", 1], "ate": [3, "contador", 1], "cauda": 0.6, "resumo": "de onde vem cada imposto da nota: o cenário marca o ICMS, o cadastro do cliente (indústria) marca PIS e COFINS, o padrão marca o resto", "mostra": ["NF-e 1250", "ICMS", "cenário", "PIS e COFINS", "cadastro do cliente", "indústria", "CFOP", "padrão"], "clima": "dados", "v3": "pendente"},
- {"cap": 12, "id": "ilu11_consolida", "de": [5, "itens", 1], "ate": [5, "misto", 1], "cauda": 0.6, "resumo": "as três compras do caixa juntam os itens iguais numa nota consolidada", "mostra": ["Dona Cida", "Valdir", "latinha", "papelão", "ferro misto", "NF-e", "Uma nota consolidada", "Alumínio latinha", "64 kg", "Papelão", "180 kg", "Ferro misto", "410 kg"]},
- {"cap": 14, "id": "ilu14b_inscricao", "de": [4, "Se", 1], "ate": [4, "ativa", 1], "cauda": 0.6, "resumo": "dois casos: cliente com inscrição estadual ativa, a nota fica barrada até a inscrição entrar no cadastro; cliente isento de verdade, a nota passa só com um aviso", "mostra": ["empresa com inscrição estadual", "nota travada", "empresa isenta", "só avisa"], "clima": "dados", "v3": "pendente"},
- {"cap": 15, "id": "ilu15b_rejeitada", "de": [1, "Nota", 1], "ate": [1, "novo", 1], "cauda": 0.6, "resumo": "rejeitada não é cancelada: a nota volta da SEFAZ com o motivo, não vale como nota e o número não foi usado; o caminho é corrigir e mandar de novo", "mostra": ["NF-e 1252", "SEFAZ", "motivo", "não vale como nota", "número não usado", "corrigir e reenviar"], "clima": "dados", "v3": "pendente"},
- {"cap": 15, "id": "ilu15c_recusas", "de": [9, "As", 1], "ate": [10, "próximas", 1], "cauda": 0.6, "resumo": "as recusas mais comuns e o conserto de cada uma, mais a instabilidade da SEFAZ", "mostra": ["CNPJ não habilitado", "o contador credencia na SEFAZ", "Inscrição estadual do cliente", "corrigir o cadastro", "NCM inexistente", "corrigir o item e o material", "Certificado", "enviar o A1 vigente do CNPJ", "Instabilidade da SEFAZ", "esperar e enviar de novo"], "clima": "dados", "v3": "pendente"},
- {"cap": 16, "id": "ilu16b_prazo", "de": [3, "O", 1], "ate": [3, "pouco", 1], "cauda": 0.6, "resumo": "a régua do prazo de cancelamento: 24 horas é o prazo normal, até 20 dias a SEFAZ ainda costuma aceitar, depois disso só a nota de devolução", "mostra": ["autorização", "24 horas", "prazo normal", "até 20 dias", "fora do prazo normal", "devolução"], "clima": "dados", "v3": "pendente"},
- {"cap": 16, "id": "ilu12_corrigir", "de": [4, "Já", 1], "ate": [4, "nota", 1], "cauda": 0.6, "resumo": "a nota cancelada fica cinza com o carimbo; a que continua valendo ganha a carta de correção grampeada", "mostra": ["NF-e", "Cancelada", "Autorizada", "Transporte", "FJR3B27", "Carta de Correção", "Onde se lê", "leia-se", "GKM5D18"]},
- {"cap": 17, "id": "ilu17b_devolucao", "de": [0, "E", 1], "ate": [0, "devolução", 1], "cauda": 0.6, "resumo": "a carga volta: 40 kg de cobre com mistura saem da fundição de volta para o pátio, e nasce uma nota de devolução ligada à nota 1250", "mostra": ["Fundição", "Recicla Vale Metais", "40 kg de cobre", "NF-e 1250", "devolução"], "clima": "fisico", "v3": "pendente"},
- {"cap": 17, "id": "ilu17c_sentidos", "de": [8, "E", 1], "ate": [8, "cliente", 1], "cauda": 0.6, "resumo": "os dois sentidos da devolução: o cliente devolve a venda (NF-e de Entrada, Devolução de venda); você devolve a compra (NF-e de Saída, Devolução de compra)", "mostra": ["o cliente devolve a venda", "NF-e de Entrada", "Devolução de venda", "você devolve a compra", "NF-e de Saída", "Devolução de compra"], "clima": "fisico", "v3": "pendente"},
- {"cap": 18, "id": "ilu18b_diferenca", "de": [0, "Último", 1], "ate": [0, "diferença", 1], "cauda": 0.6, "resumo": "a nota 1250 saiu a R$ 47,90 o quilo e o combinado era R$ 48,40; a complementar leva só a diferença, R$ 0,50 por quilo", "mostra": ["NF-e 1250", "R$ 47,90 o quilo", "combinado: R$ 48,40", "complementar", "só a diferença", "R$ 0,50 o quilo"], "clima": "dados", "v3": "pendente"},
- {"cap": 19, "id": "ilu13_inutilizar", "de": [0, "Esses", 1], "ate": [1, "nota", 1], "cauda": 0.6, "resumo": "a fila de números da série 1, de 1246 a 1254: 1248 a 1254 viraram nota (a 1249 cancelada); 1246 e 1247 ficaram vazios e ganham o cadeado da inutilização", "mostra": ["Série 1", "1246", "1247", "1248", "1249", "cancelada", "1250", "1251", "1252", "1253", "1254", "inutilizar"], "clima": "dados", "v3": "pendente"},
- {"cap": 20, "id": "ilu14_danfe_xml", "de": [0, "Toda", 1], "ate": [1, "guarda", 1], "cauda": 0.6, "3d": "cenas3d/cena3d.html", "resumo": "a nota autorizada tem dois arquivos: o DANFE vai com a carga no caminhão e o XML vai para a pasta do contador", "mostra": ["NF-e", "Autorizada", "DANFE", "XML", "Contador"]},
- {"cap": 20, "id": "ilu20b_comprovante_notinha", "tipo": "comprovante", "cena": "pdf", "de": [2, "Comprovante", 1], "ate": [2, "térmica", 1], "cauda": 1.0, "anexo": "rec/t16/arquivos/cap20-comprovante-notinha-1250.pdf", "clima": "dados", "resumo": "o comprovante térmico REAL da NF-e 1250 (o app gera o PDF no Comprovante (Notinha) e abre na aba nova; o robô devolve o PDF, rec/t16/arquivos/cap20-comprovante-notinha-1250.pdf): a câmera desce do emitente ao total e à chave; marca-texto em RESUMO DA NOTA FISCAL", "mostra": ["RESUMO DA NOTA FISCAL", "Nº 1250 Série 1", "Destinatário: Fundição Bandeira do Vale Ltda", "Cobre mel 500 KG", "TOTAL R$ 23.950,00"], "v3": "pendente"},
- {"cap": 20, "id": "ilu20c_danfe_pdf", "tipo": "comprovante", "cena": "pdf", "de": [3, "Download", 1], "ate": [3, "carga", 1], "cauda": 1.0, "anexo": "pendente: DANFE de exemplo do Kaik (salvar em rec/t16/arquivos/danfe-exemplo-1250-kaik.pdf)", "clima": "dados", "resumo": "DANFE de exemplo do Kaik (28/11, PENDENTE de receber): gerada pelo próprio gerador do app em homologação, NF-e 1250, Fundição Bandeira do Vale (CNPJ fictício 94.716.352/0001-91), Cobre mel 500 kg × R$ 47,90 = R$ 23.950,00, \"SEM VALOR FISCAL\". Ao receber: conferir que é o modelo de ANTES de 01/12/2026 (sem o quadro IBS/CBS; se vier o modelo novo, não usar) e que o destinatário saiu como \"Fundição Bandeira do Vale Ltda\" (a homologação do motor troca a razão social por \"NF-E EMITIDA EM AMBIENTE DE HOMOLOGACAO - SEM VALOR FISCAL\"); a nota da aula é de produção e autorizada: a marca \"SEM VALOR FISCAL\" fica coberta na cena ou o Kaik decide.", "mostra": ["DANFE", "NF-e nº 1250", "Série 1", "Recicla Vale Metais Ltda", "Fundição Bandeira do Vale Ltda", "Cobre mel", "500 KG", "47,90", "R$ 23.950,00"], "v3": "pendente", "anexo_antigo": "rec/t16/arquivos/cap20-danfe-1250.pdf (DANFE fictício simples do backend falso: não usar na cena)"},
- {"cap": 21, "id": "ilu15_recebida", "de": [1, "Quando", 1], "ate": [1, "aqui", 1], "cauda": 0.6, "resumo": "o fornecedor emite contra o CNPJ da Recicla Vale, a nota passa pela SEFAZ e cai sozinha nas Notas Recebidas", "mostra": ["Fornecedor", "SEFAZ", "NF-e", "Destinatário", "Recicla Vale Metais", "CNPJ", "Notas Recebidas", "Recurso ativo"]},
- {"cap": 22, "id": "ilu16_manifestar", "de": [1, "responder", 1], "ate": [1, "entra", 1], "cauda": 0.6, "resumo": "manifestar é responder à SEFAZ (as três respostas, ainda apagadas); a ciência chega sozinha", "mostra": ["NF-e", "Emitente", "Auto Peças Vale Forte", "Confirmar operação", "Desconhecer operação", "Operação não realizada", "SEFAZ", "Ciência"]},
- {"cap": 23, "id": "ilu17_casamento", "de": [5, "casa", 1], "ate": [6, "escolher", 1], "cauda": 0.6, "resumo": "cada nome do XML casa com um material: igual = alta, palavras em comum = confira, baixa = você escolhe", "mostra": ["No XML", "No cadastro", "ALUMINIO LATINHA", "PLASTICO PET PRENSADO", "Alumínio latinha", "Plástico PET", "alta", "confira", "baixa", "você escolhe"]},
- {"cap": 24, "id": "ilu24b_danfe_pdf", "tipo": "comprovante", "cena": "pdf", "de": [4, "baixou", 1], "ate": [4, "XML", 1], "cauda": 0.6, "anexo": "pendente: DANFE de exemplo do Kaik (salvar em rec/t16/arquivos/danfe-exemplo-1250-kaik.pdf)", "clima": "dados", "resumo": "DANFE de exemplo do Kaik (28/11, PENDENTE de receber): gerada pelo próprio gerador do app em homologação, NF-e 1250, Fundição Bandeira do Vale (CNPJ fictício 94.716.352/0001-91), Cobre mel 500 kg × R$ 47,90 = R$ 23.950,00, \"SEM VALOR FISCAL\". Ao receber: conferir que é o modelo de ANTES de 01/12/2026 (sem o quadro IBS/CBS; se vier o modelo novo, não usar) e que o destinatário saiu como \"Fundição Bandeira do Vale Ltda\" (a homologação do motor troca a razão social por \"NF-E EMITIDA EM AMBIENTE DE HOMOLOGACAO - SEM VALOR FISCAL\"); a nota da aula é de produção e autorizada: a marca \"SEM VALOR FISCAL\" fica coberta na cena ou o Kaik decide.", "mostra": ["DANFE", "NF-e nº 1250", "Série 1", "Recicla Vale Metais Ltda", "Fundição Bandeira do Vale Ltda", "Cobre mel", "500 KG", "47,90", "R$ 23.950,00"], "v3": "pendente", "anexo_antigo": "rec/t16/arquivos/cap20-danfe-1250.pdf (DANFE fictício simples do backend falso: não usar na cena)"}
+ {
+  "cap": 0,
+  "id": "ilu00_abertura",
+  "de": [
+   0,
+   "Oi",
+   1
+  ],
+  "ate": [
+   1,
+   "NF-e",
+   1
+  ],
+  "cauda": 0.6,
+  "clima": "dados",
+  "v3": "cenas_v3/cena.html",
+  "resumo": "abertura: do certificado digital até a nota fiscal autorizada, na Recicla Vale Metais; a Fundição compra cobre toda semana; a carga só sai do pátio com a NF-e (a tela é o painel parado)",
+  "mostra": [
+   "Certificado digital",
+   "Nota fiscal autorizada",
+   "Recicla Vale Metais",
+   "Fundição Bandeira do Vale",
+   "A carga só sai do pátio com a NF-e"
+  ]
+ },
+ {
+  "cap": 2,
+  "id": "ilu02_assina_ordem",
+  "de": [
+   3,
+   "É",
+   1
+  ],
+  "ate": [
+   4,
+   "impostos",
+   1
+  ],
+  "cauda": 0.6,
+  "clima": "dados",
+  "v3": "cenas_v3/cena.html",
+  "resumo": "duas estações: o certificado assina a nota e ela chega na SEFAZ (sem ele, nada chega); a câmera desce para a ordem: certificado, empresa, impostos",
+  "mostra": [
+   "Certificado digital",
+   "NF-e",
+   "SEFAZ",
+   "Sem o certificado, nada chega na SEFAZ",
+   "primeira etapa",
+   "Empresa",
+   "Impostos"
+  ]
+ },
+ {
+  "cap": 8,
+  "id": "ilu08_cota",
+  "de": [
+   2,
+   "Toda",
+   1
+  ],
+  "ate": [
+   5,
+   "hora",
+   1
+  ],
+  "cauda": 0.6,
+  "clima": "dados",
+  "v3": "cenas_v3/cena.html",
+  "resumo": "o que conta na cota do mês (cada um na sua palavra) e a cancelada que continua contando; a barra: âmbar perto do limite, vermelho no limite, +5 de tolerância, cadeado e subir de nível",
+  "mostra": [
+   "Cota do mês",
+   "Nota de mercadoria",
+   "Nota de serviço",
+   "Manifesto de transporte",
+   "MTR",
+   "CDF",
+   "Notas recebidas, depois de ativar",
+   "Nota cancelada continua contando",
+   "Perto do limite",
+   "No limite",
+   "5 documentos de tolerância",
+   "Suas notas do mês acabaram",
+   "Subir de nível"
+  ]
+ },
+ {
+  "cap": 11,
+  "id": "ilu11b_origem_imposto",
+  "de": [
+   3,
+   "É",
+   1
+  ],
+  "ate": [
+   3,
+   "contador",
+   1
+  ],
+  "cauda": 0.6,
+  "resumo": "como a nota se monta: o cenário muda só o que ele diz, o cadastro do cliente entra com a parte dele, o resto vem do padrão; código estranho, quem confirma é o contador",
+  "mostra": [
+   "Cenário",
+   "Cadastro do cliente",
+   "Padrão",
+   "A nota",
+   "Quem confirma é o contador"
+  ],
+  "clima": "dados",
+  "v3": "cenas_v3/cena.html"
+ },
+ {
+  "cap": 15,
+  "id": "ilu15b_rejeitada",
+  "de": [
+   1,
+   "não",
+   1
+  ],
+  "ate": [
+   1,
+   "novo",
+   1
+  ],
+  "cauda": 0.3,
+  "resumo": "rejeitada não é cancelada: a nota volta da SEFAZ com o motivo, não vale como nota e o número não foi usado; o caminho é corrigir e mandar de novo",
+  "mostra": [
+   "NF-e nº 1252",
+   "Rejeitada",
+   "Não vale como nota",
+   "Número não usado na SEFAZ",
+   "Cancelar",
+   "Corrigir e mandar de novo"
+  ],
+  "clima": "dados",
+  "v3": "cenas_v3/cena.html"
+ },
+ {
+  "cap": 15,
+  "id": "ilu15c_recusas",
+  "de": [
+   9,
+   "As",
+   1
+  ],
+  "ate": [
+   10,
+   "próximas",
+   1
+  ],
+  "cauda": 0.6,
+  "resumo": "as recusas mais comuns e o conserto de cada uma, mais a instabilidade da SEFAZ",
+  "mostra": [
+   "As recusas mais comuns",
+   "CNPJ não habilitado",
+   "Inscrição estadual do cliente",
+   "NCM que não existe",
+   "Certificado vencido ou de outro CNPJ",
+   "Instabilidade da SEFAZ",
+   "Uma nota recusada não trava as próximas"
+  ],
+  "clima": "dados",
+  "v3": "cenas_v3/cena.html"
+ },
+ {
+  "cap": 16,
+  "id": "ilu16b_prazo",
+  "de": [
+   3,
+   "O",
+   1
+  ],
+  "ate": [
+   3,
+   "pouco",
+   1
+  ],
+  "cauda": 0.6,
+  "resumo": "a régua do prazo de cancelamento: 24 horas é o prazo normal, até 20 dias a SEFAZ ainda costuma aceitar, depois disso só a nota de devolução",
+  "mostra": [
+   "Autorizada",
+   "24 horas",
+   "prazo normal",
+   "Até 20 dias",
+   "fora do prazo normal",
+   "Depois de 20 dias",
+   "Nota de devolução"
+  ],
+  "clima": "dados",
+  "v3": "cenas_v3/cena.html"
+ },
+ {
+  "cap": 18,
+  "id": "ilu18b_diferenca",
+  "de": [
+   0,
+   "Último",
+   1
+  ],
+  "ate": [
+   0,
+   "diferença",
+   1
+  ],
+  "cauda": 0.6,
+  "resumo": "a nota 1250 saiu a R$ 47,90 o quilo e o combinado era R$ 48,40; a complementar leva só a diferença, R$ 0,50 por quilo",
+  "mostra": [
+   "Combinado com a Fundição",
+   "R$ 48,40/kg",
+   "NF-e nº 1250",
+   "R$ 47,90/kg",
+   "Valor não se corrige com carta de correção",
+   "Nota complementar",
+   "R$ 0,50/kg"
+  ],
+  "clima": "dados",
+  "v3": "cenas_v3/cena.html"
+ },
+ {
+  "cap": 19,
+  "id": "ilu13_inutilizar",
+  "de": [
+   0,
+   "Em",
+   1
+  ],
+  "ate": [
+   1,
+   "nota",
+   1
+  ],
+  "cauda": 0.6,
+  "resumo": "a sequência pulou 1246 e 1247 (em aberto na SEFAZ); 1248, 1249 e 1250 viraram nota; inutilizar tranca os dois",
+  "mostra": [
+   "1246",
+   "1247",
+   "1248",
+   "1249",
+   "1250",
+   "Nunca viraram nota · em aberto na SEFAZ",
+   "Viraram nota",
+   "Inutilizar"
+  ],
+  "clima": "dados",
+  "v3": "cenas_v3/cena.html"
+ },
+ {
+  "cap": 20,
+  "id": "ilu20_notinha_danfe",
+  "tipo": "comprovante",
+  "cena": "pdf",
+  "de": [
+   2,
+   "Comprovante",
+   1
+  ],
+  "ate": [
+   3,
+   "carga",
+   1
+  ],
+  "cauda": 1.0,
+  "anexo": "t16/edit/out/comprovantes",
+  "clima": "dados",
+  "resumo": "os papéis reais lado a lado: o Comprovante (Notinha) da NF-e 1250, que o app abre (PDF do robô, rec/t16/arquivos/cap20-comprovante-notinha-1250.pdf), e a DANFE de demonstração v2 do Kaik (t16/papel/danfe-1250-demonstracao-v2.pdf, dados fictícios); a câmera vai de um ao outro",
+  "mostra": [
+   "A Notinha e a DANFE",
+   "RESUMO DA NOTA FISCAL",
+   "Nº 1250 Série 1",
+   "Impressora térmica",
+   "DANFE",
+   "Nº 000.001.250 SÉRIE 1",
+   "PDF",
+   "Pronto pra imprimir",
+   "Vai junto com a carga"
+  ],
+  "v3": "cenas_v3/comprovante.html"
+ },
+ {
+  "cap": 24,
+  "id": "ilu24b_danfe_pdf",
+  "tipo": "comprovante",
+  "cena": "pdf",
+  "de": [
+   4,
+   "baixou",
+   1
+  ],
+  "ate": [
+   4,
+   "XML",
+   1
+  ],
+  "cauda": 0.4,
+  "anexo": "t16/edit/out/comprovantes",
+  "clima": "dados",
+  "resumo": "a DANFE de demonstração v2 (dados fictícios) sobe já enquadrada no alto; marca-texto em DANFE; \"XML\" vira chip",
+  "mostra": [
+   "A DANFE e o XML",
+   "DANFE",
+   "XML"
+  ],
+  "v3": "cenas_v3/comprovante.html"
+ }
 ]

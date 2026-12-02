@@ -1,6 +1,6 @@
 {
  "name": "t16-cap05",
- "title": "T16 · Cap. 5 · Cenários fiscais (narração ESTIMADA 100,9 s; marcas L1..L8 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
+ "title": "T16 · Cap. 5 · Cenários fiscais (narração 85,3 s; marcas L1..L8 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
  "seed": "t16-cap05",
  "pace": 0.5,
  "cps": 40,
@@ -95,7 +95,7 @@
   {
    "do": "mark",
    "name": "L1",
-   "at": 0.4
+   "at": 0
   },
   {
    "do": "hover",
@@ -105,7 +105,7 @@
     "within": "main"
    },
    "seconds": 0.6,
-   "at": 4.28,
+   "at": 3.36,
    "label": "Cenários fiscais",
    "optional": true,
    "timeout": 4
@@ -118,7 +118,7 @@
     "within": "main"
    },
    "seconds": 1.0,
-   "at": 6.33,
+   "at": 5.36,
    "label": "Nenhum cenário cadastrado",
    "optional": true,
    "timeout": 4
@@ -126,7 +126,7 @@
   {
    "do": "mark",
    "name": "L2",
-   "at": 10.48
+   "at": 8.5
   },
   {
    "do": "hover",
@@ -136,7 +136,7 @@
     "within": "main"
    },
    "seconds": 1.5,
-   "at": 10.93,
+   "at": 9.04,
    "label": "zoom: aviso fixo O que você preenche aqui vai impresso na nota fiscal",
    "optional": true,
    "timeout": 4
@@ -144,7 +144,7 @@
   {
    "do": "mark",
    "name": "L3",
-   "at": 24.42
+   "at": 19.78
   },
   {
    "do": "click",
@@ -154,7 +154,7 @@
     "exact": true,
     "within": "main"
    },
-   "at": 32.82,
+   "at": 26.23,
    "label": "Criar o primeiro cenário"
   },
   {
@@ -162,27 +162,27 @@
    "target": {
     "selector": "[id$='-nome']"
    },
-   "at": 35.3,
+   "at": 27.97,
    "label": "Nome do cenário: Venda para a Fundição Bandeira do Vale (clique no campo)"
   },
   {
    "do": "eval",
    "js": "(()=>{const e=document.activeElement;if(!e||!/^(INPUT|TEXTAREA)$/.test(e.tagName))return 'SEM ALVO (nada em foco)';document.execCommand('insertText',false,\"Venda para a Fundi\\u00e7\\u00e3o Bandeira do Vale\");return e.value})()",
-   "at": 37.02,
+   "at": 29.35,
    "label": "Nome do cenário: Venda para a Fundição Bandeira do Vale"
   },
   {
    "do": "mark",
    "name": "L4",
-   "at": 37.53
+   "at": 29.63
   },
   {
    "do": "hover",
    "target": {
     "selector": "[id$='-operacao']"
    },
-   "seconds": 0.15,
-   "at": 42.31,
+   "seconds": 0.6,
+   "at": 33.22,
    "label": "Operação: Venda (já vem assim)",
    "optional": true,
    "timeout": 4
@@ -192,7 +192,7 @@
    "target": {
     "selector": "[id$='-parceiro_tipo']"
    },
-   "at": 43.19,
+   "at": 36.19,
    "label": "Cliente da nota (abre a lista)"
   },
   {
@@ -201,7 +201,7 @@
     "role": "option",
     "name": "Um cliente/fornecedor específico"
    },
-   "at": 44.28,
+   "at": 37.01,
    "label": "Um cliente/fornecedor específico",
    "noScroll": true
   },
@@ -210,7 +210,7 @@
    "target": {
     "selector": "[id$='-parceiro_valor']"
    },
-   "at": 44.89,
+   "at": 37.49,
    "label": "CNPJ da Fundição (clique no campo)"
   },
   {
@@ -220,7 +220,7 @@
    },
    "text": "94716352000191",
    "cps": 40,
-   "at": 46.73,
+   "at": 39.0,
    "label": "zoom: o CNPJ da Fundição",
    "noClick": true
   },
@@ -232,7 +232,7 @@
     "within": "main"
    },
    "seconds": 0.15,
-   "at": 47.85,
+   "at": 40.85,
    "label": "o resto em Qualquer",
    "optional": true,
    "timeout": 4
@@ -240,12 +240,12 @@
   {
    "do": "mark",
    "name": "L5",
-   "at": 48.66
+   "at": 41.37
   },
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}return null};const el=[...document.querySelectorAll(\"main *\")].filter(e=>e.textContent.trim().toLowerCase()===\"regime do cliente\"&&e.offsetParent).sort((a,b)=>a.textContent.length-b.textContent.length||a.children.length-b.children.length)[0];if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';let dy=Math.round(el.getBoundingClientRect().top-300);const y0=c.scrollTop;dy=Math.max(-y0,Math.min(c.scrollHeight-c.clientHeight-y0,dy));if(Math.abs(dy)<3)return 'ok';await new Promise(res=>{const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/700),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTop=y0+dy*e;p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 50.79,
+   "at": 43.07,
    "label": "as outras condições na tela"
   },
   {
@@ -256,7 +256,7 @@
     "within": "main"
    },
    "seconds": 0.5,
-   "at": 51.49,
+   "at": 43.77,
    "label": "Material: Qualquer material",
    "optional": true,
    "timeout": 4
@@ -269,7 +269,7 @@
     "within": "main"
    },
    "seconds": 0.5,
-   "at": 54.04,
+   "at": 45.91,
    "label": "Destino",
    "optional": true,
    "timeout": 4
@@ -282,7 +282,7 @@
     "within": "main"
    },
    "seconds": 0.5,
-   "at": 57.38,
+   "at": 48.39,
    "label": "Regime do cliente",
    "optional": true,
    "timeout": 4
@@ -295,28 +295,28 @@
     "within": "main"
    },
    "seconds": 0.8,
-   "at": 59.58,
+   "at": 50.39,
    "label": "Peso mínimo e máximo da nota",
    "optional": true,
    "timeout": 4
   },
   {
-   "do": "mark",
-   "name": "L6",
-   "at": 64.87
-  },
-  {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}return null};const el=[...document.querySelectorAll(\"main *\")].filter(e=>e.textContent.trim().toLowerCase()===\"o que aplicar\"&&e.offsetParent).sort((a,b)=>a.textContent.length-b.textContent.length||a.children.length-b.children.length)[0];if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';let dy=Math.round(el.getBoundingClientRect().top-120);const y0=c.scrollTop;dy=Math.max(-y0,Math.min(c.scrollHeight-c.clientHeight-y0,dy));if(Math.abs(dy)<3)return 'ok';await new Promise(res=>{const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/800),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTop=y0+dy*e;p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 65.55,
+   "at": 55.52,
    "label": "desce a O que aplicar"
+  },
+  {
+   "do": "mark",
+   "name": "L6",
+   "at": 56.01
   },
   {
    "do": "click",
    "target": {
     "selector": "main div:has(> label:text-is('CST do ICMS')) button[role=combobox]"
    },
-   "at": 67.5,
+   "at": 56.37,
    "label": "CST do ICMS (abre a lista)"
   },
   {
@@ -324,7 +324,7 @@
    "target": {
     "selector": "[role=option]:has-text('51')"
    },
-   "at": 68.53,
+   "at": 58.73,
    "label": "CST do ICMS 51",
    "noScroll": true
   },
@@ -333,7 +333,7 @@
    "target": {
     "selector": "[id$='-diferimento']"
    },
-   "at": 69.25,
+   "at": 59.65,
    "label": "Diferimento (%) (clique no campo)"
   },
   {
@@ -343,7 +343,7 @@
    },
    "text": "100",
    "cps": 40,
-   "at": 70.58,
+   "at": 60.86,
    "label": "Diferimento 100",
    "noClick": true
   },
@@ -355,7 +355,7 @@
     "within": "main"
    },
    "seconds": 0.8,
-   "at": 71.32,
+   "at": 61.51,
    "label": "campo em branco: usa o padrão",
    "optional": true,
    "timeout": 4
@@ -363,7 +363,7 @@
   {
    "do": "mark",
    "name": "L7",
-   "at": 75.24
+   "at": 64.41
   },
   {
    "do": "click",
@@ -373,7 +373,7 @@
     "exact": true,
     "within": "main"
    },
-   "at": 76.13,
+   "at": 65.33,
    "label": "Criar cenário"
   },
   {
@@ -389,7 +389,7 @@
     "within": "main"
    },
    "seconds": 0.6,
-   "at": 78.81,
+   "at": 67.68,
    "label": "selo Não revisado",
    "optional": true,
    "timeout": 4
@@ -402,8 +402,8 @@
     "exact": true,
     "within": "main"
    },
-   "seconds": 0.77,
-   "at": 83.21,
+   "seconds": 0.35,
+   "at": 70.96,
    "label": "zoom: Marcar como revisado (sem clicar)",
    "optional": true,
    "timeout": 4
@@ -411,7 +411,7 @@
   {
    "do": "mark",
    "name": "L8",
-   "at": 84.93
+   "at": 72.26
   },
   {
    "do": "eval",
@@ -421,7 +421,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 100.93
+   "at": 85.32
   }
  ]
 }

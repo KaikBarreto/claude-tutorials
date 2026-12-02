@@ -1,6 +1,6 @@
 {
  "name": "t16-cap17",
- "title": "T16 · Cap. 17 · Nota de devolução (narração ESTIMADA 139,5 s; marcas L1..L9 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
+ "title": "T16 · Cap. 17 · Nota de devolução (narração 118,0 s; marcas L1..L9 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
  "seed": "t16-cap17",
  "pace": 0.5,
  "cps": 40,
@@ -95,12 +95,12 @@
   {
    "do": "mark",
    "name": "L1",
-   "at": 0.4
+   "at": 0
   },
   {
    "do": "mark",
    "name": "L2",
-   "at": 17.39
+   "at": 14.34
   },
   {
    "do": "click",
@@ -110,7 +110,7 @@
     "exact": true,
     "within": "main"
    },
-   "at": 17.69,
+   "at": 14.64,
    "label": "Nova Nota"
   },
   {
@@ -118,7 +118,7 @@
    "target": {
     "selector": "[role=dialog] :text-is('NF-e de Entrada')"
    },
-   "at": 21.16,
+   "at": 17.34,
    "label": "NF-e de Entrada"
   },
   {
@@ -131,7 +131,7 @@
    "target": {
     "selector": "[role=dialog] div:has(> label:text-is('Natureza da Operação')) button[role=combobox]"
    },
-   "at": 23.66,
+   "at": 19.1,
    "label": "Natureza da Operação (abre a lista)"
   },
   {
@@ -140,7 +140,7 @@
     "role": "option",
     "name": "Devolução de venda"
    },
-   "at": 24.55,
+   "at": 19.94,
    "label": "Devolução de venda",
    "noScroll": true
   },
@@ -150,7 +150,7 @@
     "selector": "[role=dialog] label:text-is('CFOP')"
    },
    "seconds": 0.6,
-   "at": 26.12,
+   "at": 21.42,
    "label": "CFOP 1202",
    "optional": true,
    "timeout": 4
@@ -160,8 +160,8 @@
    "target": {
     "selector": "[role=dialog] :text-is('Chave da NF-e original (devolução)')"
    },
-   "seconds": 0.93,
-   "at": 30.44,
+   "seconds": 0.51,
+   "at": 25.26,
    "label": "zoom: Chave da NF-e original (devolução)",
    "optional": true,
    "timeout": 4
@@ -179,14 +179,14 @@
   {
    "do": "mark",
    "name": "L3",
-   "at": 32.32
+   "at": 26.72
   },
   {
    "do": "click",
    "target": {
     "selector": "[role=dialog] button:has-text('Selecionar nota do sistema')"
    },
-   "at": 40.49,
+   "at": 33.0,
    "label": "Selecionar nota do sistema"
   },
   {
@@ -199,7 +199,7 @@
    "target": {
     "selector": "[role=dialog]:has-text('Importar NF-e de Saída para Devolução') button:has-text('NF-e #1250')"
    },
-   "at": 42.69,
+   "at": 34.92,
    "label": "NF-e #1250 da Fundição Bandeira do Vale"
   },
   {
@@ -216,7 +216,7 @@
     "nth": 0
    },
    "seconds": 0.15,
-   "at": 45.98,
+   "at": 37.74,
    "label": "o cliente veio da nota",
    "optional": true,
    "timeout": 4
@@ -226,8 +226,8 @@
    "target": {
     "selector": "[role=dialog] :text-matches('^Vincula esta nota à original')"
    },
-   "seconds": 0.36,
-   "at": 47.07,
+   "seconds": 0.25,
+   "at": 38.64,
    "label": "zoom: a chave de 44 dígitos da nota original",
    "optional": true,
    "timeout": 4
@@ -240,14 +240,14 @@
   {
    "do": "mark",
    "name": "L4",
-   "at": 48.38
+   "at": 39.84
   },
   {
    "do": "click",
    "target": {
     "selector": "[role=dialog] button:text-is('Itens')"
    },
-   "at": 48.98,
+   "at": 40.44,
    "label": "aba Itens"
   },
   {
@@ -256,7 +256,7 @@
     "selector": "[role=dialog] input[placeholder='0,00']",
     "nth": 3
    },
-   "at": 49.57,
+   "at": 40.76,
    "label": "Qtd do Cobre mel (clique no campo)"
   },
   {
@@ -275,7 +275,7 @@
    },
    "text": "40",
    "cps": 30,
-   "at": 52.12,
+   "at": 44.12,
    "label": "zoom: Qtd 40",
    "noClick": true
   },
@@ -285,7 +285,7 @@
     "selector": "[role=dialog] :text-is('Total da nota')"
    },
    "seconds": 1.0,
-   "at": 55.06,
+   "at": 46.62,
    "label": "Total da nota R$ 1.916,00",
    "noScroll": true,
    "optional": true,
@@ -299,12 +299,12 @@
   {
    "do": "mark",
    "name": "L5",
-   "at": 57.69
+   "at": 48.61
   },
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}return null};const el=[...document.querySelectorAll(\"[role=dialog] *\")].filter(e=>e.textContent.trim().toLowerCase()===\"nota de origem de cada item\"&&e.offsetParent).sort((a,b)=>a.textContent.length-b.textContent.length||a.children.length-b.children.length)[0];if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';let dy=Math.round(el.getBoundingClientRect().top-270);const y0=c.scrollTop;dy=Math.max(-y0,Math.min(c.scrollHeight-c.clientHeight-y0,dy));if(Math.abs(dy)<3)return 'ok';await new Promise(res=>{const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/700),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTop=y0+dy*e;p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 57.69,
+   "at": 48.61,
    "label": "desce a Nota de origem de cada item"
   },
   {
@@ -313,7 +313,7 @@
     "selector": "[role=dialog] :text-is('Nota de origem de cada item')"
    },
    "seconds": 1.0,
-   "at": 59.13,
+   "at": 49.87,
    "label": "zoom: Nota de origem de cada item",
    "optional": true,
    "timeout": 4
@@ -324,7 +324,7 @@
     "selector": "[role=dialog] :text-matches('^Origem: 3526')"
    },
    "seconds": 0.8,
-   "at": 69.15,
+   "at": 58.51,
    "label": "Origem: a chave da 1250",
    "optional": true,
    "timeout": 4
@@ -335,7 +335,7 @@
     "selector": "[role=dialog] :text-is('Informe o número do item na nota de origem')"
    },
    "seconds": 0.15,
-   "at": 72.62,
+   "at": 61.29,
    "label": "Informe o número do item na nota de origem",
    "optional": true,
    "timeout": 4
@@ -343,7 +343,7 @@
   {
    "do": "mark",
    "name": "L6",
-   "at": 73.45
+   "at": 61.73
   },
   {
    "do": "hover",
@@ -351,7 +351,7 @@
     "selector": "[role=dialog] :text-matches('copie o número da coluna')"
    },
    "seconds": 1.2,
-   "at": 73.9,
+   "at": 62.19,
    "label": "zoom: Abra a DANFE da nota original e copie o número da coluna Item",
    "optional": true,
    "timeout": 4
@@ -361,7 +361,7 @@
    "target": {
     "selector": "[role=dialog] input[id^='ref-item-origem']"
    },
-   "at": 79.34,
+   "at": 66.97,
    "label": "Item na origem (clique no campo)"
   },
   {
@@ -371,7 +371,7 @@
    },
    "text": "1",
    "cps": 30,
-   "at": 82.19,
+   "at": 69.7,
    "label": "Item na origem: 1",
    "noClick": true
   },
@@ -383,7 +383,7 @@
   {
    "do": "mark",
    "name": "L7",
-   "at": 95.59
+   "at": 79.81
   },
   {
    "do": "hover",
@@ -391,7 +391,7 @@
     "selector": "[role=dialog] button:text-is('Transporte')"
    },
    "seconds": 0.8,
-   "at": 97.18,
+   "at": 81.23,
    "label": "zoom: as abas, sem Faturamento",
    "noScroll": true,
    "optional": true,
@@ -402,7 +402,7 @@
    "target": {
     "selector": "[role=dialog] button:text-is('Impostos')"
    },
-   "at": 101.18,
+   "at": 85.05,
    "label": "aba Impostos"
   },
   {
@@ -411,7 +411,7 @@
     "selector": "[role=dialog] :text-matches('^Nota de Entrada')"
    },
    "seconds": 1.5,
-   "at": 103.25,
+   "at": 86.91,
    "label": "a prévia de impostos da devolução (Nota de Entrada)",
    "optional": true,
    "timeout": 4
@@ -419,14 +419,14 @@
   {
    "do": "mark",
    "name": "L8",
-   "at": 110.21
+   "at": 91.81
   },
   {
    "do": "click",
    "target": {
     "selector": "[role=dialog] button:text-is('Emitir Nota')"
    },
-   "at": 110.41,
+   "at": 92.01,
    "label": "Emitir Nota",
    "noScroll": true
   },
@@ -456,7 +456,7 @@
     "selector": "main tbody tr:has-text('#1253') td:has-text('Autorizada')"
    },
    "seconds": 1.0,
-   "at": 115.98,
+   "at": 99.12,
    "label": "#1253 Autorizada",
    "optional": true,
    "timeout": 4
@@ -464,7 +464,7 @@
   {
    "do": "mark",
    "name": "L9",
-   "at": 118.91
+   "at": 101.46
   },
   {
    "do": "eval",
@@ -474,7 +474,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 139.54
+   "at": 118.0
   }
  ]
 }

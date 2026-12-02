@@ -651,7 +651,7 @@ def cap05():
     colar(c, SEL("[id$='-nome']"), 'Venda para a Fundição Bandeira do Vale',
           c.A(3, 'nome', 0.8), c.A(3, 'situação.', 0.3), 'Nome do cenário: Venda para a Fundição Bandeira do Vale')
     c.mark(4)
-    c.hover(SEL("[id$='-operacao']"), 0.6, at=c.A(4, 'venda,', 0.6), label='Operação: Venda (já vem assim)')
+    c.hover(SEL("[id$='-operacao']"), 0.6, at=round(c.W(4, 'condições.', fim=True) + 0.05, 2), label='Operação: Venda (já vem assim)')   # fechamento 02/12: no respiro
     c.click(SEL("[id$='-parceiro_tipo']"), at=c.A(4, 'cliente', 0.7), label='Cliente da nota (abre a lista)')
     c.click(OPT('Um cliente/fornecedor específico'), at=c.A(4, 'só:', 0.6), label='Um cliente/fornecedor específico', noScroll=True)
     c.click(SEL("[id$='-parceiro_valor']"), at=c.A(4, 'Fundição,', 0.6), label='CNPJ da Fundição (clique no campo)')
@@ -664,9 +664,9 @@ def cap05():
     c.hover(TXT('Regime do cliente', exact=False), 0.5, at=c.A(5, 'regime', 0.6), label='Regime do cliente')
     c.hover(TXT('Peso mínimo da nota (kg)', exact=False), 0.8, at=c.A(5, 'peso', 0.6), label='Peso mínimo e máximo da nota')
     c.mark(6)
-    c.ev(js_rola_texto('O que aplicar', 120, 800, MAIN), at=c.A(6, 'aplicar', 0.9), label='desce a O que aplicar')
-    c.click(SEL("main div:has(> label:text-is('CST do ICMS')) button[role=combobox]"), at=c.A(6, 'muda,', 0.7), label='CST do ICMS (abre a lista)')
-    c.click(SEL("[role=option]:has-text('51')"), at=c.A(6, 'jeito', 0.5), label='CST do ICMS 51', noScroll=True)
+    c.ev(js_rola_texto('O que aplicar', 120, 800, MAIN), at=round(c.W(5, 'estado.', nth=-1, fim=True) + 0.05, 2), label='desce a O que aplicar')   # fechamento 02/12: no respiro
+    c.click(SEL("main div:has(> label:text-is('CST do ICMS')) button[role=combobox]"), at=round(c.W(5, 'estado.', nth=-1, fim=True) + 0.9, 2), label='CST do ICMS (abre a lista)')
+    c.click(SEL("[role=option]:has-text('51')"), at=c.A(6, 'muda,', 0.5), label='CST do ICMS 51', noScroll=True)
     c.click(SEL("[id$='-diferimento']"), at=c.A(6, 'contador', 0.7), label='Diferimento (%) (clique no campo)')
     c.type(SEL("[id$='-diferimento']"), '100', at=c.A(6, 'passou.', 0.05), label='Diferimento 100', cps=40, noClick=True)
     c.hover(TXT('Usar a configuração de Impostos', exact=False), 0.8, at=c.A(6, 'branco', 0.6), label='campo em branco: usa o padrão')
@@ -909,7 +909,7 @@ def cap09():
     c.hover(SEL(f"{DLG} :text-is('CFOP do item')"), 0.8, at=c.A(10, 'CFOP', 0.6), label='zoom: CFOP do item 6102 (Natureza da operação)')
     c.hover(SEL(f"{DLG} :text-is('Desconto do item')"), 0.6, at=c.A(10, 'desconto', 0.6, nth=0), label='Desconto do item: Adicionar desconto')
     c.confere('dlg', ['CFOP do item', '6102', 'Desconto do item'], 'detalhes do item')
-    c.hover(SEL(f"{DLG} button:has-text('Desconto geral')"), 1.0, at=c.A(10, 'Desconto', 0.6, nth=0), label='botão Desconto geral (sem clicar)')
+    c.hover(SEL(f"{DLG} button:has-text('Desconto geral')"), 0.6, at=c.A(10, 'botão', 0.6), label='botão Desconto geral (sem clicar)')
     c.mark(11)
     c.hover(ROD('Emitir Nota'), 1.0, at=c.A(11, 'dica:', 0.4), label='o rodapé: Voltar, Salvar Rascunho, Emitir Nota', noScroll=True)
     c.mark(12)
@@ -1065,8 +1065,9 @@ def cap11():
     c.hover(SEL(f"{DLG} :text-matches('^Fica fora do Valor Aprox')"), 1.5, at=c.A(6, 'avisa', 0.6), label='Fica fora do Valor Aprox. Tributos')
     c.mark(7)
     c.click(ABA_NOTA('Faturamento'), at=c.A(7, 'Faturamento', 0.7), label='aba Faturamento')
-    c.click(SEL(f"{DLG} button:text-is('A prazo')"), at=c.A(7, 'Marco', 0.6), label='A prazo')
-    c.click(SEL_PERTO('Forma de pagamento (fiscal)'), at=c.A(7, 'escolho', 0.7), label='Forma de pagamento (fiscal) (abre a lista)')
+    # fechamento 02/12: a cadeia A prazo, Forma de pagamento, Boleto e Adicionar parcela pede ~5,3 s e a frase dá 3,9 s: começa no respiro
+    c.click(SEL(f"{DLG} button:text-is('A prazo')"), at=round(c.W(7, 'boleto.', fim=True) + 0.15, 2), label='A prazo')
+    c.click(SEL_PERTO('Forma de pagamento (fiscal)'), label='Forma de pagamento (fiscal) (abre a lista)')   # fechamento 02/12: logo depois do A prazo
     c.click(SEL("[role=option]:has-text('Boleto (15)')"), at=c.A(7, 'Boleto', 0.5, nth=1), label='Boleto (15)', noScroll=True)
     c.click(SEL(f"{DLG} button:has-text('Adicionar parcela')"), at=c.A(7, 'adiciono', 0.7), label='Adicionar parcela')
     c.ev(ROLA_NOTA('Duplicatas / Parcelas', 290), label='as parcelas na tela')
@@ -1120,7 +1121,8 @@ def cap12():
     c.click(SEL(f"{DLG}:has-text('Emitir NF-e em massa') button:has-text('Hoje')"), at=c.A(3, 'Escolho', 0.7), label='data (abre o calendário)')
     c.click(SEL("[data-radix-popper-content-wrapper] button[name='day']:not(.day-outside):text-is('9')"), at=c.A(3, 'nove', 0.6),
             label='9 de novembro', noScroll=True)
-    c.click(SEL(f"{DLG} :text-is('Emitir NF-e em massa')"), label='fecha o calendário (clique fora)')
+    # noScroll (02/12, fechamento): o título é mais largo que a janela e o ensureVisible rolava à toa por ~6,5 s (telemetria do ensaio)
+    c.click(SEL(f"{DLG} :text-is('Emitir NF-e em massa')"), label='fecha o calendário (clique fora)', noScroll=True)
     c.click(SEL(f"{DLG} :text-is('Marcos Antunes')"), at=c.A(3, 'Marcos,', 0.6), label='o caixa do Marcos (Fechado, 09/11 07:02)')
     c.waitfor(text='Pedido #1756', timeout=10)
     c.mark(4)
@@ -1166,7 +1168,8 @@ def cap13():
     c.hover(SEL(f"{DLG} label:text-is('CFOP')"), 0.8, at=c.A(2, 'CFOP', 0.6), label='CFOP 5927')
     c.confere('dlg', ['5927', 'Nota emitida contra a própria empresa'], 'baixa por perda: CFOP 5927, sem cliente')
     c.mark(3)
-    c.click(ROD('Avançar'), at=round(c.L(3) - 0.3, 2), label='Avançar', noScroll=True)
+    # fechamento 02/12: âncora presa ao FIM da linha anterior, para a cadeia correr dentro do respiro (pausas.py) e não andar com ele
+    c.click(ROD('Avançar'), at=round(c.W(2, 'material.', nth=-1, fim=True) - 0.06, 2), label='Avançar', noScroll=True)
     c.click(MAT_CARD, label='Material (cartão Adicionar item)')
     c.type(MAT_CARD, 'papelão', label='busca papelão', cps=40, noClick=True)
     c.click(OPC_MAT('Papelão'), label='Papelão', noScroll=True)
@@ -1194,8 +1197,9 @@ def cap14():
     Descartar (L8)."""
     c = Cap(14, setup=setup_nfe('saida', '#1250'), start=(760, 400))
     c.mark(1)
-    abre_nota(c, 'NF-e de Saída', round(c.L(1) + 0.2, 2), c.A(1, 'Olha', 0.6))
-    escolhe_cliente(c, 'Pinhal', 'Metalúrgica Pinhal', c.A(1, 'venda', 0.7), c.A(1, 'Metalúrgica', 0.05), c.A(1, 'Pinhal,', 0.3))
+    # fechamento 02/12: âncora presa ao FIM da linha anterior, para a cadeia correr dentro do respiro (pausas.py) e não andar com ele
+    abre_nota(c, 'NF-e de Saída', round(c.L(1) + 0.2, 2), round(c.W(1, 'emitir?', fim=True) + 0.1, 2))
+    escolhe_cliente(c, 'Pinhal', 'Metalúrgica Pinhal', c.A(1, 'Olha', 0.6), c.A(1, 'Metalúrgica', 0.05), c.A(1, 'Pinhal,', 0.3))
     c.waitfor(text=f'Usar IE {IE_PINHAL} e salvar no cadastro', timeout=15)
     c.hover(SELO, 1.5, at=c.A(1, 'selo', 0.6), label='zoom: selo 3 pendências pra emitir', noScroll=True)
     c.confere('dlg', ['3 pendências pra emitir', 'Incompleto'], '3 pendências e o selo Incompleto')
@@ -1222,18 +1226,19 @@ def cap14():
     c.confere('dlg', ['1 pendência pra emitir'], 'sobrou 1 pendência (o item)')
     c.mark(7)
     c.click(ROD('Avançar'), at=round(c.L(7) + 0.1, 2), label='Avançar', noScroll=True)
-    c.click(MAT_CARD, at=c.A(7, 'Incluo', 0.9), label='Material (cartão Adicionar item)')
+    # fechamento 02/12: âncora presa ao FIM da linha anterior, para a cadeia correr dentro do respiro (pausas.py) e não andar com ele
+    c.click(MAT_CARD, at=round(c.W(7, 'ideia.', fim=True) + 0.1, 2), label='Material (cartão Adicionar item)')
     c.type(MAT_CARD, 'ferro misto', label='busca ferro misto', cps=40, noClick=True)
     c.click(OPC_MAT('Ferro misto'), label='Ferro misto', noScroll=True)
-    c.click(VAL(0), at=c.A(7, 'mil', 0.6), label='Qtd (clique no campo)')
-    c.type(VAL(0), '1000', label='Qtd 1.000', cps=30, noClick=True, clear=True)
-    c.click(SEL(f"{DLG} button:has-text('Incluir')"), at=c.A(7, 'ferro', 0.5), label='Incluir')
+    c.click(VAL(0), label='Qtd (clique no campo)')
+    c.type(VAL(0), '1000', at=c.A(7, 'mil', 0.3), label='Qtd 1.000', cps=30, noClick=True, clear=True)
+    c.click(SEL(f"{DLG} button:has-text('Incluir')"), at=c.A(7, 'misto.', 0.5), label='Incluir')
     c.confere('dlg', ['Pronta pra emitir'], 'Pronta pra emitir depois do item')
-    c.click(NCM(-1), at=c.A(7, 'apagar', 0.8), label='zoom: NCM do item (clique no campo; 1.60.45: o da linha é o último)')
+    c.click(NCM(-1), at=round(c.W(7, 'misto.', fim=True) + 0.7, 2), label='zoom: NCM do item (clique no campo; 1.60.45: o da linha é o último)')   # fechamento 02/12: no respiro
     c.press(['Control+A', 'Backspace'], at=c.A(7, 'NCM,', 0.1, nth=0), label='apaga o NCM')
     c.hover(SELO, 0.8, at=c.A(7, 'acusa', 0.5), label='o selo acusa: item sem NCM', noScroll=True)
     c.confere('dlg', ['pendência'], 'pendência do NCM')
-    c.click(NCM(-1), at=c.A(7, 'Corrigiu,', 0.9), label='NCM (clique no campo)')
+    c.click(NCM(-1), at=round(c.W(7, 'destino.', fim=True) - 0.2, 2), label='NCM (clique no campo)')   # fechamento 02/12: antes do respiro
     c.type(NCM(-1), '72044900', label='NCM 7204.49.00 de volta', cps=40, noClick=True)
     c.hover(PRONTA, 1.0, at=c.A(7, 'Pronta', 0.5), label='zoom: Pronta pra emitir', noScroll=True)
     c.confere('dlg', ['Pronta pra emitir'], 'Pronta pra emitir')
@@ -1259,7 +1264,8 @@ def cap15():
     c.confere('row:#1252', ['Serra Fina', '1.560,00', 'Rejeitada pela SEFAZ'], '1252 da Serra Fina, R$ 1.560,00, rejeitada')
     c.mark(2)
     c.mark(3)
-    menu_item(c, '#1252', 'Visualizar', c.A(3, 'Visualizar,', 0.6), 'Visualizar', at_menu=round(c.L(3) - 1.6, 2))
+    # fechamento 02/12: âncora presa ao FIM da linha anterior, para a cadeia correr dentro do respiro (pausas.py) e não andar com ele
+    menu_item(c, '#1252', 'Visualizar', c.A(3, 'Visualizar,', 0.6), 'Visualizar', at_menu=round(c.W(2, 'novo.', fim=True) - 0.64, 2))
     c.waitfor(text='Nota rejeitada pela SEFAZ', timeout=10)
     c.hover(SEL(f"{DLG} :text-matches('^Nota rejeitada pela SEFAZ')"), 1.0, at=c.A(3, 'faixa', 0.6), label='zoom: faixa Nota rejeitada pela SEFAZ, Cód. 778')
     c.hover(SEL(f"{DLG} :text-matches('NCM inexistente .item 1: Alumínio perfil')"), 1.2, at=c.A(3, 'produto', 0.6),
@@ -1275,7 +1281,7 @@ def cap15():
     c.hover(SEL("[role=dialog] :text-is('Documento rejeitado')"), 0.8, at=c.A(4, 'recusa', 0.6), label='Documento rejeitado (Erro)')
     c.confere('dlg', ['Histórico da NF-e', 'Documento rejeitado', 'Transmissão do documento fiscal'], 'histórico: transmissão e rejeição (1.60.39)')
     c.mark(5)
-    c.click(SEL("[role=dialog] button:text-is('Fechar')", nth=-1), at=round(c.L(5) - 1.6, 2), label='fecha o Histórico (Fechar)')
+    c.click(SEL("[role=dialog] button:text-is('Fechar')", nth=-1), at=round(c.W(4, 'autorização.', fim=True) - 1.4, 2), label='fecha o Histórico (Fechar)')   # fechamento 02/12
     c.pause(0.6)
     c.press('Escape', label='fecha o Visualizar', when=SEL(DLG))
     c.pause(0.6)
@@ -1298,7 +1304,7 @@ def cap15():
     c.mark(8)
     c.click(ABA_NOTA('Itens'), at=round(c.L(8) + 0.1, 2), label='aba Itens')
     # a linha do item fica abaixo do cartão Adicionar item (aviso em y ~1007 na janela de 900): rolagem suave antes do zoom
-    c.ev(js_rola("[data-testid=nfe-item-ncm-rejection-notice]", 560), at=c.A(8, 'linha', 0.9), label='rola até a linha do alumínio')
+    c.ev(js_rola("[data-testid=nfe-item-ncm-rejection-notice]", 560), at=c.A(8, 'linha', 0.3), label='rola até a linha do alumínio')
     c.hover(SEL("[data-testid=nfe-item-ncm-rejection-notice]"), 1.5, at=c.A(8, 'marcada.', 0.6),
             label='zoom: a linha marcada: NCM atualizado pelo cadastro do material (a SEFAZ recusou 7602.00.99). Confira antes de enviar.')
     # 1.60.45: há um campo NCM escondido entre o do cartão e o da linha (exploração v45d: cartão, oculto, linha): o da linha é o último
@@ -1530,7 +1536,7 @@ def cap20():
     c.hover(SEL("main :text-is('Protocolo de autorização:')"), 0.5, at=c.A(8, 'protocolo', 0.6), label='Protocolo de autorização')
     c.hover(SEL("main :text-is('Emitido por:')"), 0.8, at=c.A(8, 'emitiu.', 0.6), label='Emitido por: Rafael Nogueira')
     c.mark(9)
-    c.click(SEL("main tbody tr:has-text('#1250') td", nth=3), at=round(c.L(9) - 0.5, 2), label='fecha os detalhes da linha')
+    c.click(SEL("main tbody tr:has-text('#1250') td", nth=3), at=round(c.W(8, 'emitiu.', fim=True) + 0.3, 2), label='fecha os detalhes da linha')   # fechamento 02/12: no respiro
     c.ev(js_topo(400), label='volta ao topo da lista')
     c.hover(SEL("main input[placeholder^='Buscar por número']"), 0.5, at=c.A(9, 'busca,', 0.6), label='a busca')
     c.hover(SEL("main button[role=combobox]:has-text('Todos os tempos')"), 0.5, at=c.A(9, 'período', 0.6), label='o período: Todos os tempos')
@@ -1588,8 +1594,9 @@ def cap22():
     c.hover(ITEM('Buscar documento'), 0.6, at=c.A(3, 'Buscar', 0.6), label='Buscar documento (baixa o XML e o DANFE)', noScroll=True)
     c.click(ITEM('Buscar documento'), at=c.A(3, 'nada.', 0.5), label='Buscar documento', noScroll=True)
     c.mark(4)
-    c.press('Escape', at=round(c.L(4) - 0.9, 2), label='(fecha o menu, se ficou aberto)')
-    c.click(TRIG_REC('Auto Peças Vale Forte'), at=c.A(4, 'respostas', 0.7), label='abre o menu da Auto Peças')
+    # fechamento 02/12: âncora presa ao FIM da linha anterior, para a cadeia correr dentro do respiro (pausas.py) e não andar com ele
+    c.press('Escape', at=round(c.W(3, 'nada.', fim=True) - 0.1, 2), label='(fecha o menu, se ficou aberto)')
+    c.click(TRIG_REC('Auto Peças Vale Forte'), at=round(c.W(3, 'nada.', fim=True) + 0.3, 2), label='abre o menu da Auto Peças')
     c.hover(SEL("[role=menu] :text-is('Financeiro')"), 0.4, at=c.A(4, 'grupo', 0.9), label='o grupo Financeiro do menu', noScroll=True)
     c.hover(ITEM('Confirmar operação'), 0.6, at=c.A(4, 'Confirmar', 0.6), label='zoom: Confirmar operação', noScroll=True)
     c.hover(ITEM('Desconhecer operação'), 0.6, at=c.A(4, 'Desconhecer', 0.6), label='Desconhecer operação', noScroll=True)
@@ -1666,10 +1673,11 @@ def cap24():
     c.click(TRILHO('Numeração'), at=c.A(2, 'numeração', 0.7), label='Numeração (Série 1)')
     c.click(TRILHO('Transportadora'), at=c.A(2, 'transportadora', 0.7), label='Transportadora (Cargas Vale do Sol)')
     c.rolar(0, at=c.A(2, 'viu', 1.3), ponto=TRILHO_FISCAL, label='o cursor entra no menu recolhido (1.60.45)')
-    c.click(MENU_FISCAL, at=c.A(2, 'viu', 0.6), label='Fiscal & Ambiental', unless=SUBMENU('Notas Fiscais (NF-e)'))
-    c.click(SUBMENU('Notas Fiscais (NF-e)'), at=c.A(2, 'cota', 0.6), label='Notas Fiscais (NF-e)')
-    c.click(SUBABA('Saída'), at=c.A(2, 'tolerância', 0.6), label='sub-aba Saída')
-    c.hover(COTA, 0.6, at=c.A(2, 'cinco', 0.6), label='o selo da cota', noScroll=True)
+    # fechamento 02/12: a cadeia até o selo da cota pede ~6,6 s e a frase dá 3,4 s; o selo fica no respiro depois de "documentos."
+    c.click(MENU_FISCAL, at=c.A(2, 'cota', 0.6), label='Fiscal & Ambiental', unless=SUBMENU('Notas Fiscais (NF-e)'))
+    c.click(SUBMENU('Notas Fiscais (NF-e)'), at=c.A(2, 'tolerância', 0.6), label='Notas Fiscais (NF-e)')
+    c.click(SUBABA('Saída'), at=c.A(2, 'documentos.', 0.6), label='sub-aba Saída')
+    c.hover(COTA, 0.6, at=round(c.W(2, 'documentos.', fim=True) + 1.0, 2), label='o selo da cota', noScroll=True)
     c.mark(3)
     c.hover(LINHA('#1249'), 0.4, at=c.A(3, 'zero,', 0.6), label='#1249 (do zero)')
     c.hover(LINHA('#1250'), 0.4, at=c.A(3, 'pedido', 0.6), label='#1250 (do pedido)')
