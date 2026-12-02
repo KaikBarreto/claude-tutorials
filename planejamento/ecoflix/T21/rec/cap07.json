@@ -354,8 +354,8 @@
   },
   {
    "do": "eval",
-   "js": "(async()=>{const norm=t=>t.replace(/[\\s\\u00a0]+/g,' ').toLowerCase();const esp=[\"Pergunte ao Cato\"];let out='';for(let i=0;i<20;i++){const els=[...document.querySelectorAll(\"[role=dialog][aria-label^=\\\"Cato.ai\\\"]\")];const el=els[els.length-1];if(!el){out='DIFERENTE: sem elemento';}else{const t=norm(el.innerText);const falta=esp.filter(e=>!t.includes(norm(e)));if(!falta.length)return 'OK: '+esp.join(' | ');out='DIFERENTE: faltou '+JSON.stringify(falta)+' em: '+t.slice(0,260);}await new Promise(r=>setTimeout(r,250));}return out})()",
-   "label": "confere painel depois de Corrigir dados"
+   "js": "(async()=>{for(let i=0;i<20;i++){const t=[...document.querySelectorAll('textarea')].map(e=>e.value).join(' ');if(t.includes('Prepare uma nova proposta de compra para Aparecida Ramos'))return 'OK: o pedido voltou ao campo';await new Promise(r=>setTimeout(r,250));}return 'DIFERENTE: o campo nao recebeu o pedido'})()",
+   "label": "confere campo depois de Corrigir dados"
   },
   {
    "do": "hover",

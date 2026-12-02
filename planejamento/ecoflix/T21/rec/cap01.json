@@ -1,6 +1,6 @@
 {
  "name": "t21-cap01",
- "title": "T21 · Cap. 1 · Onde o Cato fica (narração 42,2 s; marcas L1..L5 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
+ "title": "T21 · Cap. 1 · Onde o Cato fica (narração 39,3 s; marcas L1..L5 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
  "seed": "t21-cap01",
  "pace": 0.6,
  "cps": 40,
@@ -121,7 +121,7 @@
    "target": {
     "selector": "button[aria-label=\"Abrir o Cato\"]"
    },
-   "seconds": 2.2,
+   "seconds": 1.5,
    "at": 2.54,
    "label": "ZOOM botão redondo do Cato (Abrir o Cato)",
    "noScroll": true,
@@ -143,19 +143,19 @@
   {
    "do": "mark",
    "name": "L2",
-   "at": 7.34
+   "at": 6.26
   },
   {
    "do": "eval",
    "js": "(()=>{try{localStorage.removeItem('cato_adoption_nudge_38814e47-876a-5977-a5f7-53af364c17bb_34c36c63-0890-5e89-8963-7c77b7996908')}catch(e){}return 'chave do balão removida'})()",
-   "at": 8.54,
+   "at": 7.46,
    "label": "sob a ilustração: o balão volta a ser inédito"
   },
   {
    "do": "goto",
    "url": "/materiais",
    "reload": true,
-   "at": 8.84,
+   "at": 7.76,
    "label": "sob a ilustração: recarrega a tela Estoque"
   },
   {
@@ -170,12 +170,12 @@
   {
    "do": "mark",
    "name": "L3",
-   "at": 13.26
+   "at": 12.18
   },
   {
    "do": "clock",
    "forward": "00:00:16",
-   "at": 13.66,
+   "at": 12.58,
    "label": "avança o relógio: o balão de dica aparece"
   },
   {
@@ -183,8 +183,8 @@
    "target": {
     "selector": "[role=status]:has-text(\"Abrir Cato\")"
    },
-   "seconds": 1.0,
-   "at": 15.54,
+   "seconds": 0.7,
+   "at": 14.46,
    "label": "balão de dica do Cato",
    "noScroll": true,
    "optional": true,
@@ -195,8 +195,8 @@
    "target": {
     "selector": "button[aria-label=\"Fechar dica do Cato\"]"
    },
-   "seconds": 1.2,
-   "at": 19.48,
+   "seconds": 0.5,
+   "at": 17.96,
    "label": "ZOOM xis Fechar dica do Cato (sem clicar)",
    "noScroll": true,
    "optional": true,
@@ -205,12 +205,12 @@
   {
    "do": "mark",
    "name": "L4",
-   "at": 21.54
+   "at": 18.66
   },
   {
    "do": "goto",
    "url": "/configuracoes?tab=users",
-   "at": 22.24,
+   "at": 19.36,
    "label": "Usuários e Permissões"
   },
   {
@@ -228,7 +228,7 @@
     "text": "Marcos Antunes",
     "exact": true
    },
-   "at": 23.88,
+   "at": 21.0,
    "label": "escolhe Marcos Antunes na lista"
   },
   {
@@ -239,7 +239,7 @@
   {
    "do": "eval",
    "js": "(async()=>{const el=[...document.querySelectorAll(\"main *\")].find(e=>e.children.length===0&&e.getClientRects().length&&e.textContent.trim()===\"Usar o Cato (assistente de IA)\");if(!el)return 'SEM ALVO';let c=el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)break;c=c.parentElement;}if(!c||c===document.body)c=document.scrollingElement;const dy=Math.round(el.getBoundingClientRect().top-430);if(Math.abs(dy)<3)return 'ok';const y0=c.scrollTop;await new Promise(res=>{const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTop=y0+dy*e;p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});await new Promise(r=>setTimeout(r,60));return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 25.44,
+   "at": 22.56,
    "label": "desce até a permissão Usar o Cato (assistente de IA)"
   },
   {
@@ -248,7 +248,7 @@
     "selector": "main p:text-is(\"Usar o Cato (assistente de IA)\")"
    },
    "seconds": 3.0,
-   "at": 27.68,
+   "at": 24.8,
    "label": "ZOOM descrição de Usar o Cato (assistente de IA): o Cato responde sobre dados gerais da empresa, mesmo de telas que este usuário não pode abrir",
    "optional": true,
    "timeout": 4
@@ -256,12 +256,12 @@
   {
    "do": "mark",
    "name": "L5",
-   "at": 35.54
+   "at": 32.66
   },
   {
    "do": "goto",
    "url": "/materiais",
-   "at": 36.24,
+   "at": 33.36,
    "label": "volta à tela Estoque"
   },
   {
@@ -278,7 +278,7 @@
    "target": {
     "selector": "button[aria-label^=\"Abrir\"][aria-label*=\"Cato\"]"
    },
-   "at": 36.76,
+   "at": 33.88,
    "label": "clique no botão do Cato",
    "noScroll": true
   },
@@ -294,7 +294,7 @@
     "exact": true
    },
    "seconds": 1.2,
-   "at": 40.54,
+   "at": 37.66,
    "label": "janela Antes da primeira conversa com o Cato",
    "optional": true,
    "timeout": 4
@@ -307,7 +307,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 42.16
+   "at": 39.28
   }
  ]
 }

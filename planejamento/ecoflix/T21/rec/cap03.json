@@ -1,6 +1,6 @@
 {
  "name": "t21-cap03",
- "title": "T21 · Cap. 3 · A memória do Cato (narração 64,8 s; marcas L1..L7 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
+ "title": "T21 · Cap. 3 · A memória do Cato (narração 61,8 s; marcas L1..L7 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
  "seed": "t21-cap03",
  "pace": 0.5,
  "cps": 40,
@@ -128,7 +128,7 @@
   {
    "do": "eval",
    "label": "garante a janela de memória aberta",
-   "js": "(async()=>{const has=()=>document.body.innerText.includes('Quer que o Cato lembre de você?');await new Promise(r=>setTimeout(r,700));if(has())return 'ok';const b=document.querySelector('button[aria-label^=\"Abrir\"][aria-label*=\"Cato\"]');if(b)b.click();for(let i=0;i<24;i++){await new Promise(r=>setTimeout(r,250));if(has())return 'abriu no segundo toque'}return 'SEM ALVO: janela de memória'})()"
+   "js": "(async()=>{const has=()=>document.body.innerText.includes('Quer que o Cato lembre de você?');await new Promise(r=>setTimeout(r,250));if(has())return 'ok';const b=document.querySelector('button[aria-label^=\"Abrir\"][aria-label*=\"Cato\"]');if(b)b.click();for(let i=0;i<24;i++){await new Promise(r=>setTimeout(r,250));if(has())return 'abriu no segundo toque'}return 'SEM ALVO: janela de memória'})()"
   },
   {
    "do": "waitFor",
@@ -141,8 +141,8 @@
     "text": "Quer que o Cato lembre de você?",
     "exact": true
    },
-   "seconds": 1.0,
-   "at": 2.59,
+   "seconds": 0.4,
+   "at": 1.64,
    "label": "janela Quer que o Cato lembre de você?",
    "optional": true,
    "timeout": 4
@@ -150,7 +150,7 @@
   {
    "do": "mark",
    "name": "L2",
-   "at": 4.37
+   "at": 3.22
   },
   {
    "do": "hover",
@@ -159,7 +159,7 @@
     "within": "[role=dialog]:has-text(\"Quer que o Cato lembre de você?\")"
    },
    "seconds": 2.5,
-   "at": 6.27,
+   "at": 5.12,
    "label": "ZOOM Ele guarda apenas preferências declaradas e assuntos recentes. Saldos, preços e quantidades são sempre consultados novamente no sistema.",
    "optional": true,
    "timeout": 4
@@ -167,7 +167,7 @@
   {
    "do": "mark",
    "name": "L3",
-   "at": 17.49
+   "at": 16.34
   },
   {
    "do": "hover",
@@ -176,7 +176,7 @@
     "within": "[role=dialog]:has-text(\"Quer que o Cato lembre de você?\")"
    },
    "seconds": 2.0,
-   "at": 18.05,
+   "at": 16.9,
    "label": "ZOOM A memória é pessoal dentro desta empresa. Ela não é compartilhada com outros usuários e não guarda senhas, documentos ou autorizações.",
    "optional": true,
    "timeout": 4
@@ -184,7 +184,7 @@
   {
    "do": "mark",
    "name": "L4",
-   "at": 24.45
+   "at": 23.3
   },
   {
    "do": "hover",
@@ -192,7 +192,7 @@
     "selector": "[role=dialog]:has-text(\"Quer que o Cato lembre de você?\") button:has-text(\"Usar memória\")"
    },
    "seconds": 0.4,
-   "at": 26.29,
+   "at": 25.22,
    "label": "Usar memória (aponta)",
    "optional": true,
    "timeout": 4
@@ -203,7 +203,7 @@
     "selector": "[role=dialog]:has-text(\"Quer que o Cato lembre de você?\") button:has-text(\"Agora não\")"
    },
    "seconds": 0.4,
-   "at": 29.31,
+   "at": 28.16,
    "label": "Agora não (sem clicar)",
    "optional": true,
    "timeout": 4
@@ -213,7 +213,7 @@
    "target": {
     "selector": "[role=dialog]:has-text(\"Quer que o Cato lembre de você?\") button:has-text(\"Usar memória\")"
    },
-   "at": 30.79,
+   "at": 29.64,
    "label": "clique em Usar memória"
   },
   {
@@ -224,21 +224,21 @@
   {
    "do": "mark",
    "name": "L5",
-   "at": 31.01
+   "at": 29.86
   },
   {
    "do": "click",
    "target": {
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] [role=toolbar] button:has-text(\"Memória\")"
    },
-   "at": 32.95,
+   "at": 31.8,
    "label": "botão Memória (embaixo do painel)",
    "noScroll": true
   },
   {
    "do": "eval",
    "label": "garante a janela Memória do Cato aberta",
-   "js": "(async()=>{const has=()=>[...document.querySelectorAll('[role=dialog]')].some(e=>/Memória do Cato/.test(e.innerText||''));await new Promise(r=>setTimeout(r,600));if(has())return 'ok';const b=[...document.querySelectorAll('[role=toolbar] button')].find(x=>/Memória/.test(x.innerText));if(!b)return 'SEM ALVO: Memória';b.click();for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,250));if(has())return 'abriu no segundo toque'}return 'SEM ALVO: Memória do Cato'})()"
+   "js": "(async()=>{const has=()=>[...document.querySelectorAll('[role=dialog]')].some(e=>/Memória do Cato/.test(e.innerText||''));await new Promise(r=>setTimeout(r,200));if(has())return 'ok';const b=[...document.querySelectorAll('[role=toolbar] button')].find(x=>/Memória/.test(x.innerText));if(!b)return 'SEM ALVO: Memória';b.click();for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,250));if(has())return 'abriu no segundo toque'}return 'SEM ALVO: Memória do Cato'})()"
   },
   {
    "do": "waitFor",
@@ -251,8 +251,8 @@
     "text": "Lembrar entre conversas",
     "exact": true
    },
-   "seconds": 0.6,
-   "at": 34.39,
+   "seconds": 0.2,
+   "at": 34.67,
    "label": "Memória do Cato, aba Minha memória, chave Lembrar entre conversas",
    "optional": true,
    "timeout": 4
@@ -262,7 +262,7 @@
    "target": {
     "selector": "[role=dialog]:has-text(\"Memória do Cato\") button:has-text(\"Adicionar nota\")"
    },
-   "at": 36.46,
+   "at": 35.99,
    "label": "Adicionar nota"
   },
   {
@@ -271,8 +271,8 @@
     "selector": "#cato-memory-note"
    },
    "text": "Prefiro os valores em tabela, do maior para o menor.",
-   "cps": 50,
-   "at": 37.16,
+   "cps": 160,
+   "at": 36.29,
    "label": "digita a nota"
   },
   {
@@ -280,7 +280,7 @@
    "target": {
     "selector": "[role=dialog]:has-text(\"Memória do Cato\") button:has-text(\"Salvar nota\")"
    },
-   "at": 40.86,
+   "at": 40.06,
    "label": "Salvar nota"
   },
   {
@@ -294,7 +294,7 @@
     "selector": "[role=dialog]:has-text(\"Memória do Cato\") button:has-text(\"Apagar toda a minha memória\")"
    },
    "seconds": 0.6,
-   "at": 42.0,
+   "at": 41.2,
    "label": "Apagar toda a minha memória (sem clicar)",
    "optional": true,
    "timeout": 4
@@ -302,7 +302,7 @@
   {
    "do": "mark",
    "name": "L6",
-   "at": 45.79
+   "at": 42.73
   },
   {
    "do": "hover",
@@ -311,7 +311,7 @@
     "within": "[role=dialog]:has-text(\"Memória do Cato\")"
    },
    "seconds": 2.0,
-   "at": 46.83,
+   "at": 43.77,
    "label": "ZOOM Notas e preferências expiram em 90 dias; assuntos recentes, em 30 dias. Pausar não apaga o que foi salvo.",
    "optional": true,
    "timeout": 4
@@ -319,14 +319,14 @@
   {
    "do": "mark",
    "name": "L7",
-   "at": 54.6
+   "at": 51.54
   },
   {
    "do": "click",
    "target": {
     "selector": "[role=dialog]:has-text(\"Memória do Cato\") button:has-text(\"Da empresa\")"
    },
-   "at": 55.54,
+   "at": 52.48,
    "label": "aba Da empresa"
   },
   {
@@ -336,7 +336,7 @@
     "within": "[role=dialog]:has-text(\"Memória do Cato\")"
    },
    "seconds": 1.5,
-   "at": 60.98,
+   "at": 57.84,
    "label": "ZOOM A equipe com acesso total pode publicar contexto útil para todos.",
    "optional": true,
    "timeout": 4
@@ -344,7 +344,7 @@
   {
    "do": "press",
    "key": "Escape",
-   "at": 64.5,
+   "at": 61.44,
    "label": "fecha a janela da memória",
    "optional": true
   },
@@ -356,7 +356,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 64.81
+   "at": 61.75
   }
  ]
 }

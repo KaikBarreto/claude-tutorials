@@ -187,3 +187,18 @@ a voz real o Finalizar vem ~9 s depois do Conferir), cap18 1,9 s ("Exportação 
 
 **Falta:** ensaio completo da aula toda no 1.60.45 (02 a 06, 08, 13 a 16, 19 e 20 não foram ensaiados no 1.60.45; não mudaram de tela, mas
 a T17 nunca tinha sido ensaiada no 1.60.39), completos dos capítulos mexidos, voz depois do ok do Kaik nas frases ★.
+
+## 02/12 · ensaio completo 1.60.45
+Cadeia 00 a 20 numa senha (`t17_junto.sh ens1202 00 ... 20`, instância 54317 com o FAKE_NOW de cada capítulo) e `ens1202b 16`: **21 capítulos, 0 passo
+falho, 0 DIFERENTE, 0 SEM ALVO, nenhuma tela branca** (folhas `rec/t17/_ens/t17-capNN.contact.jpg`, resumos `capNN.resumo.txt`, previsões `capNN.prever.txt`,
+relatório `_ens/ens1202.txt` e `ens1202b.txt`).
+- **cap11 (toast sobre o Finalizar):** `gerar.py` (e a cópia em `T17/rec/`) agora fecha o aviso pelo X do próprio app (sonner `[data-close-button]`)
+  no fim da L7, antes do Finalizar; sem CSS. O atraso da L8 sumiu (maior atraso do cap11 agora 2,7 s na L9, a volta pelo menu depois do pagamento).
+- **cap16 (nunca ensaiado):** o clique em "Filtros" usava `button[aria-expanded]` e caía no campo de busca do material (o painel não abria, `#history-search`
+  não existia). Hoje `button[aria-label^='Filtros']`: 0 falho; conferências "1249 estorno 320 kg com o motivo" e "1253 CFOP 1202" OK.
+- Números conferidos nas falas (cap11 R$ 7.550,00; cap12 "9 notas"; cap17 -500/+600; cap18 "21 notas") sem DIFERENTE.
+- Atraso previsto (voz ESTIMADA): **cap08 6,5 s na L14** (espera da consulta automática da NFS-e ficar "Autorizada", ~7 s; o roteiro já prevê 8 s; hoje a L14 é
+  curta), cap04 3,1 s (L24), cap11 2,7 s (L9), cap18 1,6 s, cap05 1,3 s, cap08 L11 1,2 s; os outros abaixo de 1 s. O cap08 pede decisão: cobrir a espera na
+  edição (acelerar) ou a fala da L13 ganhar uma frase. Não mexi na fala.
+- Os caps 19 e 20 são só ilustração/montagem (1 a 2 passos, tela parada): ok.
+- Nenhuma fala mudou; nenhuma proposta nova.

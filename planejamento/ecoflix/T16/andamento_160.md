@@ -219,3 +219,14 @@ bash rec/t16/t16_lote160.sh --junto 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 
 bash rec/t17/t17_junto.sh loteNN 00 01 02 ... 20                                    # T17: sobe a 54317 com o FAKE_NOW de cada capítulo
 FAKE_PORT=54316 bash rec/run.sh down; FAKE_PORT=54317 bash rec/run.sh down          # e parar o serve-dist da 8081 pelo PID
 ```
+
+## 02/12 · ensaio completo 1.60.45
+Cadeia 00 a 24 numa senha só (`t16_lote160.sh --junto 0 ... 24`, 8081 + `APP_ORIGIN`, instância 54316): **25 capítulos, 0 passo falho, 0 DIFERENTE
+nas conferências tela × fala, 0 SEM ALVO, nenhuma tela branca** (folhas `rec/t16/_ens/t16-capNN.contact.jpg`, resumos `t16-capNN.resumo.txt`,
+previsões `t16-capNN.prever.txt`, linha por capítulo em `_ens/_lote.txt`, após 16:00). Sementes `apos-capNN` recapturadas em cadeia (03 04 05 06 07
+09 11 12 14 a 19 21 a 23), todas coerentes (cada capítulo partiu da semente do anterior, regravada na mesma cadeia).
+- **Faixa "Reenvie seu certificado A1" (mudança do coordenador):** sumiu nos caps 00 a 03 (folhas vistas; detecção de faixa vermelha no topo: 0 quadros);
+  o cap03 segue mostrando o envio do .pfx fictício e o toast "Certificado validado com sucesso". Semente `inicio` regerada já estava boa.
+- Atraso previsto (voz ESTIMADA, passos colados do rápido; mesmo perfil do 1.60.45 anterior): cap12 5,8 s (caixa do Marcos), cap13 5,3 s (Incluir),
+  cap11 4,3 s (Soma das parcelas), cap14 3,0 s, cap22 2,0 s, cap24 1,7 s, cap15/17/18/20/16 ~1,0 a 1,6 s. Nada novo; medir de novo com a voz real.
+- Nenhuma fala da T16 mudou; nenhuma proposta nova.

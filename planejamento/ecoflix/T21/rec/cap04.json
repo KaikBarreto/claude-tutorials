@@ -1,6 +1,6 @@
 {
  "name": "t21-cap04",
- "title": "T21 · Cap. 4 · Conhecendo o painel (narração 53,6 s; marcas L1..L7 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
+ "title": "T21 · Cap. 4 · Conhecendo o painel (narração 54,4 s; marcas L1..L7 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
  "seed": "t21-cap04",
  "pace": 0.5,
  "cps": 40,
@@ -113,11 +113,6 @@
  ],
  "steps": [
   {
-   "do": "mark",
-   "name": "L1",
-   "at": 0
-  },
-  {
    "do": "click",
    "target": {
     "selector": "button[aria-label=\"Abrir o Cato\"]"
@@ -137,12 +132,17 @@
    "label": "as perguntas prontas da tela"
   },
   {
+   "do": "mark",
+   "name": "L1",
+   "at": 0.81
+  },
+  {
    "do": "hover",
    "target": {
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] [role=group][aria-label=\"1 de 4\"]"
    },
    "seconds": 0.3,
-   "at": 0.88,
+   "at": 1.89,
    "label": "as quatro perguntas prontas (1ª)",
    "optional": true,
    "timeout": 4
@@ -150,7 +150,7 @@
   {
    "do": "eval",
    "js": "(async()=>{const b=document.querySelector('button[aria-label=\"Próximo em Sugestões para começar\"]');if(!b)return 'SEM ALVO: seta do carrossel';for(let i=0;i<3;i++){if(!b.disabled)b.click();await new Promise(r=>setTimeout(r,420))}return 'quarta pergunta à vista'})()",
-   "at": 2.64,
+   "at": 4.35,
    "label": "o carrossel passa até a 4ª pergunta pronta"
   },
   {
@@ -159,7 +159,7 @@
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] [role=group][aria-label=\"4 de 4\"]"
    },
    "seconds": 0.4,
-   "at": 4.34,
+   "at": 6.05,
    "label": "as quatro perguntas prontas (4ª)",
    "optional": true,
    "timeout": 4
@@ -167,7 +167,7 @@
   {
    "do": "mark",
    "name": "L2",
-   "at": 5.86
+   "at": 7.57
   },
   {
    "do": "hover",
@@ -175,7 +175,7 @@
     "selector": "textarea[aria-label=\"Mensagem para o Cato\"]"
    },
    "seconds": 0.6,
-   "at": 7.12,
+   "at": 8.83,
    "label": "campo Pergunte ao Cato…",
    "noScroll": true,
    "optional": true,
@@ -187,7 +187,7 @@
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] button[aria-label=\"Anexar foto, arquivo ou planilha\"]"
    },
    "seconds": 0.6,
-   "at": 8.96,
+   "at": 10.67,
    "label": "clipe Anexar foto, arquivo ou planilha",
    "noScroll": true,
    "optional": true,
@@ -199,7 +199,7 @@
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] button[aria-label=\"Falar\"]"
    },
    "seconds": 0.6,
-   "at": 11.44,
+   "at": 13.15,
    "label": "microfone Falar (sem clicar)",
    "noScroll": true,
    "optional": true,
@@ -211,7 +211,7 @@
     "selector": "button[aria-label=\"Enviar\"]"
    },
    "seconds": 0.6,
-   "at": 14.8,
+   "at": 16.51,
    "label": "botão Enviar",
    "noScroll": true,
    "optional": true,
@@ -220,7 +220,7 @@
   {
    "do": "mark",
    "name": "L3",
-   "at": 15.22
+   "at": 16.93
   },
   {
    "do": "hover",
@@ -228,7 +228,7 @@
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] [role=toolbar] button:has-text(\"Conversas\")"
    },
    "seconds": 0.4,
-   "at": 17.28,
+   "at": 18.99,
    "label": "botão Conversas",
    "noScroll": true,
    "optional": true,
@@ -239,7 +239,7 @@
    "target": {
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] [role=toolbar] button:has-text(\"Conversas\")"
    },
-   "at": 17.88,
+   "at": 19.59,
    "label": "abre Conversas",
    "noScroll": true
   },
@@ -251,7 +251,7 @@
   {
    "do": "press",
    "key": "Escape",
-   "at": 19.9,
+   "at": 21.61,
    "label": "fecha Suas conversas",
    "optional": true
   },
@@ -260,8 +260,8 @@
    "target": {
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] [role=toolbar] button[aria-label=\"Nova conversa\"]"
    },
-   "seconds": 0.5,
-   "at": 20.2,
+   "seconds": 0.3,
+   "at": 21.29,
    "label": "botão Nova (nova conversa)",
    "noScroll": true,
    "optional": true,
@@ -272,8 +272,8 @@
    "target": {
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] [role=toolbar] button:has-text(\"Memória\")"
    },
-   "seconds": 0.8,
-   "at": 20.72,
+   "seconds": 0.4,
+   "at": 22.11,
    "label": "botão Memória",
    "noScroll": true,
    "optional": true,
@@ -282,14 +282,14 @@
   {
    "do": "mark",
    "name": "L4",
-   "at": 20.96
+   "at": 23.89
   },
   {
    "do": "click",
    "target": {
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] button[aria-label=\"Mais opções do Cato\"]"
    },
-   "at": 24.01,
+   "at": 24.79,
    "label": "três pontinhos (Mais opções do Cato)",
    "noScroll": true
   },
@@ -304,7 +304,7 @@
     "selector": "[role=menuitem]:has-text(\"Notificações\")"
    },
    "seconds": 0.5,
-   "at": 25.59,
+   "at": 26.37,
    "label": "menu: Notificações",
    "noScroll": true,
    "optional": true,
@@ -316,7 +316,7 @@
     "selector": "[role=menuitemcheckbox]:has-text(\"Ler respostas automaticamente\")"
    },
    "seconds": 0.5,
-   "at": 26.15,
+   "at": 26.93,
    "label": "menu: Ler respostas automaticamente",
    "noScroll": true,
    "optional": true,
@@ -328,7 +328,7 @@
     "selector": "[role=menuitem]:has-text(\"Acompanhar pedidos\")"
    },
    "seconds": 0.5,
-   "at": 28.63,
+   "at": 29.41,
    "label": "menu: Acompanhar pedidos",
    "noScroll": true,
    "optional": true,
@@ -340,7 +340,7 @@
     "selector": "[role=menuitem]:has-text(\"Falar com atendente\")"
    },
    "seconds": 0.5,
-   "at": 29.51,
+   "at": 30.29,
    "label": "menu: Falar com atendente",
    "noScroll": true,
    "optional": true,
@@ -349,21 +349,21 @@
   {
    "do": "press",
    "key": "Escape",
-   "at": 31.29,
+   "at": 31.99,
    "label": "fecha o menu",
    "optional": true
   },
   {
    "do": "mark",
    "name": "L5",
-   "at": 31.91
+   "at": 32.69
   },
   {
    "do": "click",
    "target": {
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] button:has-text(\"Como tá indo meu negócio esse mês?\")"
    },
-   "at": 32.99,
+   "at": 33.77,
    "label": "clique em Como tá indo meu negócio esse mês?"
   },
   {
@@ -374,7 +374,7 @@
   {
    "do": "mark",
    "name": "L6",
-   "at": 36.23
+   "at": 37.01
   },
   {
    "do": "waitFor",
@@ -387,7 +387,7 @@
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] li:has-text(\"Vendas: R$ 118.620,20\")"
    },
    "seconds": 1.2,
-   "at": 41.6,
+   "at": 42.38,
    "label": "ZOOM Vendas R$ 118.620,20",
    "optional": true,
    "timeout": 4
@@ -398,7 +398,7 @@
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] strong:has-text(\"R$ 62.454,55\")"
    },
    "seconds": 1.5,
-   "at": 44.29,
+   "at": 45.07,
    "label": "ZOOM resultado R$ 62.454,55",
    "optional": true,
    "timeout": 4
@@ -411,7 +411,7 @@
   {
    "do": "mark",
    "name": "L7",
-   "at": 47.48
+   "at": 48.26
   },
   {
    "do": "waitFor",
@@ -424,7 +424,7 @@
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] button:has-text(\"Compara com outubro\")"
    },
    "seconds": 0.4,
-   "at": 49.06,
+   "at": 49.84,
    "label": "sugestões de próxima pergunta (1ª)",
    "optional": true,
    "timeout": 4
@@ -435,7 +435,7 @@
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] button:has-text(\"Quais despesas tive esse mês?\")"
    },
    "seconds": 1.2,
-   "at": 51.22,
+   "at": 52.0,
    "label": "sugestões (2ª; a 3ª fica fora da faixa, que rola de lado)",
    "optional": true,
    "timeout": 4
@@ -448,7 +448,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 53.59
+   "at": 54.37
   }
  ]
 }

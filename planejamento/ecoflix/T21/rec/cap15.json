@@ -1,6 +1,6 @@
 {
  "name": "t21-cap15",
- "title": "T21 · Cap. 15 · Limites e permissões (narração 83,4 s; marcas L1..L7 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
+ "title": "T21 · Cap. 15 · Limites e permissões (narração 87,1 s; marcas L1..L7 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
  "seed": "t21-cap15",
  "pace": 0.5,
  "cps": 40,
@@ -196,29 +196,29 @@
   {
    "do": "mark",
    "name": "L2",
-   "at": 17.06
+   "at": 19.1
   },
   {
    "do": "mark",
    "name": "L3",
-   "at": 28.66
+   "at": 30.7
   },
   {
    "do": "press",
    "key": "Escape",
-   "at": 40.4,
+   "at": 42.44,
    "label": "fecha o painel",
    "optional": true
   },
   {
    "do": "mark",
    "name": "L4",
-   "at": 40.9
+   "at": 42.94
   },
   {
    "do": "goto",
    "url": "/configuracoes?tab=users",
-   "at": 41.2,
+   "at": 43.24,
    "label": "Usuários e Permissões"
   },
   {
@@ -241,19 +241,13 @@
     "text": "Marcos Antunes",
     "exact": true
    },
-   "at": 42.93,
+   "at": 45.42,
    "label": "escolhe Marcos Antunes na lista"
-  },
-  {
-   "do": "waitFor",
-   "text": "Permissões concedidas",
-   "timeout": 2,
-   "optional": true
   },
   {
    "do": "eval",
    "label": "garante o detalhe do Marcos aberto",
-   "js": "(async()=>{const has=()=>document.body.innerText.includes('Permissões concedidas');if(has())return 'ok';const e=[...document.querySelectorAll('button,[role=button],div,li')].filter(x=>x.children.length<8&&/Marcos Antunes/.test(x.innerText||'')&&x.innerText.length<80).pop();if(!e)return 'SEM ALVO: linha do Marcos';e.click();for(let i=0;i<24;i++){await new Promise(r=>setTimeout(r,250));if(has())return 'abriu no segundo toque'}return 'SEM ALVO: detalhe do Marcos'})()"
+   "js": "(async()=>{const has=()=>document.body.innerText.includes('Permissões concedidas');await new Promise(r=>setTimeout(r,500));if(has())return 'ok';const e=[...document.querySelectorAll('button,[role=button],div,li')].filter(x=>x.children.length<8&&/Marcos Antunes/.test(x.innerText||'')&&x.innerText.length<80).pop();if(!e)return 'SEM ALVO: linha do Marcos';e.click();for(let i=0;i<24;i++){await new Promise(r=>setTimeout(r,250));if(has())return 'abriu no segundo toque'}return 'SEM ALVO: detalhe do Marcos'})()"
   },
   {
    "do": "click",
@@ -262,7 +256,7 @@
     "name": "Editar",
     "exact": true
    },
-   "at": 43.57,
+   "at": 46.06,
    "label": "Editar (permissões do Marcos)"
   },
   {
@@ -273,7 +267,7 @@
   {
    "do": "eval",
    "js": "(async()=>{const el=[...document.querySelectorAll(\"[role=dialog] *\")].find(e=>e.children.length===0&&e.getClientRects().length&&e.textContent.trim()===\"Ver somente os pedidos que lançar\");if(!el)return 'SEM ALVO';let c=el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)break;c=c.parentElement;}if(!c||c===document.body)c=document.scrollingElement;const dy=Math.round(el.getBoundingClientRect().top-330);if(Math.abs(dy)<3)return 'ok';const y0=c.scrollTop;await new Promise(res=>{const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTop=y0+dy*e;p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});await new Promise(r=>setTimeout(r,60));return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 46.03,
+   "at": 48.52,
    "label": "desce até Ver somente os pedidos que lançar"
   },
   {
@@ -283,7 +277,7 @@
     "within": "[role=dialog]"
    },
    "seconds": 3.0,
-   "at": 50.39,
+   "at": 52.88,
    "label": "ZOOM o Cato fica indisponível para evitar exposição indireta",
    "optional": true,
    "timeout": 4
@@ -291,24 +285,24 @@
   {
    "do": "press",
    "key": "Escape",
-   "at": 54.0,
+   "at": 56.04,
    "label": "fecha a janela de edição",
    "optional": true
   },
   {
    "do": "mark",
    "name": "L5",
-   "at": 53.71
+   "at": 57.41
   },
   {
    "do": "mark",
    "name": "L6",
-   "at": 64.27
+   "at": 67.97
   },
   {
    "do": "goto",
    "url": "/materiais",
-   "at": 73.77,
+   "at": 77.47,
    "label": "volta à tela Estoque"
   },
   {
@@ -323,14 +317,14 @@
   {
    "do": "mark",
    "name": "L7",
-   "at": 76.37
+   "at": 80.07
   },
   {
    "do": "click",
    "target": {
     "selector": "button[aria-label=\"Abrir o Cato\"]"
    },
-   "at": 76.37,
+   "at": 80.07,
    "label": "abre o Cato",
    "noScroll": true
   },
@@ -340,7 +334,7 @@
     "selector": "[role=dialog][aria-label^=\"Cato.ai\"] p:has-text(\"O Cato.ai pode cometer erros\")"
    },
    "seconds": 1.5,
-   "at": 78.37,
+   "at": 82.07,
    "label": "rodapé O Cato.ai pode cometer erros",
    "noScroll": true,
    "optional": true,
@@ -354,7 +348,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 83.41
+   "at": 87.11
   }
  ]
 }

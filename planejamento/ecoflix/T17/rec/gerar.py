@@ -945,9 +945,11 @@ def cap11():
     c.hover(SEL("main tbody tr:has-text('Alumínio latinha')"), 0.8, at=c.A(7, 'oitocentos', 0.6), label='Alumínio latinha 850 kg x R$ 6,20')
     c.hover(SEL("main tbody tr:has-text('Plástico PET')"), 0.8, at=c.A(7, 'PET.', 0.6), label='Plástico PET 1.200 kg x R$ 1,90')
     c.confere('main', ['Alumínio latinha', 'Plástico PET', '7.550,00'], 'compra com os itens da nota: R$ 7.550,00')
-    c.mark(8)
-    # ensaio de 02/12: o toast "Itens da nota carregados em um pedido novo" (9 s, Purchase.tsx) fica em cima do Finalizar
+    # 02/12: o toast "Itens da nota carregados em um pedido novo" (9 s, Purchase.tsx) fica em cima do Finalizar: fecha pelo X que o
+    # próprio app mostra (sonner closeButton), ainda no fim da L7, antes de a L8 pedir o Finalizar
+    c.click(SEL("[data-sonner-toast]:has-text('Itens da nota carregados') [data-close-button]"), label='fecha o aviso pelo X do app', optional=True, timeout=4, noScroll=True)
     c.waitfor(gone={'text': 'Itens da nota carregados em um pedido novo'}, timeout=12)
+    c.mark(8)
     c.hover(BTN('Finalizar'), 0.6, at=c.A(8, 'valores', 0.6), label='Finalizar (o caixa #85 está aberto)')
     c.click(BTN('Finalizar'), at=c.A(8, 'Finalizar,', 0.7), label='Finalizar')
     c.waitfor(text='Finalizar Pedido', timeout=10)
@@ -1133,7 +1135,7 @@ def cap16():
     c = Cap(16, start=(900, 440), setup=setup_em(POSICAO, extra=[
         {'do': 'click', 'target': SUBABA('Movimentações')}, {'do': 'waitFor', 'text': 'KARDEX FISCAL', 'timeout': 15}, {'do': 'wait', 'seconds': 0.8}]))
     c.mark(1)
-    c.click(SEL(f"{MATERIAIS} button[aria-expanded]"), at=c.A(1, 'Lembra', 0.5), label='Filtros (abre)')
+    c.click(SEL(f"{MATERIAIS} button[aria-label^='Filtros']"), at=c.A(1, 'Lembra', 0.5), label='Filtros (abre)')
     c.digita(SEL('#history-search'), '1249', c.A(1, 'busco', 0.9), c.A(1, 'ela', 0.1), 'Nota, chave ou parceiro: 1249')
     c.mark(2)
     c.waitfor(target=SEL("main tbody tr:has-text('Estorno')"), timeout=10)
