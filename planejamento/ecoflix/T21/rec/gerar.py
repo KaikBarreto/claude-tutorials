@@ -944,7 +944,7 @@ def cap07():
     c.mark(5)
     c.mark(6)
     c.click(BT('Corrigir dados'), at=c.A(6, 'Corrigir', 0.6), label='Corrigir dados (o pedido volta ao campo)')
-    c.confere('painel', ['Pergunte ao Cato'], 'painel depois de Corrigir dados')
+    c.ev("(async()=>{for(let i=0;i<20;i++){const t=[...document.querySelectorAll('textarea')].map(e=>e.value).join(' ');if(t.includes('Prepare uma nova proposta de compra para Aparecida Ramos'))return 'OK: o pedido voltou ao campo';await new Promise(r=>setTimeout(r,250));}return 'DIFERENTE: o campo nao recebeu o pedido'})()", label='confere campo depois de Corrigir dados')
     c.hover(BT('Agora não'), seconds=0.6, at=c.A(6, 'Agora', 0.6), label='Agora não (sem clicar)', optional=True)
     c.mark(7)
     c.ev(js_fim_da_conversa(), at=c.A(7, 'Lançar', 0.1), label='rola a conversa até o cartão (o campo cresceu com o pedido de volta)')
