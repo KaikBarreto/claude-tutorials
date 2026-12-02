@@ -11,14 +11,15 @@
  },
  "anonymous": true,
  "storage": {
-  "app_version": "1.60.22",
-  "notification_shown_version": "1.60.22",
+  "app_version": "1.60.45",
+  "notification_shown_version": "1.60.45",
   "dominex:daily-tasks-shown:34c36c63-0890-5e89-8963-7c77b7996908": "2026-11-10",
   "cato_adoption_nudge_38814e47-876a-5977-a5f7-53af364c17bb_34c36c63-0890-5e89-8963-7c77b7996908": "{\"count\":99,\"lastShownAt\":4102444800000}",
   "pwa-install-dismissed": "true",
   "theme": "light",
   "daily-tasks-reminder-last-shown-34c36c63-0890-5e89-8963-7c77b7996908": "2026-11-10",
-  "initial-preferences-set": "true"
+  "initial-preferences-set": "true",
+  "__mostrarAvisoVersao": "1"
  },
  "seedExtra": [
   "t17/inicio"
@@ -100,12 +101,40 @@
    "seconds": 0.8
   },
   {
+   "do": "scroll",
+   "point": {
+    "x": 24,
+    "y": 207
+   },
+   "by": 0,
+   "duration": 0.3,
+   "after": 0
+  },
+  {
+   "do": "wait",
+   "seconds": 0.9
+  },
+  {
    "do": "eval",
    "js": "(()=>{const tem=[...document.querySelectorAll('aside a, [data-sidebar=sidebar] a')].some(a=>a.textContent.trim()===\"Transporte (MDF-e)\");if(tem)return 'ja aberto';const b=[...document.querySelectorAll('aside button, [data-sidebar=sidebar] button')].find(b=>b.textContent.trim()===\"Fiscal & Ambiental\");if(!b)return 'SEM ALVO';b.click();return 'aberto'})()"
   },
   {
    "do": "wait",
    "seconds": 0.8
+  },
+  {
+   "do": "scroll",
+   "point": {
+    "x": 900,
+    "y": 440
+   },
+   "by": 0,
+   "duration": 0.3,
+   "after": 0
+  },
+  {
+   "do": "wait",
+   "seconds": 1.2
   },
   {
    "do": "eval",
@@ -123,6 +152,33 @@
    "at": 0
   },
   {
+   "do": "scroll",
+   "point": {
+    "x": 24,
+    "y": 207
+   },
+   "by": 0,
+   "duration": 0.3,
+   "after": 0,
+   "at": 0.0,
+   "label": "o cursor entra no menu recolhido: ele abre por cima da tela (1.60.45)"
+  },
+  {
+   "do": "click",
+   "target": {
+    "role": "button",
+    "name": "Fiscal & Ambiental",
+    "within": "aside, [data-sidebar=sidebar]"
+   },
+   "label": "abre Fiscal & Ambiental (se o grupo fechou)",
+   "unless": {
+    "role": "link",
+    "name": "Transporte (MDF-e)",
+    "exact": true,
+    "within": "aside, [data-sidebar=sidebar]"
+   }
+  },
+  {
    "do": "click",
    "target": {
     "role": "link",
@@ -130,13 +186,28 @@
     "exact": true,
     "within": "aside, [data-sidebar=sidebar]"
    },
-   "at": 0.79,
+   "at": 1.09,
    "label": "Transporte (MDF-e) no menu"
   },
   {
    "do": "waitFor",
    "text": "Manifesto Eletrônico de Documentos Fiscais (MDF-e)",
    "timeout": 15
+  },
+  {
+   "do": "scroll",
+   "point": {
+    "x": 760,
+    "y": 300
+   },
+   "by": 0,
+   "duration": 0.3,
+   "after": 0,
+   "label": "o cursor sai do menu: ele recolhe"
+  },
+  {
+   "do": "pause",
+   "seconds": 0.8
   },
   {
    "do": "hover",

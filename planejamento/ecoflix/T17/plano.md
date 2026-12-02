@@ -9,6 +9,14 @@
   a natureza da viagem, a categoria do transportador e "Esta viagem possui frete contratado?" (cap04); "Histórico" no menu do MDF-e e o
   diálogo único de histórico; o bloco "IBS e CBS da NFS-e" (desligado) no Serviço da NFS-e. 3.526 palavras (eram 3.197).
   Antes: aplicação de 18/11 (1.60.10), 20 capítulos; novos 6, 13 e 15 (hoje 6, 14 e 16).
+- **App 1.60.45** (02/12; HEAD `327e37602`; `andamento_160.md`, seção "02/12 · 1.60.45"). Mudou para a aula: o menu lateral fica
+  **recolhido** e abre ao passar o mouse (caps 00, 01, 07, 09, 11, 12 e 18 no robô); nas Notas Recebidas, o título "Notas emitidas contra
+  o seu CNPJ" (e o de NFS-e) sumiu, "Recurso ativo", "Importar nota"/"Importar XML" e "Sincronizar agora" subiram para a faixa das abas,
+  e o "Importar XML" saiu da aba NF-e (ficou só na NFS-e): cap09 L5 e cap11 L2 trocadas; a barra da exportação diz "Exportação contábil
+  pronta" (cap18, só Tela). MDF-e, NFS-e emitida, Relatório/Estoque Fiscal e Fiscal × operacional sem mudança de tela (o Relatório de
+  Estoque e o Kardex do 1.60.40 a 1.60.43 são do estoque operacional, fora da aula). Build fora do `app/dist`: `/dev/shm/ecoflix-src45/dist`,
+  na 8081. Ensaio de 02/12: o cartão "Entrada" do relatório NF-e só abre com nota recebida no período (cap12 L5 trocada). Números do
+  cap17 conferidos na tela (500 sem nota, +600 nota a mais). 21 capítulos, 3.525 palavras.
 - **Alvo da fonte:** ~16 min. **Estimativa (app 1.60.39, 28/11):** ~25 min de vídeo (3.526 palavras, ~22,6 min de fala, + 20 vinhetas +
   esperas da SEFAZ simulada). Aula única mesmo longa (Kaik, 18/11 13:47); profundidade extra por ser fiscal.
 - Regime do exemplo **Lucro Real**; a fala mostra os campos e diz que quem define tributação (código do serviço, alíquota, retenção,
@@ -34,7 +42,7 @@
 | 8 | 7 | SERVIÇO / Emitir e acompanhar | tela cheia "Nova NFS-e": competência, **série e "Próxima DPS: nº 14"**, tomador (e "Buscar pelo CNPJ"), código, valor R$ 1.850,00, alíquota 3 %, **ISS retido e retenções federais** (só mostra), pré-visualização, **rascunho** (cita), emitir, nº 14, menu (PDF, Histórico, Cancelar) | não | `apos-cap05` |
 | 9 | 8a | SERVIÇO / O serviço que você tomou | "Notas Recebidas" › "NFS-e": ativar; a faixa "Busca solicitada no Ambiente Nacional..."; ⚠️ só cidade do sistema nacional | não | `apos-cap08` |
 | 10 | 8b | SERVIÇO / Da nota recebida à despesa | (14:40) as 2 notas chegaram; "Sincronizar agora"; lançar a da balança como conta; "Lançada" | não | `apos-cap09` + `nfse-recebidas` |
-| 11 | novo (28/11) | COMPRA / Da nota recebida à compra | **1.60.39.** Notas Recebidas › NF-e: a Cooperativa Recomeço (importada pelo XML na T16), o "Importar XML" (sem clicar; também traz NFS-e), "Lançar compra…", os totais "Produtos" / "Encargos/descontos" / "Total da nota", o casamento já feito, "Registrar também no estoque fiscal (não altera o saldo físico)", "Conferir na tela de compra", Finalizar com Pix e o selo "Lançada como compra" | não | `apos-cap10` + `compra-coop` |
+| 11 | novo (28/11) | COMPRA / Da nota recebida à compra | **1.60.39; 1.60.45.** Notas Recebidas › NF-e: a Cooperativa Recomeço (importada pelo XML na T16), o "Importar nota" e a aba "NFS-e", onde fica o "Importar XML" (sem clicar), "Lançar compra…", os totais "Produtos" / "Encargos/descontos" / "Total da nota", o casamento já feito, "Registrar também no estoque fiscal (não altera o saldo físico)", "Conferir na tela de compra", Finalizar com Pix e o selo "Lançada como compra" | não | `apos-cap10` + `compra-coop` |
 | 12 | 9 | RELATÓRIO FISCAL / Entrada, saída e saldo | menu **"Relatório/Estoque Fiscal"** (uma tela só, 1.60.15): aba "NF-e" de outubro (cartões, **cartão Entrada aberto**, gráficos) e **aba "NFS-e"** | não | `apos-cap10` |
 | 13 | 10a | ESTOQUE FISCAL / O estoque pelas notas | **"Saldo atual"**: atualiza sozinho, busca, vermelho = negativo, faixa amarela | não | `apos-cap10` |
 | 14 | novo | ESTOQUE FISCAL / O saldo inicial | "Informar saldo inicial" da bateria: 31/10/2026, 3.320 kg; aba "Planilha"; a bateria vai a 3.960 kg | não | `apos-cap10` |
@@ -77,7 +85,7 @@ Vale a `JUNCAO_160.md` (18/11). A aula recebe da T16 as notas até a 1254 e cria
   (complementar, R$ 250,00, sem efeito no estoque fiscal); 1246 e 1247 inutilizadas; Notas Recebidas (NF-e) ligado, com a 2157 (Auto
   Peças Vale Forte, **640 kg de bateria, lançada no estoque fiscal**) e a **884** (Depósito Irmãos Siqueira, R$ 2.100,00, chave válida).
 - **28/11 (1.60.39) · NF-e recebida da Cooperativa Recomeço (na `t17/inicio`):** a 3871 de 09/11 (850 kg de Alumínio latinha × R$ 6,20 e
-  1.200 kg de Plástico PET × R$ 1,90 = R$ 7.550,00), importada na T16 (cap23) pelo "Importar XML": `origem` "manual", com o XML, sem
+  1.200 kg de Plástico PET × R$ 1,90 = R$ 7.550,00), importada na T16 (cap23) pelo "Importar XML" (no 1.60.45, pelo "Importar nota" com a aba "Arquivo XML"; a semente segue a do 1.60.39): `origem` "manual", com o XML, sem
   número nem série (a edge real não grava), manifestação "nenhuma". **Lateral `compra-coop` (só no cap11):** o caixa #85 do Rafael
   aberto às 08:31 com R$ 1.500,00 (o mesmo da T06). **Criado na tela (cap11):** a compra da Cooperativa, R$ 7.550,00 por Pix da Conta
   Principal, com a nota carimbada ("Lançada como compra") e as duas linhas no estoque fiscal. Os capítulos seguintes partem da

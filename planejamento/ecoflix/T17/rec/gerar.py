@@ -41,16 +41,22 @@ def stable_id(chave):
 
 
 RAFAEL = stable_id('user.rafael')
+# 02/12: o 1.60.45 fica fora do app/dist (a 8080 segue no 1.60.22): build em /dev/shm/ecoflix-src45/dist, servido na 8081. A versão vem
+# do dist que a aula grava (T17_DIST, padrão o do 1.60.45); o t17_lote.sh confere que é o 1.60.45.
+T17_DIST = os.environ.get('T17_DIST', '/dev/shm/ecoflix-src45/dist')
 try:
-    VERSAO = open(os.path.join(TUT, 'app', 'dist', '.versao-app'), encoding='utf8').read().strip() or '1.60.39'
+    VERSAO = open(os.path.join(T17_DIST, '.versao-app'), encoding='utf8').read().strip() or '1.60.45'
 except OSError:
-    VERSAO = '1.60.39'
+    VERSAO = '1.60.45'
 HOJE = '2026-11-10'
 STORAGE = {
     'app_version': VERSAO, 'notification_shown_version': VERSAO, f'dominex:daily-tasks-shown:{RAFAEL}': HOJE,
     # o balão de dica do Cato fica calado (JUNCAO_160.md, regra do mundo: só a T00 e a T21 mostram)
     'cato_adoption_nudge_38814e47-876a-5977-a5f7-53af364c17bb_' + RAFAEL: '{"count":99,"lastShownAt":4102444800000}',
     'pwa-install-dismissed': 'true', 'theme': 'light', f'daily-tasks-reminder-last-shown-{RAFAEL}': HOJE, 'initial-preferences-set': 'true',
+    # o gravador troca app_version/notification_shown_version pela versão do app/dist (1.60.22, a da 8080); com o 1.60.45 na 8081 isso
+    # traria o "Sistema atualizado" para o vídeo. Com esta chave ele mantém a VERSAO acima (rec/recorder/browser.mjs)
+    '__mostrarAvisoVersao': '1',
 }
 NOMES = ['Abertura', 'O que é o MDF-e', 'Veículo e motorista', 'Numeração e percurso', 'Emitir o manifesto', 'Encerrar no fim da viagem',
          'Quando o manifesto não passa', 'A nota de serviço', 'Emitir e acompanhar', 'O serviço que você tomou', 'Da nota recebida à despesa',
@@ -286,6 +292,14 @@ DLG = '[role=dialog]'
 MENU = 'aside, [data-sidebar=sidebar]'
 GRUPO = BTNX('Fiscal & Ambiental', within=MENU)
 ITEM_MENU = lambda n: LINK(n, within=MENU)
+# 1.60.45 (c22aea330): o menu lateral fica RECOLHIDO (só ícones, 48 px) e abre por cima da tela quando o mouse entra nele (Sidebar.tsx,
+# onMouseEnter); fechado, o grupo é só o ícone (title "Fiscal & Ambiental", 4º ícone, y 190 a 225) e os links do grupo não existem.
+# O robô entra no trilho por um ponto (scroll de 0 px: o mouse anda até lá e o menu abre) antes de clicar no grupo ou num item.
+TRILHO_FISCAL = (24, 207)
+
+
+def entra_menu(c, at=None, label='o cursor entra no menu recolhido: ele abre por cima da tela (1.60.45)'):
+    return c.cursor(TRILHO_FISCAL, at=at, label=label)
 
 
 def js_clicar(sel, texto=None):
@@ -311,7 +325,7 @@ PAGINAS = {
     '/fiscal-ambiental/nfse': 'Nota Fiscal de Serviço (NFS-e)',
     '/fiscal-ambiental/nfe/saida': 'Notas Recebidas',
     '/fiscal-ambiental/nfe/recebidas-nfse': 'Notas Recebidas',
-    '/fiscal-ambiental/nfe/recebidas': 'Notas emitidas contra o seu CNPJ',
+    '/fiscal-ambiental/nfe/recebidas': 'Auto Peças Vale Forte',   # 1.60.45: sem o título "Notas emitidas contra o seu CNPJ" (e29d42b30)
     '/fiscal-ambiental/estoque-fiscal/relatorio-nfe': 'Pendentes + Rejeitadas',   # 1.60.15+: Relatório/Estoque Fiscal, aba NF-e
     '/compra': 'Voltar para o caixa',
     '/fiscal-ambiental/estoque-fiscal/posicao': 'Saldo fiscal atualizado, por material.',
@@ -331,7 +345,12 @@ def setup_em(rota, extra=(), aquece=(), menu=None):
     st = list(LOGIN)
     for r in aquece:
         st += ir(r, 0.3)
-    abre = [{'do': 'eval', 'js': js_abrir_grupo('Fiscal & Ambiental', menu)}, {'do': 'wait', 'seconds': 0.8}] if menu else []
+    # 1.60.45: com o menu recolhido o grupo só existe aberto: o setup entra no trilho, abre o grupo, sai e espera o menu recolher (o
+    # grupo continua aberto quando o robô entra de novo no vídeo; se não, o capítulo clica no grupo antes do item)
+    abre = ([{'do': 'scroll', 'point': {'x': TRILHO_FISCAL[0], 'y': TRILHO_FISCAL[1]}, 'by': 0, 'duration': 0.3, 'after': 0},
+             {'do': 'wait', 'seconds': 0.9}, {'do': 'eval', 'js': js_abrir_grupo('Fiscal & Ambiental', menu)}, {'do': 'wait', 'seconds': 0.8},
+             {'do': 'scroll', 'point': {'x': 900, 'y': 440}, 'by': 0, 'duration': 0.3, 'after': 0}, {'do': 'wait', 'seconds': 1.2}]
+            if menu else [])
     return st + ir(rota) + abre + list(extra)
 
 
@@ -405,7 +424,8 @@ def cap00():
     c.cursor((760, 440), at=0.5, label='cursor em repouso no Dashboard')
     c.marca_ja(2)
     c.mark(3)
-    c.click(GRUPO, at=c.A(3, 'Fiscal', 0.8), label='abre Fiscal & Ambiental', unless=ITEM_MENU('Transporte (MDF-e)'))
+    entra_menu(c, at=c.A(3, 'Fiscal', 1.4))
+    c.click(GRUPO, at=c.A(3, 'Fiscal', 0.6), label='abre Fiscal & Ambiental', unless=ITEM_MENU('Transporte (MDF-e)'))
     c.hover(ITEM_MENU('Transporte (MDF-e)'), 0.4, at=c.A(3, 'Transporte,', 0.6), label='Transporte (MDF-e)')
     c.hover(ITEM_MENU('Notas de Serviço (NFS-e)'), 0.4, at=c.A(3, 'Notas', 0.6), label='Notas de Serviço (NFS-e)')
     c.hover(ITEM_MENU('Relatório/Estoque Fiscal'), 1.0, at=c.A(3, 'Relatório', 0.6), label='Relatório/Estoque Fiscal (uma tela só)')
@@ -419,11 +439,16 @@ def cap00():
 @capitulo
 def cap01():
     """O que é o MDF-e: Transporte > Manifestos vazio, as ilustrações (L2, L3), os quatro cartões e a dica."""
-    c = Cap(1, start=(700, 430), setup=setup_em('/dashboard', extra=[{'do': 'eval', 'js': js_abrir_grupo('Fiscal & Ambiental', 'Transporte (MDF-e)')},
-                                                                       {'do': 'wait', 'seconds': 0.8}], aquece=['/fiscal-ambiental/transporte']))
+    c = Cap(1, start=(700, 430), setup=setup_em('/dashboard', aquece=['/fiscal-ambiental/transporte'], menu='Transporte (MDF-e)'))
     c.mark(1)
-    c.click(ITEM_MENU('Transporte (MDF-e)'), at=c.A(1, 'aqui,', 0.9), label='Transporte (MDF-e) no menu')
+    entra_menu(c, at=0.0)
+    c.click(GRUPO, label='abre Fiscal & Ambiental (se o grupo fechou)', unless=ITEM_MENU('Transporte (MDF-e)'))
+    c.click(ITEM_MENU('Transporte (MDF-e)'), at=c.A(1, 'aqui,', 0.6), label='Transporte (MDF-e) no menu')
     c.waitfor(text=PAGINAS['/fiscal-ambiental/transporte'], timeout=15)
+    # 1.60.45: o menu aberto cobre a esquerda da tela até o mouse sair dele (recolhe ~0,8 s depois); a aba Manifestos fica embaixo dele
+    # (ensaio de 02/12: "ponteiro não está sobre o alvo"): o cursor sai pela direita e o menu recolhe antes do hover
+    c.cursor((760, 300), label='o cursor sai do menu: ele recolhe')
+    c.pause(0.8)
     c.hover(SUBABA('Manifestos'), 0.4, at=c.A(1, 'Manifestos.', 0.6), label='aba Manifestos')
     c.hover(TXT('Nenhum MDF-e encontrado'), 0.8, at=c.A(1, 'nenhum.', 0.6), label='lista vazia: Nenhum MDF-e encontrado')
     c.mark(2)
@@ -714,7 +739,9 @@ def cap07():
     """Notas de Serviço: a lista (14 ainda não existe: 13 e 12), mercadoria × serviço (ilustração), colunas e Configurações Fiscais."""
     c = Cap(7, start=(900, 440), setup=setup_em('/fiscal-ambiental/transporte', aquece=['/fiscal-ambiental/nfse'], menu='Notas de Serviço (NFS-e)'))
     c.mark(1)
-    c.click(ITEM_MENU('Notas de Serviço (NFS-e)'), at=c.A(1, 'Notas', 0.9), label='Notas de Serviço (NFS-e) no menu')
+    entra_menu(c, at=c.A(1, 'Notas', 1.6))
+    c.click(GRUPO, label='abre Fiscal & Ambiental (se o grupo fechou)', unless=ITEM_MENU('Notas de Serviço (NFS-e)'))
+    c.click(ITEM_MENU('Notas de Serviço (NFS-e)'), at=c.A(1, 'Notas', 0.6), label='Notas de Serviço (NFS-e) no menu')
     c.waitfor(text=PAGINAS['/fiscal-ambiental/nfse'], timeout=15)
     c.mark(2)
     c.cursor(NEUTRO, at=c.L(2) - 0.2, label='cursor em repouso (ilustração mercadoria × serviço)')
@@ -809,7 +836,9 @@ def cap09():
     depois: capítulo 10)."""
     c = Cap(9, start=(900, 440), setup=setup_em('/fiscal-ambiental/nfse', aquece=['/fiscal-ambiental/nfe/saida'], menu='Notas Fiscais (NF-e)'))
     c.mark(1)
-    c.click(ITEM_MENU('Notas Fiscais (NF-e)'), at=c.A(1, 'Notas', 0.9), label='Notas Fiscais (NF-e) no menu')
+    entra_menu(c, at=c.A(1, 'Notas', 1.6))
+    c.click(GRUPO, label='abre Fiscal & Ambiental (se o grupo fechou)', unless=ITEM_MENU('Notas Fiscais (NF-e)'))
+    c.click(ITEM_MENU('Notas Fiscais (NF-e)'), at=c.A(1, 'Notas', 0.6), label='Notas Fiscais (NF-e) no menu')
     c.click(SUBABA('Notas Recebidas'), at=c.A(1, 'Recebidas,', 0.7), label='aba Notas Recebidas')
     c.click(TAB('NFS-e'), at=c.A(1, 'NFS-e.', 0.6), label='aba NFS-e')
     c.waitfor(text='Ative as Notas de Serviço Recebidas', timeout=10)
@@ -822,10 +851,15 @@ def cap09():
     c.mark(4)
     c.click(BTN('Ativar mesmo assim'), at=c.A(4, 'Ativar', 0.7), label='Ativar mesmo assim')
     # 28/11: com o motor próprio (nfse_dfe_fonte "sefin") a 1ª busca vai à edge plugnotas-nfse-dfe-sync, que só avisa que é automática
-    c.waitfor(text='A consulta direta ao Ambiente Nacional é automática', timeout=15)
-    c.hover(TXTX('A consulta direta ao Ambiente Nacional é automática', within='main'), 1.5, at=c.A(4, 'busca', 0.6), label='faixa: a consulta é automática')
+    # 02/12 (ensaio no 1.60.45): logo depois da ativação a faixa mostra o aviso da edge ("A consulta direta ao Ambiente Nacional é
+    # automática...") e, em seguida, o auto-sync da aba (fonte "sefin": só agenda o worker, useInboundNfse.ts) troca pelo aviso final
+    c.waitfor(text='Busca solicitada no Ambiente Nacional', timeout=15)
+    c.hover(TXTX('Busca solicitada no Ambiente Nacional', within='main'), 1.5, at=c.A(4, 'busca', 0.6),
+            label='faixa: Busca solicitada no Ambiente Nacional. A lista atualiza automaticamente em até 10 minutos.')
     c.mark(5)
     c.hover(TXTX('A NFS-e é da prefeitura', within='main'), 1.2, at=c.A(5, 'cidade', 0.6), label='aviso: só chega nota de cidade do sistema nacional')
+    # 1.60.45: com o recurso ativo, o "Importar XML" (NFS-e ou NF-e) fica na faixa das abas NF-e/NFS-e
+    c.hover(BTN('Importar XML'), 1.5, at=c.A(5, 'este', 0.6), label='Importar XML, na faixa das abas (sem clicar)', noScroll=True)
     c.fim()
     return c
 
@@ -873,8 +907,8 @@ TILE = lambda n: SEL(f"[role=dialog] button:has(span:text-is('{n}'))")       # f
 
 @capitulo
 def cap11():
-    """Da nota recebida à compra (1.60.39; 14:40): Notas Recebidas > NF-e com a Cooperativa Recomeço (importada pelo XML na T16), o
-    botão Importar XML (sem clicar), Lançar compra…, os totais (Produtos, Encargos/descontos, Total da nota), o casamento já feito,
+    """Da nota recebida à compra (1.60.39; 1.60.45 em 02/12; 14:40): Notas Recebidas > NF-e com a Cooperativa Recomeço (importada pelo XML
+    na T16), o botão Importar nota e a aba NFS-e (sem clicar), Lançar compra…, os totais (Produtos, Encargos/descontos, Total da nota), o casamento já feito,
     "Registrar também no estoque fiscal" marcada, Conferir na tela de compra, Finalizar com Pix e o selo "Lançada como compra".
     Lateral compra-coop: o caixa #85 do Rafael aberto (a tela de Compra pede caixa aberto). Não deixa semente."""
     c = Cap(11, start=(900, 440), setup=setup_em('/fiscal-ambiental/nfe/recebidas', extra=[
@@ -883,8 +917,11 @@ def cap11():
     c.hover(LINHA(COOP), 1.6, at=c.A(1, 'Cooperativa', 0.6), label='zoom: a nota da Cooperativa Recomeço (R$ 7.550,00, importada pelo XML na T16)')
     c.confere('main', [COOP, '7.550,00'], 'a nota 3871 da Cooperativa na lista')
     c.mark(2)
-    c.hover(BTN('Importar XML', within='main'), 2.5, at=c.A(2, 'Importar', 0.6), label='zoom: Importar XML (sem clicar)')
-    c.cursor(NEUTRO, at=c.A(2, 'serviço', 0.2), label='cursor em repouso (a NFS-e também entra pelo Importar XML)')
+    # 1.60.45 (e29d42b30): a aba NF-e não tem mais o "Importar XML" do 1.60.39; a NF-e entra pelo "Importar nota" (chave ou XML) e o
+    # "Importar XML" ficou na aba NFS-e (NF-e ou NFS-e), que a fala só cita
+    c.hover(BTN('Importar nota recebida', within='main'), 2.0, at=c.A(2, 'Importar', 0.6), label='zoom: Importar nota (sem clicar)')
+    c.hover(TAB('NFS-e'), 1.2, at=c.A(2, 'NFS-e', 0.6), label='a aba NFS-e, onde fica o Importar XML (sem clicar)')
+    c.cursor(NEUTRO, at=c.A(2, 'despesa', 0.2), label='cursor em repouso')
     c.mark(3)
     c.click(TRIG_NFE(COOP), at=c.A(3, 'linha', 0.7), label='Ações da nota da Cooperativa')
     c.click(ITEM('Lançar compra…'), at=c.A(3, 'Lançar', 0.6), label='Lançar compra…', noScroll=True)
@@ -909,6 +946,8 @@ def cap11():
     c.hover(SEL("main tbody tr:has-text('Plástico PET')"), 0.8, at=c.A(7, 'PET.', 0.6), label='Plástico PET 1.200 kg x R$ 1,90')
     c.confere('main', ['Alumínio latinha', 'Plástico PET', '7.550,00'], 'compra com os itens da nota: R$ 7.550,00')
     c.mark(8)
+    # ensaio de 02/12: o toast "Itens da nota carregados em um pedido novo" (9 s, Purchase.tsx) fica em cima do Finalizar
+    c.waitfor(gone={'text': 'Itens da nota carregados em um pedido novo'}, timeout=12)
     c.hover(BTN('Finalizar'), 0.6, at=c.A(8, 'valores', 0.6), label='Finalizar (o caixa #85 está aberto)')
     c.click(BTN('Finalizar'), at=c.A(8, 'Finalizar,', 0.7), label='Finalizar')
     c.waitfor(text='Finalizar Pedido', timeout=10)
@@ -917,6 +956,7 @@ def cap11():
     c.waitfor(text='Compra registrada!', timeout=12)
     c.press('Escape', label='fecha a pergunta do comprovante (sem imprimir)', when=SEL(DLG))
     # a volta pelo menu começa logo depois do pagamento (três cliques não cabem no começo da L9)
+    entra_menu(c)
     c.click(GRUPO, label='abre Fiscal & Ambiental', unless=ITEM_MENU('Notas Fiscais (NF-e)'))
     c.click(ITEM_MENU('Notas Fiscais (NF-e)'), label='Notas Fiscais (NF-e) no menu')
     c.mark(9)
@@ -939,7 +979,9 @@ def cap12():
     o cartão Entrada aberto, gráficos e rankings) e aba NFS-e (cartões e rankings)."""
     c = Cap(12, start=(900, 440), setup=setup_em('/fiscal-ambiental/nfe/recebidas-nfse', aquece=['/fiscal-ambiental/estoque-fiscal/relatorio-nfe'], menu='Relatório/Estoque Fiscal'))
     c.mark(1)
-    c.click(ITEM_MENU('Relatório/Estoque Fiscal'), at=c.A(1, 'Relatório', 0.9), label='Relatório/Estoque Fiscal no menu (abre no Saldo atual)')
+    entra_menu(c, at=c.A(1, 'Relatório', 1.6))
+    c.click(GRUPO, label='abre Fiscal & Ambiental (se o grupo fechou)', unless=ITEM_MENU('Relatório/Estoque Fiscal'))
+    c.click(ITEM_MENU('Relatório/Estoque Fiscal'), at=c.A(1, 'Relatório', 0.6), label='Relatório/Estoque Fiscal no menu (abre no Saldo atual)')
     c.waitfor(text=PAGINAS[POSICAO], timeout=15)
     c.click(SUBABA('NF-e'), at=c.A(1, 'aba', 0.6), label='aba NF-e')
     c.waitfor(text='Pendentes + Rejeitadas', timeout=15)
@@ -953,12 +995,13 @@ def cap12():
     c.mark(4)
     c.hover(CARTAO('Pendentes + Rejeitadas'), 1.4, at=c.A(4, 'último', 0.6), label='cartão Pendentes + Rejeitadas')
     c.mark(5)
-    c.click(CARTAO('Entrada'), at=c.A(5, 'Entrada,', 0.7), label='abre o cartão Entrada')
-    c.waitfor(text='Emitidas por você', timeout=8)
-    c.hover(TXT('Emitidas por você', within='main'), 1.5, at=c.A(5, 'nove', 0.6), label='Emitidas por você: 9 · R$ 97.315,00')
-    c.confere('main', ['Emitidas por você', '97.315,00'], 'entrada de outubro: 9 notas próprias')
+    # 02/12 (ensaio no 1.60.45): o cartão Entrada só abre ("Emitidas por você" / "Recebidas de ...") quando o período tem nota recebida
+    # ou não classificada (VisaoGeralTab.tsx, entradaExpandivel); em outubro só há as 9 próprias: sem clique, o subtítulo "9 notas"
+    c.hover(CARTAO('Entrada'), 0.6, at=c.A(5, 'Entrada', 0.6), label='cartão Entrada (R$ 97.315,00)')
+    c.hover(CARTAO('9 notas'), 1.5, at=c.A(5, 'nove,', 0.6), label='zoom: 9 notas (todas emitidas pela Recicla Vale)')
+    c.confere('main', ['97.315,00', '9 notas'], 'entrada de outubro: 9 notas próprias, R$ 97.315,00')
     c.mark(6)
-    c.hover(TXT('Emitidas por você', within='main'), 1.0, at=c.A(6, 'fornecedor', 0.6), label='cartão Entrada aberto (notas de fornecedor entram em outra linha)')
+    c.hover(CARTAO('Entrada'), 1.0, at=c.A(6, 'fornecedor', 0.6), label='o cartão Entrada (as notas de fornecedor entram nele, separadas)')
     c.mark(7)
     rola_ate(c, 'Entrada × Saída no período', c.L(7) - 0.2, 'rola até o gráfico do mês', y=110, prefixo=True)
     c.hover(TXTX('Entrada × Saída no período', within='main'), 0.3, at=c.A(7, 'gráfico', 0.6), label='Entrada × Saída no período')
@@ -1141,6 +1184,10 @@ def cap17():
     c.mark(5)
     c.hover(LINHA('Metal amarelo', 'td >> nth=6'), 1.6, at=c.A(5, 'saídas,', 0.5), label='Metal amarelo, Saídas: vendas 500, notas 1.100, diferença +600 nota a mais')
     c.confere('main', ['Metal amarelo (latão)', 'sem nota', 'nota a mais'], 'metal amarelo: sem nota nas entradas e nota a mais nas saídas')
+    # 02/12: os NÚMEROS da linha (a fala diz 500 comprados sem nota e 600 de nota a mais): o resumo mostra o retorno (=> ...)
+    c.ev("(()=>{const r=[...document.querySelectorAll('main tbody tr')].find(e=>e.innerText.includes('Metal amarelo'));"
+         "return r?[...r.querySelectorAll('td')].map(td=>td.innerText.trim().replace(/\\s+/g,' ')).join(' | '):'SEM LINHA'})()",
+         label='lê a linha do metal amarelo (números da fala do cap17)')
     c.cursor(NEUTRO, at=c.A(5, 'Foi', 0.1), label='cursor em repouso (a ilustração fiscal × operacional entra)')
     c.mark(6)
     c.mark(7)
@@ -1162,7 +1209,12 @@ def cap18():
     tudo marcado, 21 notas e "Destinadas: 0 XML(s)", Baixar Pacote."""
     c = Cap(18, start=(900, 440), setup=setup_em(POSICAO, aquece=['/fiscal-ambiental/nfe/saida'], menu='Notas Fiscais (NF-e)'))
     c.mark(1)
-    c.click(ITEM_MENU('Notas Fiscais (NF-e)'), at=c.A(1, 'Notas', 0.9), label='Notas Fiscais (NF-e) no menu')
+    entra_menu(c, at=c.A(1, 'Notas', 1.6))
+    c.click(GRUPO, label='abre Fiscal & Ambiental (se o grupo fechou)', unless=ITEM_MENU('Notas Fiscais (NF-e)'))
+    c.click(ITEM_MENU('Notas Fiscais (NF-e)'), at=c.A(1, 'Notas', 0.6), label='Notas Fiscais (NF-e) no menu')
+    # 1.60.45: o menu aberto cobre a esquerda da tela (até ~256 px, onde fica a sub-aba Saída) até o mouse sair dele
+    c.cursor((760, 300), label='o cursor sai do menu: ele recolhe')
+    c.pause(0.8)
     c.click(SUBABA('Saída'), at=c.A(1, 'Fiscais,', 0.0), label='aba Saída')
     c.click(SEL("main button[aria-label='Mais opções de NF-e']"), at=c.A(1, 'três', 0.7), label='Mais opções de NF-e (⋮)')
     c.click(ITEM('Exportação Contábil'), at=c.A(1, 'Exportação', 0.6), label='Exportação Contábil', noScroll=True)

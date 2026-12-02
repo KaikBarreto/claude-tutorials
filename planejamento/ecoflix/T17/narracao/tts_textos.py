@@ -2,6 +2,8 @@
 # Gerado do roteiro.md (coluna Fala): cada linha do texto é uma linha da tabela Tela × Fala. 21 capítulos (0 a 20) depois do 1.60.39
 # (28/11): novo 11 (a NF-e recebida vira compra), renumerados 11..19 -> 12..20; trocadas cap00 L3, cap04 L7..L13, cap09 L5,
 # cap12 L1 e L8, cap13 L1, cap17 (tela nova do Fiscal × operacional) e cap20 L2 (andamento_160.md). 18/11 (1.60.10): novos 6, 14 e 16.
+# 02/12 (app 1.60.45): cap12 L5 (o cartão Entrada só abre com nota recebida no período: ensaio), cap09 L5 (o Importar XML já aparece na aba NFS-e ativa) e cap11 L2 (a NF-e entra pelo Importar nota; o Importar
+# XML ficou só na aba NFS-e) trocadas à mão, junto com o roteiro.md (andamento_160.md, seção "02/12 · 1.60.45").
 # Trocas de pronúncia em relação ao roteiro (a legenda segue a grafia do roteiro, ver config_narracao.json):
 #   Fiscal & Ambiental -> "Fiscal e Ambiental" | NFS-e -> "/ˈẽːniˈɛːfiˈɛːsiˈeː/" | NF-e -> "/ˈẽniˈɛfiˈe/" | MDF-e -> "/ˈẽmiˈdeˈɛfiˈe/" | SEFAZ -> "sefás" | PDF -> "pê-dê-éfe" | XML -> "xis-ême-éle" | ISS -> "/iˈɛsiˈɛːsːi/" | Kardex -> "cardécs" | truck -> "trúqui"
 #   novas no 1.60.10 (TESTAR num trecho curto antes da voz): CFOP -> "cê-éfe-ó-pê" | NCM -> "ene-cê-ême" | CIOT -> "ciót" | ANTT -> "a-ene-tê-tê" | Carreta / Reboque -> "Carreta ou Reboque"
@@ -92,7 +94,7 @@ Pelo menu, você baixa o pê-dê-éfe pra mandar pra Aços Quiririm, acompanha t
 São as notas que outras empresas emitem contra o seu CNPJ: o contador, a manutenção, um frete. Elas entram aqui sozinhas, prontas pra virar despesa.
 Clico em Ativar /ˈẽːniˈɛːfiˈɛːsiˈeː/ Recebidas. Repara no aviso: cada nota recebida conta na cota mensal de documentos fiscais, a mesma das notas que você emite.
 Ativar mesmo assim. Pronto, ativado. A busca roda sozinha, e as notas chegam em alguns minutos.
-Uma dica: só chega aqui a nota de cidade que já entrou no sistema nacional. Se uma nota não aparecer, peça o xis-ême-éle ao prestador: ela entra pelo Importar xis-ême-éle, que a gente vê daqui a pouco.""",
+Uma dica: só chega aqui a nota de cidade que já entrou no sistema nacional. Se uma nota não aparecer, peça o xis-ême-éle ao prestador: ela entra por este Importar xis-ême-éle, aqui em cima.""",
 10: """Um pouco depois, chegaram duas notas.
 Os honorários do escritório de contabilidade, de mil seiscentos e cinquenta reais, e a aferição da balança rodoviária, de novecentos e oitenta.
 Aqui em cima aparece quando foi a última busca. E se você quiser adiantar, é só clicar em Sincronizar agora.
@@ -100,7 +102,7 @@ Serviço não entra no estoque, então aqui o caminho é a despesa. Na linha da 
 A conta já vem com o valor e os dados da nota. Falta o vencimento, dia vinte, e a categoria. Criar conta. E a nota fica marcada como lançada.
 Se você tentar lançar a mesma nota de novo, o sistema avisa antes, pra despesa não entrar duas vezes.""",
 11: """E a nota de mercadoria que chega de um fornecedor? No tutorial anterior, a gente importou o xis-ême-éle da Cooperativa Recomeço. A carga de latinha e PET chegou ontem, e a compra ainda não foi lançada.
-Ela entrou por este Importar xis-ême-éle. Por ele entra também a nota de serviço de uma cidade que ainda não está no sistema nacional. Com o recurso ativo, ela vai pra aba de serviço e vira despesa como as outras.
+Ela entrou por este Importar nota, com o arquivo xis-ême-éle. Já a nota de serviço de uma cidade que ainda não está no sistema nacional entra pelo Importar xis-ême-éle da aba /ˈẽːniˈɛːfiˈɛːsiˈeː/, e vira despesa como as outras.
 Serviço vira despesa, mercadoria vira compra. Na linha da cooperativa, Lançar compra.
 Em cima, a conferência separa o que veio dos produtos, os encargos e descontos, como frete e impostos, e o total da nota. Aqui não tem encargo: sete mil quinhentos e cinquenta reais.
 Os itens já vêm casados com os materiais, como a gente viu no tutorial anterior: a latinha e o PET.
@@ -112,7 +114,7 @@ De volta às notas recebidas, a nota fica marcada como lançada como compra. Se 
 Aqui em cima, o que entrou e o que saiu em notas no mês.
 O saldo é a saída menos a entrada. Em outubro, ficou positivo: setenta e um mil, seiscentos e vinte e cinco reais.
 E o último cartão junta as notas pendentes e as rejeitadas. Aqui está tudo em dia. Se aparecer um número, resolve antes de fechar o mês.
-Clicando na Entrada, ela se abre. Em outubro, as nove notas foram emitidas pela própria Recicla Vale, nas compras de pessoa física. As notas que os fornecedores emitem contra ela aparecem aqui, numa linha separada.
+Embaixo da Entrada aparece quantas notas foram: em outubro, nove, todas emitidas pela própria Recicla Vale, nas compras de pessoa física. Quando entram notas de fornecedor, o cartão separa as emitidas e as recebidas, e abre com um clique.
 No Lucro Real, é nessas notas de fornecedor que o contador costuma buscar os créditos de imposto.
 Embaixo, o gráfico do mês, a divisão por status e o ranking dos fornecedores e dos clientes.
 A aba do lado, /ˈẽːniˈɛːfiˈɛːsiˈeː/, é o mesmo relatório pras notas de serviço: quanto foi autorizado, o /iˈɛsiˈɛːsːi/ do período e as retenções.

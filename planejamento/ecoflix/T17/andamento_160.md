@@ -130,3 +130,60 @@ e copiar para `perfis/ecoflix/mundo/`): vale para todas as aulas.
 seletor `nav[aria-label='Navegação da seção']` também está na T18, T19 e T25: quebra se forem regravadas no 1.60.39. (5) Remendos das
 aulas já entregues precisam do dist 1.60.22 guardado. (6) A compra do cap11 não segue para os capítulos seguintes (eles partem da
 `apos-cap10`/`apos-cap14`): o cap13 não mostra a latinha e o PET no estoque fiscal; nada na fala depende disso.
+
+## 02/12 · 1.60.45
+
+App: HEAD do repositório (`327e37602`, `APP_VERSION` 1.60.45) × 1.60.39 (`bab2eb1e8`), só `git show`/`git diff`. Backups do antes em
+`/tmp/claude-0/-home-claude/5ab7153e-b0bb-5f91-8e7e-f0df5c647505/scratchpad/` (`T17_*_139.*`, `t17_gerar_139.py`; somem no reinício).
+Detalhe do que mudou no app (NCM, Notas Recebidas, menu) em `T16/andamento_160.md`, mesma seção.
+
+**O que mudou no app para a T17:**
+- **Menu lateral recolhido** (1.60.45, `c22aea330`): toda ida ao menu (caps 00, 01, 07, 09, 11, 12 e 18) começa com o cursor entrando no
+  ícone de "Fiscal & Ambiental"; o menu abre por cima da tela e o grupo, aberto pelo setup, continua aberto.
+- **Notas Recebidas** (`e29d42b30` e vizinhos): sem os títulos "Notas emitidas contra o seu CNPJ" e "Notas de serviço emitidas contra o seu
+  CNPJ"; "Recurso ativo", "Importar nota" (NF-e) ou "Importar XML" (NFS-e), "Sincronizar agora" e "Última sincronização ..." na faixa das
+  abas NF-e/NFS-e; escolha Lista/Kanban. O **"Importar XML" saiu da aba NF-e**: fica na aba NFS-e (importa NFS-e ou NF-e: "NF-e importada
+  com sucesso. Ela está disponível na aba NF-e."). Afeta cap09 L5 e cap11 L2.
+- **Exportação Contábil:** a barra pronta diz "Exportação contábil pronta", seguido do nome do arquivo (era "Exportação pronta"); o toast segue
+  "Exportação pronta" (cap18, só Tela).
+- Sem mudança de tela: MDF-e (nada em `mdfe/`; o Histórico só mudou cores), NFS-e emitida (só os selos da fila do motor, que o falso não
+  usa), Relatório/Estoque Fiscal, Fiscal × operacional, Kardex fiscal e Exportação Contábil (diálogo). O Relatório de Estoque e o Kardex
+  do 1.60.40 a 1.60.43 são do estoque operacional (fora da aula). O Tomador da NFS-e busca também por CPF/CNPJ (filtro no navegador).
+
+**Frases trocadas** (★ = muda informação; nenhuma fala de plano ou cobrança; 3.526 → 3.525 palavras; `roteiro.md` × `tts_textos.py` com
+0 diferença). A cap12 L5 não é mudança do 1.60.45: o cartão "Entrada" já não abria no 1.60.39 sem nota recebida no período
+(`VisaoGeralTab.tsx`, `entradaExpandivel`); o roteiro de 28/11 nunca tinha sido ensaiado e o ensaio de hoje mostrou:
+| Cap/linha | Antes (1.60.39) | Depois (1.60.45) |
+|---|---|---|
+| ★ 09 L5 | Uma dica: só chega aqui a nota de cidade que já entrou no sistema nacional. Se uma nota não aparecer, peça o XML ao prestador: ela entra pelo Importar XML, que a gente vê daqui a pouco. | Uma dica: só chega aqui a nota de cidade que já entrou no sistema nacional. Se uma nota não aparecer, peça o XML ao prestador: ela entra por este Importar XML, aqui em cima. |
+| ★ 12 L5 | Clicando na Entrada, ela se abre. Em outubro, as nove notas foram emitidas pela própria Recicla Vale, nas compras de pessoa física. As notas que os fornecedores emitem contra ela aparecem aqui, numa linha separada. | Embaixo da Entrada aparece quantas notas foram: em outubro, nove, todas emitidas pela própria Recicla Vale, nas compras de pessoa física. Quando entram notas de fornecedor, o cartão separa as emitidas e as recebidas, e abre com um clique. |
+| ★ 11 L2 | Ela entrou por este Importar XML. Por ele entra também a nota de serviço de uma cidade que ainda não está no sistema nacional. Com o recurso ativo, ela vai pra aba de serviço e vira despesa como as outras. | Ela entrou por este Importar nota, com o arquivo XML. Já a nota de serviço de uma cidade que ainda não está no sistema nacional entra pelo Importar XML da aba NFS-e, e vira despesa como as outras. |
+Tela atualizada também em 00 L3, 01 L1, 07 L1, 09 L1 e L4 (a faixa termina em "Busca solicitada no Ambiente Nacional. A lista
+atualiza automaticamente em até 10 minutos."), 10 L3, 11 L1, 12 L1 e L6, 17 L3 e L5 (números conferidos), 18 L1 e L8.
+
+**Robô:** `gerar.py` (+ cópia em `T17/rec/`): `VERSAO` lida do dist do 1.60.45 (`T17_DIST`, padrão `/dev/shm/ecoflix-src45/dist`) e
+`STORAGE` com `__mostrarAvisoVersao` (o gravador forçaria a versão do `app/dist`, 1.60.22, e o "Sistema atualizado" entraria no vídeo);
+`TRILHO_FISCAL` + `entra_menu()`; `setup_em(menu=...)` entra no trilho, abre o grupo, sai e espera recolher; cap01 com o setup do grupo;
+`PAGINAS` das recebidas espera a "Auto Peças Vale Forte"; cap09 L5 passa no "Importar XML"; cap11 L2 no "Importar nota" e na aba NFS-e;
+cap17 lê a linha do metal amarelo (os números da fala). `t17_fila.sh`: `APP_URL=http://127.0.0.1:8081`,
+`APP_ORIGIN=https://ecosistematecnologia.com.br` e trava de versão do dist (`T17_VERSAO`, padrão 1.60.45). Mundo: nada novo para a T17.
+
+**Ensaio rápido (02/12, 1.60.45 na 8081 com `APP_ORIGIN=https://ecosistematecnologia.com.br`, instância 54317 com o FAKE_NOW de cada
+capítulo):** `t17_lote.sh lote45 00 01 07 09 10 11 12 17 18` (uma senha por capítulo: com a T21 pondo seis senhas de cada vez na fila,
+cada capítulo esperava ~10 a 40 min; parado depois do cap11) e, depois, `t17_junto.sh` (novo: os capítulos numa senha só, como o
+`--junto` da T16): `lote45b 12 17 18 11 01 09` e `lote45c 12`. Resultado final: **0 passo falho nos 9 capítulos (00, 01, 07, 09, 10, 11, 12, 17 e
+18)**; cap12 com 0 falho depois da fala nova ("97.315,00" e "9 notas" conferidos). Conferências sem DIFERENTE (cap11: Cooperativa R$ 7.550,00, totais e a compra; cap18: "21 notas no período",
+12 saída, 9 entrada, "Destinadas: 0 XML(s)"). Sementes regravadas: `apos-cap09` e `apos-cap10`.
+Acertos no caminho: (1) cap01 e cap18: o menu aberto cobre a esquerda (até ~256 px) enquanto o mouse está nele; a aba Manifestos e a
+sub-aba Saída ficam embaixo ("ponteiro não está sobre o alvo"): o cursor sai pela direita e espera 0,8 s; (2) cap09: a faixa muda de
+"A consulta direta ao Ambiente Nacional é automática..." (edge, 1ª busca) para "Busca solicitada no Ambiente Nacional..." (o auto-sync da
+aba, fonte "sefin"): o robô espera a segunda; (3) cap11: o toast "Itens da nota carregados em um pedido novo" (9 s) fica em cima do
+Finalizar: o robô espera ele sumir (já era assim no 1.60.39); (4) cap12: o cartão Entrada não abre em outubro (fala trocada, acima).
+**Números do cap17 na tela (metal amarelo, outubro):** Entradas "500 | 0 R$ 0,00 | -500 sem nota"; Saídas "500 | 1.100 R$ 35.090,00 |
++600 nota a mais". Batem com a fala ("quinhentos quilos comprados e nenhuma nota", "seiscentos quilos de nota a mais"): nada mudou. A
+linha também tem o selo "Saldo negativo" (a fala não cita).
+Atraso previsto (`prever.py`, voz ESTIMADA): cap11 6,5 s na L8 (a espera do toast; a previsão soma a espera inteira e é pessimista: com
+a voz real o Finalizar vem ~9 s depois do Conferir), cap18 1,9 s ("Exportação Contábil", a saída do menu), os outros abaixo de 0,6 s.
+
+**Falta:** ensaio completo da aula toda no 1.60.45 (02 a 06, 08, 13 a 16, 19 e 20 não foram ensaiados no 1.60.45; não mudaram de tela, mas
+a T17 nunca tinha sido ensaiada no 1.60.39), completos dos capítulos mexidos, voz depois do ok do Kaik nas frases ★.

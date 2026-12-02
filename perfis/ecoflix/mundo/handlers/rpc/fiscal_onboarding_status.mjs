@@ -18,6 +18,9 @@ export default (a, { store, companyId }) => {
     certificate_error_code: cfg.fiscal_certificate_error_code || null, certificate_error_message: cfg.fiscal_certificate_error_message || null,
     certificate_info: cfg.fiscal_certificate_info || {}, vault_present: ok, vault_origin: ok ? 'config' : null, vault_updated_at: cfg.fiscal_certificate_validated_at || null,
     configuration_ready: true, missing_fields: [], route_ready: true, route_stage: null, route_pause_reason: null,
-    requires_certificate: true, active_config_count: cfgs.length,
+    // como a função real: só exige certificado com rota direta, Notas Recebidas (NF-e/NFS-e), NFS-e ativa ou certificado já enviado.
+    // Sem isso a T16 (emitente zerado) mostrava a faixa "Reenvie seu certificado A1" nos caps 00 a 03 (1.60.45, 02/12)
+    requires_certificate: !!(cfg.dfe_ativo || cfg.nfse_ativo || cfg.nfse_dfe_ativo || cfg.plugnotas_certificate_uploaded),
+    active_config_count: cfgs.length,
   };
 };

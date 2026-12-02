@@ -1,6 +1,6 @@
 {
  "name": "t17-cap12",
- "title": "T17 · Cap. 12 · Entrada, saída e saldo (narração 91,2 s ESTIMADA; marcas L1..L9 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T14:40:00-03:00)",
+ "title": "T17 · Cap. 12 · Entrada, saída e saldo (narração 93,4 s ESTIMADA; marcas L1..L9 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T14:40:00-03:00)",
  "seed": "t17-cap12",
  "pace": 0.5,
  "cps": 9,
@@ -11,14 +11,15 @@
  },
  "anonymous": true,
  "storage": {
-  "app_version": "1.60.22",
-  "notification_shown_version": "1.60.22",
+  "app_version": "1.60.45",
+  "notification_shown_version": "1.60.45",
   "dominex:daily-tasks-shown:34c36c63-0890-5e89-8963-7c77b7996908": "2026-11-10",
   "cato_adoption_nudge_38814e47-876a-5977-a5f7-53af364c17bb_34c36c63-0890-5e89-8963-7c77b7996908": "{\"count\":99,\"lastShownAt\":4102444800000}",
   "pwa-install-dismissed": "true",
   "theme": "light",
   "daily-tasks-reminder-last-shown-34c36c63-0890-5e89-8963-7c77b7996908": "2026-11-10",
-  "initial-preferences-set": "true"
+  "initial-preferences-set": "true",
+  "__mostrarAvisoVersao": "1"
  },
  "seedExtra": [
   "t17/inicio",
@@ -106,12 +107,40 @@
    "seconds": 0.8
   },
   {
+   "do": "scroll",
+   "point": {
+    "x": 24,
+    "y": 207
+   },
+   "by": 0,
+   "duration": 0.3,
+   "after": 0
+  },
+  {
+   "do": "wait",
+   "seconds": 0.9
+  },
+  {
    "do": "eval",
    "js": "(()=>{const tem=[...document.querySelectorAll('aside a, [data-sidebar=sidebar] a')].some(a=>a.textContent.trim()===\"Relatório/Estoque Fiscal\");if(tem)return 'ja aberto';const b=[...document.querySelectorAll('aside button, [data-sidebar=sidebar] button')].find(b=>b.textContent.trim()===\"Fiscal & Ambiental\");if(!b)return 'SEM ALVO';b.click();return 'aberto'})()"
   },
   {
    "do": "wait",
    "seconds": 0.8
+  },
+  {
+   "do": "scroll",
+   "point": {
+    "x": 900,
+    "y": 440
+   },
+   "by": 0,
+   "duration": 0.3,
+   "after": 0
+  },
+  {
+   "do": "wait",
+   "seconds": 1.2
   },
   {
    "do": "eval",
@@ -129,6 +158,33 @@
    "at": 0
   },
   {
+   "do": "scroll",
+   "point": {
+    "x": 24,
+    "y": 207
+   },
+   "by": 0,
+   "duration": 0.3,
+   "after": 0,
+   "at": 4.72,
+   "label": "o cursor entra no menu recolhido: ele abre por cima da tela (1.60.45)"
+  },
+  {
+   "do": "click",
+   "target": {
+    "role": "button",
+    "name": "Fiscal & Ambiental",
+    "within": "aside, [data-sidebar=sidebar]"
+   },
+   "label": "abre Fiscal & Ambiental (se o grupo fechou)",
+   "unless": {
+    "role": "link",
+    "name": "Relatório/Estoque Fiscal",
+    "exact": true,
+    "within": "aside, [data-sidebar=sidebar]"
+   }
+  },
+  {
    "do": "click",
    "target": {
     "role": "link",
@@ -136,7 +192,7 @@
     "exact": true,
     "within": "aside, [data-sidebar=sidebar]"
    },
-   "at": 5.42,
+   "at": 5.72,
    "label": "Relatório/Estoque Fiscal no menu (abre no Saldo atual)"
   },
   {
@@ -258,65 +314,63 @@
    "at": 40.54
   },
   {
-   "do": "click",
+   "do": "hover",
    "target": {
     "text": "Entrada",
     "exact": true,
     "within": "main"
    },
-   "at": 40.95,
-   "label": "abre o cartão Entrada"
-  },
-  {
-   "do": "waitFor",
-   "text": "Emitidas por você",
-   "timeout": 8
+   "seconds": 0.6,
+   "at": 40.98,
+   "label": "cartão Entrada (R$ 97.315,00)",
+   "optional": true,
+   "timeout": 4
   },
   {
    "do": "hover",
    "target": {
-    "text": "Emitidas por você",
+    "text": "9 notas",
     "exact": true,
     "within": "main"
    },
    "seconds": 1.5,
-   "at": 44.16,
-   "label": "Emitidas por você: 9 · R$ 97.315,00",
+   "at": 45.0,
+   "label": "zoom: 9 notas (todas emitidas pela Recicla Vale)",
    "optional": true,
    "timeout": 4
   },
   {
    "do": "eval",
-   "js": "(async()=>{const norm=t=>t.replace(/[\\s\\u00a0]+/g,' ').toLowerCase();const esp=[\"Emitidas por você\", \"97.315,00\"];let out='';for(let i=0;i<22;i++){const els=[...document.querySelectorAll(\"main\")];const el=false?els[els.length-1]:els[0];if(!el){out='DIFERENTE: sem elemento';}else{const t=norm(el.innerText);const falta=esp.filter(e=>!t.includes(norm(e)));if(!falta.length)return 'OK: '+esp.join(' | ');out='DIFERENTE: faltou '+JSON.stringify(falta)+' em: '+t.slice(0,260);}await new Promise(r=>setTimeout(r,300));}return out})()",
-   "label": "confere entrada de outubro: 9 notas próprias"
+   "js": "(async()=>{const norm=t=>t.replace(/[\\s\\u00a0]+/g,' ').toLowerCase();const esp=[\"97.315,00\", \"9 notas\"];let out='';for(let i=0;i<22;i++){const els=[...document.querySelectorAll(\"main\")];const el=false?els[els.length-1]:els[0];if(!el){out='DIFERENTE: sem elemento';}else{const t=norm(el.innerText);const falta=esp.filter(e=>!t.includes(norm(e)));if(!falta.length)return 'OK: '+esp.join(' | ');out='DIFERENTE: faltou '+JSON.stringify(falta)+' em: '+t.slice(0,260);}await new Promise(r=>setTimeout(r,300));}return out})()",
+   "label": "confere entrada de outubro: 9 notas próprias, R$ 97.315,00"
   },
   {
    "do": "mark",
    "name": "L6",
-   "at": 57.82
+   "at": 59.95
   },
   {
    "do": "hover",
    "target": {
-    "text": "Emitidas por você",
+    "text": "Entrada",
     "exact": true,
     "within": "main"
    },
    "seconds": 1.0,
-   "at": 60.08,
-   "label": "cartão Entrada aberto (notas de fornecedor entram em outra linha)",
+   "at": 62.2,
+   "label": "o cartão Entrada (as notas de fornecedor entram nele, separadas)",
    "optional": true,
    "timeout": 4
   },
   {
    "do": "mark",
    "name": "L7",
-   "at": 65.77
+   "at": 67.89
   },
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}const se=document.scrollingElement;return se&&se.scrollHeight>se.clientHeight+4?se:null};const el=[...document.querySelectorAll(\"main *\")].filter(e=>e.offsetParent!==null&&e.textContent.trim().startsWith(\"Entrada × Saída no período\")).sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';const dy=Math.round(el.getBoundingClientRect().top-110);if(Math.abs(dy)<3)return 'ok';const y0=c.scrollTop,t0=performance.now();await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/900),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTo({top:y0+dy*e,behavior:'instant'});p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 65.77,
+   "at": 67.89,
    "label": "rola até o gráfico do mês"
   },
   {
@@ -326,7 +380,7 @@
     "within": "main"
    },
    "seconds": 0.3,
-   "at": 66.35,
+   "at": 68.47,
    "label": "Entrada × Saída no período",
    "optional": true,
    "timeout": 4
@@ -338,7 +392,7 @@
     "within": "main"
    },
    "seconds": 0.3,
-   "at": 68.78,
+   "at": 70.9,
    "label": "Distribuição por status",
    "optional": true,
    "timeout": 4
@@ -346,7 +400,7 @@
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}const se=document.scrollingElement;return se&&se.scrollHeight>se.clientHeight+4?se:null};const el=[...document.querySelectorAll(\"main *\")].filter(e=>e.offsetParent!==null&&e.textContent.trim().startsWith(\"Top Fornecedores\")).sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';const dy=Math.round(el.getBoundingClientRect().top-250);if(Math.abs(dy)<3)return 'ok';const y0=c.scrollTop,t0=performance.now();await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/700),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTo({top:y0+dy*e,behavior:'instant'});p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 69.72,
+   "at": 71.84,
    "label": "rola até os rankings"
   },
   {
@@ -356,7 +410,7 @@
     "within": "main"
    },
    "seconds": 0.3,
-   "at": 70.53,
+   "at": 72.65,
    "label": "Top Fornecedores",
    "optional": true,
    "timeout": 4
@@ -368,7 +422,7 @@
     "within": "main"
    },
    "seconds": 0.6,
-   "at": 71.97,
+   "at": 74.09,
    "label": "Top Clientes",
    "optional": true,
    "timeout": 4
@@ -376,12 +430,12 @@
   {
    "do": "mark",
    "name": "L8",
-   "at": 73.48
+   "at": 75.6
   },
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}const se=document.scrollingElement;return se&&se.scrollHeight>se.clientHeight+4?se:null};const el=document.querySelector('main h1, main h2, main table, main [role=tablist]');const c=rolagem(el);if(!c)return 'SEM ROLAGEM';const y0=c.scrollTop,t0=performance.now();if(y0<3)return 'ok';await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/600),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTo({top:y0*(1-e),behavior:'instant'});p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return 'topo'})()",
-   "at": 73.48,
+   "at": 75.6,
    "label": "volta ao topo"
   },
   {
@@ -392,7 +446,7 @@
     "exact": true,
     "within": "[aria-label='Navegação da seção']"
    },
-   "at": 74.06,
+   "at": 76.19,
    "label": "aba NFS-e (do lado)"
   },
   {
@@ -421,7 +475,7 @@
     "within": "main"
    },
    "seconds": 0.5,
-   "at": 80.44,
+   "at": 82.56,
    "label": "Serviços autorizados",
    "optional": true,
    "timeout": 4
@@ -434,7 +488,7 @@
     "within": "main"
    },
    "seconds": 0.5,
-   "at": 81.65,
+   "at": 83.78,
    "label": "ISS apurado",
    "optional": true,
    "timeout": 4
@@ -447,7 +501,7 @@
     "within": "main"
    },
    "seconds": 0.8,
-   "at": 83.93,
+   "at": 86.05,
    "label": "Retenções federais",
    "optional": true,
    "timeout": 4
@@ -460,12 +514,12 @@
   {
    "do": "mark",
    "name": "L9",
-   "at": 85.52
+   "at": 87.64
   },
   {
    "do": "eval",
    "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}const se=document.scrollingElement;return se&&se.scrollHeight>se.clientHeight+4?se:null};const el=[...document.querySelectorAll(\"main *\")].filter(e=>e.offsetParent!==null&&e.textContent.trim().startsWith(\"Top tomadores\")).sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';const dy=Math.round(el.getBoundingClientRect().top-250);if(Math.abs(dy)<3)return 'ok';const y0=c.scrollTop,t0=performance.now();await new Promise(res=>{const f=t=>{const p=Math.min(1,(t-t0)/700),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTo({top:y0+dy*e,behavior:'instant'});p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
-   "at": 85.52,
+   "at": 87.64,
    "label": "rola até os rankings de serviço"
   },
   {
@@ -475,7 +529,7 @@
     "within": "main"
    },
    "seconds": 0.6,
-   "at": 86.86,
+   "at": 88.98,
    "label": "Top tomadores",
    "optional": true,
    "timeout": 4
@@ -487,7 +541,7 @@
     "within": "main"
    },
    "seconds": 0.8,
-   "at": 88.23,
+   "at": 90.35,
    "label": "Top serviços",
    "optional": true,
    "timeout": 4
@@ -500,7 +554,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 91.25
+   "at": 93.37
   }
  ]
 }

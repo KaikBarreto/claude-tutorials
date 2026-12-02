@@ -2,7 +2,9 @@
 """T16 · gera rec/t16/cap00..cap24.json (roteiros do robô) a partir da voz (t16/narracao/capNN.json).
 
 Nota Fiscal de mercadoria (NF-e) no COMPUTADOR (janela 1600x900, 20/11), logado como Rafael Nogueira (MASTER, Recicla Vale Metais), EcoSistema
-1.60.39 desde 28/11 (era 1.60.22; 25 capítulos desde a passada de 18/11: cobertura_160.md). FAKE_NOW 2026-11-10T08:30:00-03:00 (terça) em todos os capítulos. Emissão, certificado, SEFAZ e notas recebidas simulados no
+1.60.45 desde 02/12 (era 1.60.39 em 28/11 e 1.60.22 antes; 25 capítulos desde a passada de 18/11: cobertura_160.md). No 1.60.45 o build
+fica em /dev/shm/ecoflix-src45/dist, servido na 8081 (o app/dist da 8080 segue 1.60.22): grave com APP_URL=http://127.0.0.1:8081 e
+APP_ORIGIN=https://ecosistematecnologia.com.br (t16_lote160.sh já exporta). FAKE_NOW 2026-11-10T08:30:00-03:00 (terça) em todos os capítulos. Emissão, certificado, SEFAZ e notas recebidas simulados no
 Supabase falso (rec/mundo/handlers: plugnotas-*, get_invoices_paged, get_next_invoice_number, search_orders_for_invoice,
 certificate_vault_status, dfe_inbound_import_enqueue + a fila dfe_inbound_import_jobs; lib/nfe.mjs): nada sai da máquina.
 Cada passo é preso a uma palavra da fala: `at` = início da palavra − o custo do gesto (A(linha, palavra, folga)), para o cursor CHEGAR
@@ -294,12 +296,15 @@ def stable_id(chave):
 
 
 RAFAEL = stable_id('user.rafael')
-VERSAO = '1.60.39'   # 28/11: T16 refeita no 1.60.39 (andamento_160.md, seção "28/11 · 1.60.39"); o lote trava no T16_VERSAO
+VERSAO = '1.60.45'   # 02/12: T16 no 1.60.45 (andamento_160.md, seção "02/12 · 1.60.45"; era 1.60.39); o lote trava no T16_VERSAO
 HOJE = FAKE_NOW[:10]
 STORAGE = {'app_version': VERSAO, 'notification_shown_version': VERSAO, 'pwa-install-dismissed': 'true', 'theme': 'light',
            f'daily-tasks-reminder-last-shown-{RAFAEL}': HOJE, 'initial-preferences-set': 'true',
            # cala o balão de dica do Cato, que cobre o canto de baixo da tela (JUNCAO_160, regra do mundo)
-           f'cato_adoption_nudge_38814e47-876a-5977-a5f7-53af364c17bb_{RAFAEL}': '{"count":99,"lastShownAt":4102444800000}'}
+           f'cato_adoption_nudge_38814e47-876a-5977-a5f7-53af364c17bb_{RAFAEL}': '{"count":99,"lastShownAt":4102444800000}',
+           # o gravador troca app_version/notification_shown_version pela versão do app/dist (1.60.22, a da 8080); com o 1.60.45 na
+           # 8081 isso traria o "Sistema atualizado" para o vídeo. Com esta chave ele mantém a VERSAO acima (rec/recorder/browser.mjs)
+           '__mostrarAvisoVersao': '1'}
 LOGIN = [{'do': 'waitFor', 'target': {'label': 'E-mail'}, 'timeout': 30},
          {'do': 'type', 'target': {'label': 'E-mail'}, 'text': '$TUT_USER', 'cps': 40},
          {'do': 'type', 'target': {'label': 'Senha', 'exact': True}, 'text': '$TUT_SENHA', 'cps': 40},
@@ -355,7 +360,11 @@ def js_colar(texto):
 
 
 # ---------------------------------------------------------------- alvos da NF-e (EcoSistema 1.59.154; conferidos em rec/t16/_ex/)
-MENU_FISCAL = SEL("button:has(span:text-is('Fiscal & Ambiental'))")      # grupo do menu lateral
+MENU_FISCAL = SEL("button:has(span:text-is('Fiscal & Ambiental'))")      # grupo do menu lateral (aberto)
+# 1.60.45: o menu lateral fica RECOLHIDO (só ícones, 48 px) e abre por cima da tela quando o mouse entra nele (Sidebar.tsx,
+# onMouseEnter); fechado, o grupo é só o ícone com title "Fiscal & Ambiental" (4º ícone, y 190 a 225). O robô entra no trilho por um
+# ponto (passo scroll by 0: o mouse anda até lá e o menu abre) e só então clica no grupo, já com o rótulo.
+TRILHO_FISCAL = (24, 207)
 SUBMENU = lambda n: SEL(f"a:has-text('{n}')")                            # itens do submenu (links)
 SUBABA_ID = {'Entrada': 'entrada', 'Saída': 'saida', 'Notas Recebidas': 'notas-recebidas', 'Inutilizadas': 'inutilizadas'}
 SUBABA = lambda t: SEL(f"#tab-btn-{SUBABA_ID[t]}")                       # sub-abas da NF-e (botões underline com id; e2)
@@ -418,7 +427,8 @@ def cap00():
     c = Cap(0, setup=setup, start=(700, 360))
     for i in (1, 2, 3):
         c.mark(i)
-    c.hover(MENU_FISCAL, 2.0, at=c.A(3, 'Fiscal', 0.7), label='o grupo Fiscal & Ambiental no menu lateral')
+    c.rolar(0, at=c.A(3, 'tudo', 0.6), ponto=TRILHO_FISCAL, label='o cursor entra no menu recolhido: ele abre por cima da tela (1.60.45)')
+    c.hover(MENU_FISCAL, 2.0, at=c.A(3, 'Fiscal', 0.5), label='o grupo Fiscal & Ambiental no menu lateral')
     c.mark(4)
     c.rolar(0, at=c.A(4, 'Se', 0.2), ponto=(760, 420), label='o cursor sai do menu')
     c.fim()
@@ -432,7 +442,8 @@ def cap01():
     setup = LOGIN + [{'do': 'eval', 'js': ANIM}]
     c = Cap(1, setup=setup, start=(700, 360))
     c.mark(1)
-    c.click(MENU_FISCAL, at=c.A(1, 'Fiscal', 0.8), label='abre o grupo Fiscal & Ambiental')
+    c.rolar(0, at=c.A(1, 'menu,', 0.7), ponto=TRILHO_FISCAL, label='o cursor entra no menu recolhido: ele abre por cima da tela (1.60.45)')
+    c.click(MENU_FISCAL, at=c.A(1, 'Fiscal', 0.6), label='abre o grupo Fiscal & Ambiental')
     c.mark(2)
     c.hover(SUBMENU('Notas Fiscais (NF-e)'), 0.3, at=c.A(2, 'mercadoria,', 0.6), label='Notas Fiscais (NF-e)')
     c.hover(SUBMENU('Notas de Serviço (NFS-e)'), 0.3, at=c.A(2, 'serviço,', 0.6), label='Notas de Serviço (NFS-e)')
@@ -809,7 +820,7 @@ DESCARTAR = SEL("button:text-is('Descartar')")
 MAT_CARD = SEL(f"{DLG} input[placeholder='Escreva o nome ou código do material']")
 OPC_MAT = lambda n: SEL(f"[cmdk-item]:has-text('{n}'), [role=option]:has-text('{n}')")
 VAL = lambda k: SEL(f"{DLG} input[placeholder='0,00']", nth=k)        # cartão: 0 Qtd, 1 Valor, 2 Desconto; 1º item da lista: 3 Qtd, 4 Vl. Unit.
-NCM = lambda k: SEL(f"{DLG} input[placeholder='0000.00.00']", nth=k)   # 0 = cartão, 1 = 1º item da lista
+NCM = lambda k: SEL(f"{DLG} input[placeholder='0000.00.00']", nth=k)   # 0 = cartão; 1.60.45: -1 = a linha (há um campo oculto no meio)
 SELO = SEL(f"{DLG} :text-matches('pendências? pra emitir')")
 PRONTA = SEL(f"{DLG} :text-is('Pronta pra emitir')")
 ROLA_NOTA = lambda texto, y=260, dur=700: js_rola_texto(texto, y, dur, DLG)
@@ -1218,12 +1229,12 @@ def cap14():
     c.type(VAL(0), '1000', label='Qtd 1.000', cps=30, noClick=True, clear=True)
     c.click(SEL(f"{DLG} button:has-text('Incluir')"), at=c.A(7, 'ferro', 0.5), label='Incluir')
     c.confere('dlg', ['Pronta pra emitir'], 'Pronta pra emitir depois do item')
-    c.click(NCM(1), at=c.A(7, 'apagar', 0.8), label='zoom: NCM do item (clique no campo)')
+    c.click(NCM(-1), at=c.A(7, 'apagar', 0.8), label='zoom: NCM do item (clique no campo; 1.60.45: o da linha é o último)')
     c.press(['Control+A', 'Backspace'], at=c.A(7, 'NCM,', 0.1, nth=0), label='apaga o NCM')
     c.hover(SELO, 0.8, at=c.A(7, 'acusa', 0.5), label='o selo acusa: item sem NCM', noScroll=True)
     c.confere('dlg', ['pendência'], 'pendência do NCM')
-    c.click(NCM(1), at=c.A(7, 'Corrigiu,', 0.9), label='NCM (clique no campo)')
-    c.type(NCM(1), '72044900', label='NCM 7204.49.00 de volta', cps=40, noClick=True)
+    c.click(NCM(-1), at=c.A(7, 'Corrigiu,', 0.9), label='NCM (clique no campo)')
+    c.type(NCM(-1), '72044900', label='NCM 7204.49.00 de volta', cps=40, noClick=True)
     c.hover(PRONTA, 1.0, at=c.A(7, 'Pronta', 0.5), label='zoom: Pronta pra emitir', noScroll=True)
     c.confere('dlg', ['Pronta pra emitir'], 'Pronta pra emitir')
     c.mark(8)
@@ -1235,9 +1246,13 @@ def cap14():
 
 
 def cap15():
-    """A SEFAZ recusou: a 1252 Rejeitada pela SEFAZ (L1, zoom), ilustração (L2), Visualizar e a faixa vermelha (L3, zoom), Histórico
-    (L4), os dois caminhos no menu (L5) e Inutilizar numeração (L6), Editar e reenviar (L7, zoom), o NCM (L8, zoom), Emitir Nota e
-    autorizada (L9), ilustração (L10, L11)."""
+    """A SEFAZ recusou (1.60.45): a 1252 Rejeitada pela SEFAZ (L1, zoom), ilustração (L2), Visualizar e a faixa vermelha com o produto
+    recusado (L3, zoom: "item 1: Alumínio perfil, NCM 7602.00.99" e o novo O que fazer), Histórico (L4), os dois caminhos no menu (L5) e
+    Inutilizar numeração (L6), Editar e reenviar com a faixa do topo apontando o produto (L7, zoom), a aba Itens com a linha marcada e o NCM
+    já trocado pelo do cadastro (L8, zoom), Reemitir NF-e e autorizada (L9), ilustração (L10, L11).
+    1.60.44 (ac16f84ca): a recusa 778 nomeia o produto pelo invoice_items.nfe_item_number (a semente rejeitada-1252 carimba o item 1); a
+    nota reaberta troca SÓ o NCM da linha acusada pelo do cadastro quando ele é válido e diferente (Alumínio perfil 7602.00.00) e avisa
+    na faixa do topo e na linha; não trava o envio."""
     c = Cap(15, setup=setup_nfe('saida', '#1252'), start=(760, 400))
     c.mark(1)
     c.hover(SEL("main tbody tr:has-text('#1252') td:has-text('Rejeitada pela SEFAZ')"), 1.5, at=c.A(1, 'Rejeitada', 0.6), label='zoom: #1252 Rejeitada pela SEFAZ')
@@ -1247,8 +1262,11 @@ def cap15():
     menu_item(c, '#1252', 'Visualizar', c.A(3, 'Visualizar,', 0.6), 'Visualizar', at_menu=round(c.L(3) - 1.6, 2))
     c.waitfor(text='Nota rejeitada pela SEFAZ', timeout=10)
     c.hover(SEL(f"{DLG} :text-matches('^Nota rejeitada pela SEFAZ')"), 1.0, at=c.A(3, 'faixa', 0.6), label='zoom: faixa Nota rejeitada pela SEFAZ, Cód. 778')
-    c.hover(SEL(f"{DLG} :text-matches('O que fazer')"), 1.5, at=c.A(3, 'fazer.', 0.6), label='O que fazer: NCM inexistente em um dos itens')
-    c.confere('dlg', ['Cód. 778', 'NCM inexistente em um dos itens'], 'Cód. 778 e a dica do NCM')
+    c.hover(SEL(f"{DLG} :text-matches('NCM inexistente .item 1: Alumínio perfil')"), 1.2, at=c.A(3, 'produto', 0.6),
+            label='o produto recusado: item 1: Alumínio perfil, NCM 7602.00.99 (1.60.44)')
+    c.hover(SEL(f"{DLG} :text-matches('O que fazer')"), 1.5, at=c.A(3, 'fazer.', 0.6), label='O que fazer: trocar o NCM no cadastro ou na nota')
+    c.confere('dlg', ['Cód. 778', 'item 1: Alumínio perfil, NCM 7602.00.99', 'Troque o NCM desse produto'],
+              'Cód. 778, o produto e o NCM recusados e a dica nova (1.60.44)')
     c.mark(4)
     c.click(SEL(f"{DLG} button:has-text('Histórico')"), at=c.A(4, 'Histórico,', 0.7), label='Histórico (no alto do Visualizar)')
     c.waitfor(text='Histórico da NF-e', timeout=10)
@@ -1272,15 +1290,21 @@ def cap15():
     c.hover(TRIG('#1252'), 0.15, label='(menu 1252 aberto)', noScroll=True, unless=ITEM('Editar e reenviar (mesmo número)'))
     c.click(ITEM('Editar e reenviar (mesmo número)'), at=c.A(7, 'mesmo', 0.7), label='Editar e reenviar (mesmo número)', noScroll=True)
     c.waitfor(text='Reemitir NF-e de Saída', timeout=15)
-    c.hover(SEL(f"{DLG} :text-matches('^Reemissão com mesmo número')"), 1.0, at=c.A(7, 'confirma:', 0.6), label='zoom: Reemissão com mesmo número: nº 1252')
-    c.hover(SEL(f"{DLG} :text-matches('Esta nota será reemitida como')"), 1.0, at=c.A(7, 'mil', 0.6), label='Esta nota será reemitida como Série 1 / Nº 1252')
-    c.confere('dlg', ['Reemitir NF-e de Saída', 'Série 1 / Nº 1252'], 'reemissão como Série 1 / Nº 1252')
+    c.hover(SEL(f"{DLG} :text-matches('^Reemissão com mesmo número')"), 1.0, at=c.A(7, 'travado,', 0.6), label='zoom: Reemissão com mesmo número: nº 1252')
+    c.hover(SEL("[data-testid=nfe-ncm-rejection-banner-line]"), 1.5, at=c.A(7, 'produto:', 0.6),
+            label='a faixa aponta o produto: O NCM de Alumínio perfil foi atualizado pelo cadastro do material (1.60.44)')
+    c.confere('dlg', ['Série 1 / Nº 1252', 'O NCM de Alumínio perfil foi atualizado pelo cadastro do material (a SEFAZ recusou 7602.00.99)'],
+              'reemissão nº 1252 e a faixa do NCM atualizado pelo cadastro')
     c.mark(8)
     c.click(ABA_NOTA('Itens'), at=round(c.L(8) + 0.1, 2), label='aba Itens')
-    c.click(NCM(1), at=c.A(8, 'NCM', 0.7, nth=0), label='zoom: NCM 7602.00.99 (clique no campo)')
-    c.press('Control+A', label='seleciona o NCM errado')
-    c.ev(js_colar('76020000'), at=c.A(8, 'Corrijo', 0.05), label='NCM 7602.00.00 (colado de uma vez: digitando, o selo acusaria NCM inválido no meio)')
-    c.confere_campos(['7602.00.00'], 'NCM corrigido')
+    # a linha do item fica abaixo do cartão Adicionar item (aviso em y ~1007 na janela de 900): rolagem suave antes do zoom
+    c.ev(js_rola("[data-testid=nfe-item-ncm-rejection-notice]", 560), at=c.A(8, 'linha', 0.9), label='rola até a linha do alumínio')
+    c.hover(SEL("[data-testid=nfe-item-ncm-rejection-notice]"), 1.5, at=c.A(8, 'marcada.', 0.6),
+            label='zoom: a linha marcada: NCM atualizado pelo cadastro do material (a SEFAZ recusou 7602.00.99). Confira antes de enviar.')
+    # 1.60.45: há um campo NCM escondido entre o do cartão e o da linha (exploração v45d: cartão, oculto, linha): o da linha é o último
+    c.hover(NCM(-1), 1.0, at=c.A(8, 'código', 0.6), label='o NCM do cadastro na linha: 7602.00.00')
+    c.confere_campos(['7602.00.00'], 'NCM do cadastro na linha (sem digitar)')
+    c.confere('dlg', ['NCM atualizado pelo cadastro do material (a SEFAZ recusou 7602.00.99). Confira antes de enviar.'], 'aviso da linha')
     c.mark(9)
     emite_e_espera(c, 1252, c.A(9, 'Reemitir', 0.7), 'Reemitir NF-e', linha_aut=True, at_aut=c.A(9, 'autorizada.', 0.6), botao='Reemitir NF-e')
     c.mark(10)
@@ -1536,8 +1560,9 @@ def cap21():
     c.mark(4)
     c.click(SEL("[role=alertdialog] button:has-text('Ativar mesmo assim'), [role=dialog] button:has-text('Ativar mesmo assim')"),
             at=c.A(4, 'Ativar', 0.7), label='Ativar mesmo assim')
-    c.waitfor(text='Notas emitidas contra o seu CNPJ', timeout=10)
-    c.waitfor(text='Auto Peças Vale Forte', timeout=10)
+    # 1.60.45 (e29d42b30): sem o título "Notas emitidas contra o seu CNPJ"; o "Recurso ativo", o Importar nota e o Sincronizar agora
+    # sobem para a faixa das abas NF-e/NFS-e
+    c.waitfor(text='Auto Peças Vale Forte', timeout=15)
     c.hover(LINHA('Auto Peças Vale Forte'), 0.8, at=c.A(4, 'Auto', 0.6), label='Auto Peças Vale Forte R$ 1.984,00')
     c.hover(LINHA('Depósito Irmãos Siqueira'), 0.8, at=c.A(4, 'Depósito', 0.6), label='Depósito Irmãos Siqueira R$ 2.100,00')
     c.mark(5)
@@ -1552,7 +1577,7 @@ def cap21():
 def cap22():
     """Manifestar: a coluna Manifestação com Ciência (L1, zoom), ilustração (L2), Buscar documento na nota do Depósito (L3), o grupo
     Manifestar da Auto Peças (L4, L5) e Confirmar operação (L6)."""
-    c = Cap(22, setup=setup_nfe('recebidas', 'Notas emitidas contra o seu CNPJ'), start=(760, 400))
+    c = Cap(22, setup=setup_nfe('recebidas', 'Auto Peças Vale Forte'), start=(760, 400))
     c.mark(1)
     c.marcar(SEL("main thead th:has-text('Manifestação')"), at=c.A(1, 'coluna', 0.3), label='zoom: coluna Manifestação com Ciência nas duas')
     c.hover(SEL("main tbody tr:has-text('Auto Peças Vale Forte') :text-is('Ciência')"), 1.0, at=c.A(1, 'Ciência.', 0.6), label='Ciência')
@@ -1581,24 +1606,35 @@ def cap22():
 
 
 def cap23():
-    """Importar pelo XML (1.60.39): o botão Importar XML em cima da lista (L1), o seletor de arquivo e o XML da cooperativa (L2), o toast
-    "NF-e importada com sucesso." e a linha da Cooperativa (L3, zoom), o Importar nota pela chave (L4, sem clicar), Lançar compra… (L5),
-    o casamento "alta" (L6) e "confira" (L7), a frase do peso líquido e Conferir na tela de compra (L8, sem clicar: a compra é da T17)."""
-    c = Cap(23, setup=setup_nfe('recebidas', 'Notas emitidas contra o seu CNPJ'), start=(760, 400))
-    IMPORTAR_XML = BTN('Importar XML', MAIN)
+    """Importar pelo XML (1.60.45): o botão Importar nota na faixa das abas (L1), a janela "Importar nota recebida" com as abas Chave de
+    acesso e Arquivo XML (L2), a aba Arquivo XML, o XML da cooperativa e a dica do destinatário (L3), Importar nota > Nota importada >
+    Concluir e a linha da Cooperativa (L4, zoom), Lançar compra… (L5), o casamento "alta" (L6) e "confira" (L7), a frase do peso líquido e
+    Conferir na tela de compra (L8, sem clicar: a compra é da T17).
+    O "Importar XML" de cima da lista (1.60.39) saiu da aba NF-e no 1.60.45 (e29d42b30); ficou só na aba NFS-e. O caminho da NF-e é o
+    Importar nota (ImportInboundNfeDialog, fila dfe_inbound_import_jobs), como no 1.60.22."""
+    c = Cap(23, setup=setup_nfe('recebidas', 'Auto Peças Vale Forte'), start=(760, 400))
+    IMPORTAR = BTN('Importar nota recebida', MAIN)          # o botão "Importar nota" (aria-label), na faixa das abas NF-e/NFS-e
     c.mark(1)
-    c.hover(IMPORTAR_XML, 1.0, at=c.A(1, 'arquivo.', 0.6), label='Importar XML (1.60.39, em cima da lista)')
+    c.hover(IMPORTAR, 1.0, at=c.A(1, 'arquivo.', 0.6), label='Importar nota (na faixa das abas NF-e/NFS-e, 1.60.45)')
     c.mark(2)
-    # o botão abre o seletor do navegador (input type=file escondido): o robô entrega o arquivo no filechooser
-    c.upload(IMPORTAR_XML, XML_COOP, at=c.A(2, 'Importar', 0.7), label='Importar XML: o XML da Cooperativa (NFe-3871-Cooperativa-Recomeco.xml)')
+    c.click(IMPORTAR, at=c.A(2, 'Importar', 0.7), label='Importar nota')
+    c.waitfor(text='Traga uma NF-e para esta lista', timeout=10)
+    c.hover(SEL(f"{DLG} [role=tab]:has-text('Chave de acesso')"), 0.8, at=c.A(2, 'chave', 0.6), label='aba Chave de acesso (sem preencher)')
+    c.hover(SEL(f"{DLG} [role=tab]:has-text('Arquivo XML')"), 0.6, at=c.A(2, 'arquivo', 0.6, nth=0), label='aba Arquivo XML')
     c.mark(3)
-    c.waitfor(text='NF-e importada com sucesso.', timeout=15)
-    c.waitfor(text='Cooperativa Recomeço', timeout=10)
-    c.hover(LINHA('Cooperativa Recomeço'), 1.2, at=c.A(3, 'confere', 0.6), label='zoom: a linha Cooperativa Recomeço R$ 7.550,00')
-    c.confere('row:Cooperativa Recomeço', ['7.550,00', 'Autorizada'], 'Cooperativa importada pelo XML, R$ 7.550,00, Autorizada')
-    c.hover(LINHA('Cooperativa Recomeço'), 0.6, at=c.A(3, 'outras.', 0.6), label='a linha na lista com as outras')
+    c.click(SEL(f"{DLG} [role=tab]:has-text('Arquivo XML')"), at=c.A(3, 'Arquivo', 0.6), label='aba Arquivo XML')
+    c.upload(SEL(f"{DLG} label:has-text('Selecione o XML')"), XML_COOP, at=c.A(3, 'escolho', 0.7),
+             label='o XML da Cooperativa (NFe-3871-Cooperativa-Recomeco.xml)')
+    c.hover(SEL(f"{DLG} :text-matches('^O destinatário do XML precisa ser')"), 1.5, at=c.A(3, 'destinatário', 0.6),
+            label='zoom: O destinatário do XML precisa ser o CNPJ selecionado nesta aba')
+    c.confere('dlg', ['NFe-3871-Cooperativa-Recomeco.xml', 'O destinatário do XML precisa ser o CNPJ selecionado nesta aba'], 'o arquivo e a dica do destinatário')
     c.mark(4)
-    c.hover(BTN('Importar nota recebida', MAIN), 1.5, at=c.A(4, 'Importar', 0.6), label='Importar nota (pela chave de acesso, sem clicar)')
+    c.click(SEL(f"{DLG} button:text-is('Importar nota')"), at=c.A(4, 'Importar', 0.7), label='Importar nota (janela)')
+    c.waitfor(text='Nota importada', timeout=15)
+    c.click(SEL(f"{DLG} button:text-is('Concluir')"), at=c.A(4, 'entra', 0.6), label='Concluir')
+    c.waitfor(text='Cooperativa Recomeço', timeout=10)
+    c.hover(LINHA('Cooperativa Recomeço'), 1.0, at=c.A(4, 'outras.', 0.6), label='zoom: a linha Cooperativa Recomeço R$ 7.550,00')
+    c.confere('row:Cooperativa Recomeço', ['7.550,00', 'Autorizada'], 'Cooperativa importada pelo XML, R$ 7.550,00, Autorizada')
     c.mark(5)
     c.click(TRIG_REC('Cooperativa Recomeço'), at=c.A(5, 'Agora,', 0.6), label='abre o menu da nota da Cooperativa')
     c.click(ITEM('Lançar compra…'), at=c.A(5, 'Lançar', 0.6), label='Lançar compra…', noScroll=True)
@@ -1629,7 +1665,8 @@ def cap24():
     c.mark(2)
     c.click(TRILHO('Numeração'), at=c.A(2, 'numeração', 0.7), label='Numeração (Série 1)')
     c.click(TRILHO('Transportadora'), at=c.A(2, 'transportadora', 0.7), label='Transportadora (Cargas Vale do Sol)')
-    c.click(MENU_FISCAL, at=c.A(2, 'viu', 0.7), label='Fiscal & Ambiental', unless=SUBMENU('Notas Fiscais (NF-e)'))
+    c.rolar(0, at=c.A(2, 'viu', 1.3), ponto=TRILHO_FISCAL, label='o cursor entra no menu recolhido (1.60.45)')
+    c.click(MENU_FISCAL, at=c.A(2, 'viu', 0.6), label='Fiscal & Ambiental', unless=SUBMENU('Notas Fiscais (NF-e)'))
     c.click(SUBMENU('Notas Fiscais (NF-e)'), at=c.A(2, 'cota', 0.6), label='Notas Fiscais (NF-e)')
     c.click(SUBABA('Saída'), at=c.A(2, 'tolerância', 0.6), label='sub-aba Saída')
     c.hover(COTA, 0.6, at=c.A(2, 'cinco', 0.6), label='o selo da cota', noScroll=True)

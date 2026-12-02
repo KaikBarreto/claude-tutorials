@@ -28,6 +28,11 @@ for item in "$@"; do
   tr '\0' '\n' < /proc/$PID/environ | grep -q "^FAKE_PORT=$PORT$" || { echo "instância $PORT não é a minha" | tee -a $LOG; exit 3; }
   export FAKE_URL=http://127.0.0.1:$PORT FAKE_NOW=$FN TUT_USER=rafael@reciclavalemetais.example
   [ -n "${TUT_SENHA:-}" ] || export TUT_SENHA="$(head -c 12 /dev/urandom | base64)"
+  # 02/12: o 1.60.45 fica fora do app/dist (a 8080 segue no 1.60.22): build em /dev/shm/ecoflix-src45/dist, servido na 8081; o robô abre o
+  # app no endereço do produto (APP_ORIGIN), servido do app local (docs/04-gravacao.md)
+  export T17_DIST=${T17_DIST:-/dev/shm/ecoflix-src45/dist} APP_URL=${APP_URL:-http://127.0.0.1:8081} APP_ORIGIN=${APP_ORIGIN-https://ecosistematecnologia.com.br}
+  [ "$(cat "$T17_DIST/.versao-app" 2>/dev/null)" = "${T17_VERSAO:-1.60.45}" ] || { echo "build em $T17_DIST não é ${T17_VERSAO:-1.60.45}" | tee -a $LOG; exit 3; }
+  curl -s -o /dev/null --max-time 3 "$APP_URL/" || { echo "app fora do ar em $APP_URL (node rec/recorder/serve-dist.mjs $T17_DIST 8081)" | tee -a $LOG; exit 3; }
   if [ "$MODO" = "r" ]; then
     python3 -I rec/t17/ensaio.py "$NN" > /dev/null || exit 2
     ROT="rec/t17/_ens/cap$NN.json"; OUT="rec/t17/_ens/.cap$NN.out"; EXTRA="--rapido --preset ultrafast --crf 30"

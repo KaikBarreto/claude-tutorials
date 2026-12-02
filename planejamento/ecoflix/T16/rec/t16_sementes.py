@@ -145,6 +145,9 @@ VAZIO_CFG = {   # o que a aula preenche na tela volta a vazio (o resto da linha,
     'cclasstrib_entrada': None, 'has_previous_invoices': False, 'last_invoice_number': None, 'last_invoice_serie': None,
     'plugnotas_company_registered': False, 'plugnotas_company_registered_at': None, 'plugnotas_certificate_uploaded': False,
     'dfe_ativo': False, 'dfe_count_start_at': None, 'dfe_last_sync_at': None,
+    # 1.60.45: com NFS-e ligada e sem certificado o app pede "Reenvie seu certificado A1" (empresa que já emitia); quem configura
+    # a emissão pela primeira vez parte com tudo desligado (só a faixa some; o menu de NFS-e depende de permissão, não disto)
+    'nfse_ativo': False, 'nfse_dfe_ativo': False,
 }
 
 

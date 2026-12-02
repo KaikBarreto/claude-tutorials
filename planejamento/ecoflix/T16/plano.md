@@ -14,6 +14,13 @@
   destinatário e protocolo; cap21 e cap23); a conferência do "Lançar compra…" mostra "Produtos", "Encargos/descontos" e "Total da nota"
   e a caixa "Registrar também no estoque fiscal (não altera o saldo físico)" (a compra em si é o cap11 da T17). Motor fiscal próprio
   (1.60.24) e ciência automática (1.60.33) não mudam a tela. 25 capítulos, 5.318 palavras (eram 5.264).
+- **02/12: app 1.60.45** (HEAD `327e37602`; `andamento_160.md`, seção "02/12 · 1.60.45"). Mudou para a aula: a recusa por NCM (778) nomeia
+  o produto e o NCM recusado ("item 1: Alumínio perfil, NCM 7602.00.99") e a nota reaberta troca o NCM da linha acusada pelo do cadastro,
+  avisando na faixa do topo e na linha (1.60.44; **cap15 refeito**: nada é digitado); o "Importar XML" saiu da aba NF-e das Notas
+  Recebidas (ficou na NFS-e) e o título "Notas emitidas contra o seu CNPJ" sumiu: a NF-e volta a entrar pelo **"Importar nota"** com a
+  aba "Arquivo XML" (**cap23 refeito**, como no 1.60.22; cap21, cap22 e cap24 só na Tela); o menu lateral fica **recolhido** e abre ao
+  passar o mouse (caps 00, 01 e 24 no robô). Também: "Emitir nota de devolução" no menu da nota recebida e a escolha Lista/Kanban (fora
+  da fala). Build fora do `app/dist`: `/dev/shm/ecoflix-src45/dist`, na 8081. 25 capítulos, 5.345 palavras.
 - Base: `inventario.md` (código 1.59.154) + `cobertura_160.md` e a seção 15 do inventário (o que mudou no 1.60.10, conferido na tela). Usuário logado: Rafael Nogueira (MASTER), desktop 1280×800, tema claro.
   `FAKE_NOW=2026-11-10T08:30:00-03:00`; todos os capítulos no mesmo dia, em ordem.
 
@@ -36,7 +43,7 @@
 | 12 | EMISSÃO / Nota de um caixa fechado | "Emissão em Massa (Caixa)", 09/11, caixa do Marcos → "Uma nota consolidada" → 1251 autorizada. [ILUSTRAÇÃO] | `apos-cap11` |
 | 13 | EMISSÃO / Outras operações | **Novo.** A lista de naturezas; "Baixa de estoque por perda" (CFOP 5927, nota contra a própria empresa, "Dar baixa no estoque físico ao autorizar"); sai sem emitir. | `apos-cap12` |
 | 14 | EMISSÃO / O que trava a emissão | **Novo.** Metalúrgica Pinhal: selo "3 pendências pra emitir", "Falta resolver:", aviso da IE (consulta por CNPJ) e "Usar IE ... e salvar no cadastro", "Completar cadastro" (CEP), item sem NCM → "Pronta pra emitir"; "Descartar". [ILUSTRAÇÃO] | `apos-cap12` |
-| 15 | REJEIÇÃO / A SEFAZ recusou a nota | **Novo.** 1252 "Rejeitada pela SEFAZ" (Cód. 778): "Visualizar", "Histórico", os dois caminhos do menu, "Editar e reenviar (mesmo número)", NCM corrigido → autorizada. [ILUSTRAÇÃO ×2] | `apos-cap14` + `rejeitada-1252` |
+| 15 | REJEIÇÃO / A SEFAZ recusou a nota | **Novo; 1.60.45.** 1252 "Rejeitada pela SEFAZ" (Cód. 778): "Visualizar" com o produto e o NCM recusados, "Histórico", os dois caminhos do menu, "Editar e reenviar (mesmo número)" com a faixa "O NCM de Alumínio perfil foi atualizado pelo cadastro do material", a linha marcada na aba "Itens" (NCM do cadastro, sem digitar) → autorizada. [ILUSTRAÇÃO ×2] | `apos-cap14` + `rejeitada-1252` |
 | 16 | CORREÇÕES / Cancelar e corrigir | Cancelar a 1249; o prazo (24 h, até 20 dias, depois devolução); CC-e na 1250 e a lista "1 CC-e enviada". [ILUSTRAÇÃO ×2] | `apos-cap15` |
 | 17 | DEVOLUÇÃO / Nota de devolução | **Novo.** NF-e de Entrada, "Devolução de venda" (CFOP 1202), "Selecionar nota do sistema" (1250), 40 kg = R$ 1.916,00, "Nota de origem de cada item" (item 1), sem Faturamento → 1253 autorizada. [ILUSTRAÇÃO ×2] | `apos-cap16` |
 | 18 | COMPLEMENTAR / Nota complementar | **Novo.** Menu da 1250 → "Gerar nota complementar"; "Contar esta nota no Estoque Fiscal"; item Cobre mel 500 kg × R$ 0,50 = R$ 250,00; a prévia de impostos (sem ensinar valor) → 1254 autorizada. [ILUSTRAÇÃO] | `apos-cap17` |
@@ -44,7 +51,7 @@
 | 20 | DOCUMENTOS / DANFE e XML | Menu da 1250 (DANFE, XML, Comprovante), o DANFE novo e a Reforma em 1º/12, "Visualizar" › XML, "XML de Cancelamento", detalhes da linha, busca/período/"Filtros"/"Homologação", "Exportação Contábil". [ILUSTRAÇÃO] | `apos-cap19` |
 | 21 | NOTAS RECEBIDAS / As notas recebidas | "Ativar Notas Recebidas" → as duas notas. [ILUSTRAÇÃO] | `apos-cap19` |
 | 22 | NOTAS RECEBIDAS / Manifestar a nota | "Ciência"; "Buscar documento"; grupos "Financeiro" e "Manifestar"; "Confirmar operação". [ILUSTRAÇÃO] | `apos-cap21` |
-| 23 | NOTAS RECEBIDAS / Importar pelo XML | **1.60.39:** "Importar XML" (XML da Cooperativa, toast "NF-e importada com sucesso."); "Importar nota" pela chave (só citado) → "Lançar compra…": "alta" e "confira"; "Conferir na tela de compra" sem clicar (a compra é o cap11 da T17). [ILUSTRAÇÃO] | `apos-cap22` |
+| 23 | NOTAS RECEBIDAS / Importar pelo XML | **1.60.45:** "Importar nota" → abas "Chave de acesso" (só citada) e "Arquivo XML" (XML da Cooperativa, a dica do destinatário) → "Nota importada" → "Concluir" → "Lançar compra…": "alta" e "confira"; "Conferir na tela de compra" sem clicar (a compra é o cap11 da T17). [ILUSTRAÇÃO] | `apos-cap22` |
 | 24 | RESUMO / Recapitulando | Montagem; o Cato fica no tutorial dele; "Próximo: Transporte, serviço e o contador". | `apos-cap23` |
 
 Transições faladas: 01→02 "Antes de qualquer nota, a configuração"; 02→03 "Então, o certificado"; 03→04 "Com o
@@ -95,7 +102,7 @@ Recebidas desligado (`dfe_ativo` false); `companies.nfe_tier` 1. Endereço da em
 | CC-e (cap 12) | 1250: "Onde se lê 'Placa FJR3B27', leia-se 'Placa GKM5D18'. A transportadora trocou o veículo da carga." |
 | Inutilização (cap 13) | Série 1, ano 2026, 1246 a 1247, justificativa "Numeração pulada na emissão de outubro e não utilizada" |
 | Notas recebidas (cap 15) | Auto Peças Vale Forte, NF-e nº 2157 de 05/11, "SUCATA DE BATERIA AUTOMOTIVA" 640 kg × R$ 3,10 = R$ 1.984,00 (a compra de 05/11, Pix da Conta Secundária); Depósito Irmãos Siqueira, nº 884 de 06/11, "FERRO PESADO" 1.200 kg × R$ 0,95, "FERRO MISTO" 320 kg × R$ 0,75 e "COBRE MISTO" 20 kg × R$ 36,00 = R$ 2.100,00 (a compra no saldo do T4). As duas "Autorizada", manifestação "Ciência", com XML |
-| XML importado (cap 23; 1.60.39 pelo "Importar XML", entra em `inbound_nfe` com `origem` "manual" e sem número nem série, como a edge real) | `NFe-3871-Cooperativa-Recomeco.xml`: Cooperativa Recomeço (CNPJ da semente), nº 3871 de 09/11, "ALUMINIO LATINHA" 850 KG × 6,20 e "PLASTICO PET PRENSADO" 1.200 KG × 1,90 = R$ 7.550,00 (dá "alta" e "confira" pela regra do inventário 13) |
+| XML importado (cap 23; 1.60.45 pelo "Importar nota" com a aba "Arquivo XML": RPC `dfe_inbound_import_enqueue` e a fila `dfe_inbound_import_jobs`, que gravam a nota em `inbound_nfe` com número e série; no 1.60.39 era o "Importar XML", com `origem` "manual" e sem número) | `NFe-3871-Cooperativa-Recomeco.xml`: Cooperativa Recomeço (CNPJ da semente), nº 3871 de 09/11, "ALUMINIO LATINHA" 850 KG × 6,20 e "PLASTICO PET PRENSADO" 1.200 KG × 1,90 = R$ 7.550,00 (dá "alta" e "confira" pela regra do inventário 13) |
 
 **Mundo novo do 1.60.10 (JUNCAO_160, seção 6):**
 
@@ -104,7 +111,7 @@ Recebidas desligado (`dfe_ativo` false); `companies.nfe_tier` 1. Endereço da em
 | Certificado no 1.60 | o estado vem da RPC `fiscal_onboarding_status`, que lê `company_fiscal_config.fiscal_certificate_status`: `missing` na `inicio`, `valid` depois do envio (o handler `plugnotas-upload-certificate` grava) |
 | Metalúrgica Pinhal Ltda (cap 14) | na `inicio`: CNPJ **91.647.382/0001-03**, Rua das Oficinas, 820, Parque Industrial, Taubaté/SP, **sem CEP e sem IE**; o cache da consulta de IE (`cnpj_registros_estaduais`) traz a inscrição **688204776112** ativa em SP (nada sai da máquina). Na aula: CEP 12086-410 e a IE gravados; nada é emitido |
 | 1250 (cap 11) | a prazo, "Boleto (15)", 2 duplicatas de R$ 11.975,00 (10/12/2026 e 09/01/2027), xPed 4500123456, "Carga conferida na balança do pátio em 10/11/2026.", volumes 1 / Granel / 506 / 500 kg |
-| 1252 (cap 15) | semente `rejeitada-1252`: Serra Fina, Alumínio perfil **150 kg × R$ 10,40 = R$ 1.560,00**, rejeitada com "Rejeição 778: Informado NCM inexistente [nItem:1]" (NCM 7602.00.99 no item) e os eventos do Histórico; corrigida para 7602.00.00 e autorizada com o mesmo número |
+| 1252 (cap 15) | semente `rejeitada-1252`: Serra Fina, Alumínio perfil **150 kg × R$ 10,40 = R$ 1.560,00**, rejeitada com "Rejeição 778: Informado NCM inexistente [nItem:1]" (NCM 7602.00.99 no item, carimbado com `nfe_item_number` 1 desde 02/12) e os eventos do Histórico; reaberta já com o 7602.00.00 do cadastro do material (1.60.44) e autorizada com o mesmo número |
 | 1253 (cap 17) | entrada, "Devolução de venda", CFOP 1202, referência à 1250, Cobre mel **40 kg × R$ 47,90 = R$ 1.916,00**, item na origem 1 (digitado: a 1250 do mundo não guarda o número do item). Só a nota |
 | 1254 (cap 18) | "Complementar de venda", referência à 1250, Cobre mel **500 kg × R$ 0,50 = R$ 250,00**; CFOP e imposto os que a tela propõe |
 | Fim da aula | notas 1249 (cancelada) a 1254; próxima livre **1255** (T17) |
@@ -171,4 +178,7 @@ NFS-e, pacote do contador). Atualizar o `MUNDO_FICTICIO.md`.
    ("SEM VALOR FISCAL") e a nota da aula é de produção e autorizada. Conferir ao receber: modelo de antes de 01/12/2026 (sem IBS/CBS) e o
    destinatário escrito como "Fundição Bandeira do Vale Ltda". Alternativa: usar só num trecho com a marca coberta.
 8. **(28/11) Importar XML × Importar nota**: o 1.60.39 deixa os dois botões na mesma tela. A aula ensina o "Importar XML" (o que o
-   changelog anuncia) e só cita o "Importar nota" para a chave de acesso.
+   changelog anuncia) e só cita o "Importar nota" para a chave de acesso. **02/12 (1.60.45): resolvido pelo app**: a aba NF-e só tem o
+   "Importar nota" (chave ou XML); o "Importar XML" ficou na aba NFS-e. A aula ensina o "Importar nota" com a aba "Arquivo XML".
+9. **(02/12) Kanban das notas recebidas** (1.60.45, `InboundDfeKanbanBoard`): a escolha Lista/Kanban aparece na tela, mas a aula fica na
+   Lista (o backend falso não tem as RPCs `get_dfe_inbound_board_*_v1` nem `move_dfe_inbound_workflow_v1`). Incluir só se o Kaik pedir.

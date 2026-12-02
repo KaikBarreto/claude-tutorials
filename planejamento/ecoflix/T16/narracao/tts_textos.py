@@ -1,6 +1,8 @@
 # Texto enviado ao ElevenLabs (eleven_v4, voz Kaik Barreto) por capítulo do T16 "Nota Fiscal de mercadoria (NF-e)".
 # Gerado do roteiro.md (coluna Fala) por T16_gera_tts.py: cada linha do texto é uma linha da tabela Tela × Fala.
 # 28/11 (app 1.60.39): cap04 L6 e cap23 L2, L3, L4 (nova) e L8 trocados à mão, junto com o roteiro.md (andamento_160.md).
+# 02/12 (app 1.60.45): cap15 L3, L7 e L8 (recusa por NCM com o produto, nota reaberta marcada) e cap23 L2, L3 e L4 (Importar nota com a
+# aba Arquivo XML: o Importar XML saiu da aba NF-e) trocados à mão, junto com o roteiro.md (andamento_160.md, seção "02/12 · 1.60.45").
 # Trocas de pronúncia usadas (legenda -> fala; tabela do PERFIL de 10/11 01:20, com o IPA de NF-e, NFS-e e ICMS):
 #   Fiscal & Ambiental -> "Fiscal e Ambiental" | EcoSistema -> "Ecossistema" | NFS-e -> "/ˈẽːniˈɛːfiˈɛːsiˈeː/" | SEFAZ -> "sefás" | DANFE -> "dânfi" | NF-e -> "/ˈẽniˈɛfiˈe/" | CFOP -> "cê-éfe-ó-pê" | ICMS -> "/iˈseˈɛmiˈɛːsːi/" | CC-e -> "cê-cê-ê" | NCM -> "ene-cê-ême" | MTR -> "ême-tê-érre" | CDF -> "cê-dê-éfe" | XML -> "xis-ême-éle" | PDF -> "pê-dê-éfe" | DRE -> "dê-érri-ê" | pfx -> "pê-éfe-xis" | IBS -> "i-bê-ésse" | CBS -> "cê-bê-ésse" | A1 -> "á-um"
 # Novas desta aula (testar num trecho curto antes da voz): CC-e, A1, pfx, IBS, CBS, Fiscal & Ambiental.
@@ -131,12 +133,12 @@ Nos itens é a mesma ideia. Incluo mil quilos de ferro misto. Se eu apagar o ene
 Esta era só um exemplo, então saio e descarto a nota. Um detalhe: pra um cliente de uma venda só, dá pra digitar os dados direto na nota, sem cadastrar, em Preencher manualmente.""",
 15: """A nota passou pelas pendências, foi enviada, e mesmo assim a sefás recusou. Acontece. Esta é outra venda pra Serra Fina, de cento e cinquenta quilos de alumínio perfil, que voltou como Rejeitada pela sefás.
 Nota rejeitada não foi autorizada, então não vale como nota. E o número dela não foi usado na sefás. Por isso não é caso de cancelar: é corrigir e mandar de novo.
-Em Visualizar, a faixa vermelha traz o código da rejeição, o que a sefás disse e o que fazer. Aqui é o setecentos e setenta e oito: o ene-cê-ême de um item não existe.
+Em Visualizar, a faixa vermelha traz o código da rejeição, o produto que a sefás recusou e o que fazer. Aqui é o setecentos e setenta e oito: o ene-cê-ême do alumínio perfil não existe na tabela oficial.
 E tudo o que acontece com a nota fica em Histórico, com data e hora: o envio, a recusa e, depois, a autorização.
 No menu aparecem dois caminhos pra corrigir. Editar e reenviar usa o mesmo número. Editar e reemitir pega o próximo número livre, pra quando já saíram outras notas depois dela.
 E se essa venda não for mais acontecer? Aí o número precisa ser fechado, em Inutilizar numeração, que a gente vê mais adiante.
-Vou de mesmo número. A nota abre preenchida, e a tela confirma: vai ser reemitida como série um, número mil duzentos e cinquenta e dois, com o número travado.
-Nos itens, o ene-cê-ême do alumínio estava com o final errado. Corrijo aqui. E, pra não repetir o erro, vale conferir também o ene-cê-ême no cadastro do material.
+Vou de mesmo número. A nota abre preenchida, com o número travado, e a faixa de cima já aponta o produto: o ene-cê-ême do alumínio perfil foi atualizado pelo cadastro do material.
+Na aba Itens, a linha do alumínio vem marcada. O cadastro já tinha o ene-cê-ême certo, então a nota passou a usar o código do cadastro e pede pra conferir antes de enviar. Se o cadastro também estiver errado, a tela avisa que o ene-cê-ême foi recusado, e é só trocar aqui na nota.
 Clico em Reemitir /ˈẽniˈɛfiˈe/. Ela volta pra fila da sefás e, em instantes, está autorizada.
 As recusas mais comuns são quatro. CNPJ não habilitado: o contador precisa credenciar a empresa na sefás. Inscrição estadual do cliente errada ou faltando: corrige no cadastro. ene-cê-ême que não existe: corrige no item e no material. E certificado vencido ou de outro CNPJ: envia o á-um certo na configuração.
 Às vezes o problema nem é seu: é instabilidade da sefás. Aí a própria mensagem manda esperar uns minutos e enviar de novo. E uma nota recusada não trava a emissão das próximas.""",
@@ -194,9 +196,9 @@ As respostas ficam no grupo Manifestar. Confirmar operação diz que a compra é
 As duas últimas pedem uma justificativa e não podem ser desfeitas.
 A bateria da Auto Peças chegou certinho, então confirmo a operação. Pronto: confirmada.""",
 23: """E a nota que ainda não apareceu na lista? A Cooperativa Recomeço vendeu latinha e PET ontem e mandou o xis-ême-éle por e-mail. Dá pra trazer a nota pelo arquivo.
-Clico em Importar xis-ême-éle e escolho o arquivo da cooperativa.
-Antes de salvar, o sistema confere se a nota foi emitida pro CNPJ da Recicla Vale e se ela está autorizada na sefás. Pronto: /ˈẽniˈɛfiˈe/ importada, e ela entra na lista com as outras.
-Se você só tem a chave de acesso, é o Importar nota, aqui embaixo: ele traz a nota pelos quarenta e quatro números.
+Clico em Importar nota. Dá pra trazer a nota pelos quarenta e quatro números da chave de acesso ou pelo arquivo xis-ême-éle.
+Vou na aba Arquivo xis-ême-éle e escolho o arquivo da cooperativa. A tela lembra: o destinatário do xis-ême-éle tem que ser o CNPJ da Recicla Vale.
+Importar nota. Pronto: nota importada, e ela entra na lista com as outras.
 Agora, Lançar compra. O sistema lê o xis-ême-éle e acha o fornecedor pelo CNPJ.
 E casa cada item com um material do cadastro. A latinha do xis-ême-éle tem o mesmo nome do material, então a confiança é alta.
 O PET prensado tem palavras em comum com o Plástico PET, e o selo pede pra conferir. Quando a confiança é baixa, o material fica pra você escolher.

@@ -1,6 +1,6 @@
 {
  "name": "t16-cap23",
- "title": "T16 · Cap. 23 · Importar pelo XML (narração ESTIMADA 93,7 s; marcas L1..L8 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
+ "title": "T16 · Cap. 23 · Importar pelo XML (narração ESTIMADA 91,8 s; marcas L1..L8 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
  "seed": "t16-cap23",
  "pace": 0.5,
  "cps": 40,
@@ -11,13 +11,14 @@
  },
  "anonymous": true,
  "storage": {
-  "app_version": "1.60.39",
-  "notification_shown_version": "1.60.39",
+  "app_version": "1.60.45",
+  "notification_shown_version": "1.60.45",
   "pwa-install-dismissed": "true",
   "theme": "light",
   "daily-tasks-reminder-last-shown-34c36c63-0890-5e89-8963-7c77b7996908": "2026-11-10",
   "initial-preferences-set": "true",
-  "cato_adoption_nudge_38814e47-876a-5977-a5f7-53af364c17bb_34c36c63-0890-5e89-8963-7c77b7996908": "{\"count\":99,\"lastShownAt\":4102444800000}"
+  "cato_adoption_nudge_38814e47-876a-5977-a5f7-53af364c17bb_34c36c63-0890-5e89-8963-7c77b7996908": "{\"count\":99,\"lastShownAt\":4102444800000}",
+  "__mostrarAvisoVersao": "1"
  },
  "seedExtra": [
   "t16/inicio",
@@ -74,7 +75,7 @@
   },
   {
    "do": "waitFor",
-   "text": "Notas emitidas contra o seu CNPJ",
+   "text": "Auto Peças Vale Forte",
    "timeout": 30
   },
   {
@@ -100,13 +101,13 @@
    "do": "hover",
    "target": {
     "role": "button",
-    "name": "Importar XML",
+    "name": "Importar nota recebida",
     "exact": true,
     "within": "main"
    },
    "seconds": 0.15,
    "at": 11.42,
-   "label": "Importar XML (1.60.39, em cima da lista)",
+   "label": "Importar nota (na faixa das abas NF-e/NFS-e, 1.60.45)",
    "optional": true,
    "timeout": 4
   },
@@ -116,21 +117,106 @@
    "at": 12.15
   },
   {
-   "do": "upload",
+   "do": "click",
    "target": {
     "role": "button",
-    "name": "Importar XML",
+    "name": "Importar nota recebida",
     "exact": true,
     "within": "main"
    },
-   "file": "assets/NFe-3871-Cooperativa-Recomeco.xml",
    "at": 13.04,
-   "label": "Importar XML: o XML da Cooperativa (NFe-3871-Cooperativa-Recomeco.xml)"
+   "label": "Importar nota"
   },
   {
    "do": "waitFor",
-   "text": "NF-e importada com sucesso.",
+   "text": "Traga uma NF-e para esta lista",
+   "timeout": 10
+  },
+  {
+   "do": "hover",
+   "target": {
+    "selector": "[role=dialog] [role=tab]:has-text('Chave de acesso')"
+   },
+   "seconds": 0.8,
+   "at": 18.53,
+   "label": "aba Chave de acesso (sem preencher)",
+   "optional": true,
+   "timeout": 4
+  },
+  {
+   "do": "hover",
+   "target": {
+    "selector": "[role=dialog] [role=tab]:has-text('Arquivo XML')"
+   },
+   "seconds": 0.6,
+   "at": 20.35,
+   "label": "aba Arquivo XML",
+   "optional": true,
+   "timeout": 4
+  },
+  {
+   "do": "mark",
+   "name": "L3",
+   "at": 22.0
+  },
+  {
+   "do": "click",
+   "target": {
+    "selector": "[role=dialog] [role=tab]:has-text('Arquivo XML')"
+   },
+   "at": 23.13,
+   "label": "aba Arquivo XML"
+  },
+  {
+   "do": "upload",
+   "target": {
+    "selector": "[role=dialog] label:has-text('Selecione o XML')"
+   },
+   "file": "assets/NFe-3871-Cooperativa-Recomeco.xml",
+   "at": 24.7,
+   "label": "o XML da Cooperativa (NFe-3871-Cooperativa-Recomeco.xml)"
+  },
+  {
+   "do": "hover",
+   "target": {
+    "selector": "[role=dialog] :text-matches('^O destinatário do XML precisa ser')"
+   },
+   "seconds": 1.5,
+   "at": 28.83,
+   "label": "zoom: O destinatário do XML precisa ser o CNPJ selecionado nesta aba",
+   "optional": true,
+   "timeout": 4
+  },
+  {
+   "do": "eval",
+   "js": "(async()=>{const norm=t=>t.replace(/[\\s\\u00a0]+/g,' ').toLowerCase();const esp=[\"NFe-3871-Cooperativa-Recomeco.xml\", \"O destinatário do XML precisa ser o CNPJ selecionado nesta aba\"];let out='';for(let i=0;i<20;i++){const els=[...document.querySelectorAll(\"[role=dialog],[role=alertdialog]\")].filter(e=>!false||e.innerText.includes(\"\"));const el=true?els[els.length-1]:els[0];if(!el){out='DIFERENTE: sem elemento';}else{const t=norm(el.innerText);const falta=esp.filter(e=>!t.includes(norm(e)));if(!falta.length)return 'OK: '+esp.join(' | ');out='DIFERENTE: faltou '+JSON.stringify(falta)+' em: '+t.slice(0,240);}await new Promise(r=>setTimeout(r,300));}return out})()",
+   "label": "confere o arquivo e a dica do destinatário"
+  },
+  {
+   "do": "mark",
+   "name": "L4",
+   "at": 33.74
+  },
+  {
+   "do": "click",
+   "target": {
+    "selector": "[role=dialog] button:text-is('Importar nota')"
+   },
+   "at": 33.94,
+   "label": "Importar nota (janela)"
+  },
+  {
+   "do": "waitFor",
+   "text": "Nota importada",
    "timeout": 15
+  },
+  {
+   "do": "click",
+   "target": {
+    "selector": "[role=dialog] button:text-is('Concluir')"
+   },
+   "at": 37.76,
+   "label": "Concluir"
   },
   {
    "do": "waitFor",
@@ -138,17 +224,12 @@
    "timeout": 10
   },
   {
-   "do": "mark",
-   "name": "L3",
-   "at": 17.52
-  },
-  {
    "do": "hover",
    "target": {
     "selector": "main tbody tr:has-text('Cooperativa Recomeço')"
    },
-   "seconds": 1.2,
-   "at": 20.02,
+   "seconds": 0.15,
+   "at": 39.43,
    "label": "zoom: a linha Cooperativa Recomeço R$ 7.550,00",
    "optional": true,
    "timeout": 4
@@ -159,46 +240,16 @@
    "label": "confere Cooperativa importada pelo XML, R$ 7.550,00, Autorizada"
   },
   {
-   "do": "hover",
-   "target": {
-    "selector": "main tbody tr:has-text('Cooperativa Recomeço')"
-   },
-   "seconds": 0.15,
-   "at": 31.71,
-   "label": "a linha na lista com as outras",
-   "optional": true,
-   "timeout": 4
-  },
-  {
-   "do": "mark",
-   "name": "L4",
-   "at": 32.37
-  },
-  {
-   "do": "hover",
-   "target": {
-    "role": "button",
-    "name": "Importar nota recebida",
-    "exact": true,
-    "within": "main"
-   },
-   "seconds": 1.5,
-   "at": 35.7,
-   "label": "Importar nota (pela chave de acesso, sem clicar)",
-   "optional": true,
-   "timeout": 4
-  },
-  {
    "do": "mark",
    "name": "L5",
-   "at": 41.98
+   "at": 40.08
   },
   {
    "do": "click",
    "target": {
     "selector": "main tr:has-text('Cooperativa Recomeço') button[title='Ações']"
    },
-   "at": 42.28,
+   "at": 40.38,
    "label": "abre o menu da nota da Cooperativa"
   },
   {
@@ -207,7 +258,7 @@
     "role": "menuitem",
     "name": "Lançar compra…"
    },
-   "at": 42.96,
+   "at": 41.07,
    "label": "Lançar compra…",
    "noScroll": true
   },
@@ -222,7 +273,7 @@
     "selector": "[role=dialog] :text-matches('^Fornecedor:')"
    },
    "seconds": 0.77,
-   "at": 46.83,
+   "at": 44.94,
    "label": "Fornecedor: Cooperativa Recomeço por CNPJ/CPF",
    "optional": true,
    "timeout": 4
@@ -230,7 +281,7 @@
   {
    "do": "mark",
    "name": "L6",
-   "at": 48.55
+   "at": 46.66
   },
   {
    "do": "type",
@@ -241,7 +292,7 @@
    "noClick": true,
    "optional": true,
    "timeout": 4,
-   "at": 49.3,
+   "at": 47.41,
    "label": "zoom: ALUMINIO LATINHA, selo alta, Alumínio latinha"
   },
   {
@@ -251,7 +302,7 @@
     "nth": 0
    },
    "seconds": 0.15,
-   "at": 58.19,
+   "at": 56.3,
    "label": "selo alta",
    "optional": true,
    "timeout": 4
@@ -259,7 +310,7 @@
   {
    "do": "mark",
    "name": "L7",
-   "at": 58.7
+   "at": 56.81
   },
   {
    "do": "type",
@@ -270,7 +321,7 @@
    "noClick": true,
    "optional": true,
    "timeout": 4,
-   "at": 59.45,
+   "at": 57.56,
    "label": "zoom: PLASTICO PET PRENSADO, selo confira, Plástico PET"
   },
   {
@@ -280,7 +331,7 @@
     "nth": 0
    },
    "seconds": 1.0,
-   "at": 64.84,
+   "at": 62.95,
    "label": "selo confira",
    "optional": true,
    "timeout": 4
@@ -288,7 +339,7 @@
   {
    "do": "mark",
    "name": "L8",
-   "at": 70.59
+   "at": 68.7
   },
   {
    "do": "hover",
@@ -296,7 +347,7 @@
     "selector": "[role=dialog] :text-matches('A NF-e traz só o peso líquido')"
    },
    "seconds": 0.15,
-   "at": 72.56,
+   "at": 70.67,
    "label": "zoom: A NF-e traz só o peso líquido",
    "optional": true,
    "timeout": 4
@@ -307,7 +358,7 @@
     "selector": "[role=dialog] button:has-text('Conferir na tela de compra')"
    },
    "seconds": 1.5,
-   "at": 73.4,
+   "at": 71.5,
    "label": "Conferir na tela de compra (sem clicar)",
    "noScroll": true,
    "optional": true,
@@ -321,7 +372,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 93.73
+   "at": 91.83
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "name": "t16-cap15",
- "title": "T16 · Cap. 15 · A SEFAZ recusou a nota (narração ESTIMADA 150,5 s; marcas L1..L11 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
+ "title": "T16 · Cap. 15 · A SEFAZ recusou a nota (narração ESTIMADA 163,8 s; marcas L1..L11 = início de cada linha do roteiro; FAKE_NOW 2026-11-10T08:30:00-03:00; logado como Rafael Nogueira)",
  "seed": "t16-cap15",
  "pace": 0.5,
  "cps": 40,
@@ -11,13 +11,14 @@
  },
  "anonymous": true,
  "storage": {
-  "app_version": "1.60.39",
-  "notification_shown_version": "1.60.39",
+  "app_version": "1.60.45",
+  "notification_shown_version": "1.60.45",
   "pwa-install-dismissed": "true",
   "theme": "light",
   "daily-tasks-reminder-last-shown-34c36c63-0890-5e89-8963-7c77b7996908": "2026-11-10",
   "initial-preferences-set": "true",
-  "cato_adoption_nudge_38814e47-876a-5977-a5f7-53af364c17bb_34c36c63-0890-5e89-8963-7c77b7996908": "{\"count\":99,\"lastShownAt\":4102444800000}"
+  "cato_adoption_nudge_38814e47-876a-5977-a5f7-53af364c17bb_34c36c63-0890-5e89-8963-7c77b7996908": "{\"count\":99,\"lastShownAt\":4102444800000}",
+  "__mostrarAvisoVersao": "1"
  },
  "seedExtra": [
   "t16/inicio",
@@ -179,30 +180,41 @@
   {
    "do": "hover",
    "target": {
+    "selector": "[role=dialog] :text-matches('NCM inexistente .item 1: Alumínio perfil')"
+   },
+   "seconds": 1.2,
+   "at": 34.43,
+   "label": "o produto recusado: item 1: Alumínio perfil, NCM 7602.00.99 (1.60.44)",
+   "optional": true,
+   "timeout": 4
+  },
+  {
+   "do": "hover",
+   "target": {
     "selector": "[role=dialog] :text-matches('O que fazer')"
    },
    "seconds": 1.5,
-   "at": 36.41,
-   "label": "O que fazer: NCM inexistente em um dos itens",
+   "at": 37.17,
+   "label": "O que fazer: trocar o NCM no cadastro ou na nota",
    "optional": true,
    "timeout": 4
   },
   {
    "do": "eval",
-   "js": "(async()=>{const norm=t=>t.replace(/[\\s\\u00a0]+/g,' ').toLowerCase();const esp=[\"Cód. 778\", \"NCM inexistente em um dos itens\"];let out='';for(let i=0;i<20;i++){const els=[...document.querySelectorAll(\"[role=dialog],[role=alertdialog]\")].filter(e=>!false||e.innerText.includes(\"\"));const el=true?els[els.length-1]:els[0];if(!el){out='DIFERENTE: sem elemento';}else{const t=norm(el.innerText);const falta=esp.filter(e=>!t.includes(norm(e)));if(!falta.length)return 'OK: '+esp.join(' | ');out='DIFERENTE: faltou '+JSON.stringify(falta)+' em: '+t.slice(0,240);}await new Promise(r=>setTimeout(r,300));}return out})()",
-   "label": "confere Cód. 778 e a dica do NCM"
+   "js": "(async()=>{const norm=t=>t.replace(/[\\s\\u00a0]+/g,' ').toLowerCase();const esp=[\"Cód. 778\", \"item 1: Alumínio perfil, NCM 7602.00.99\", \"Troque o NCM desse produto\"];let out='';for(let i=0;i<20;i++){const els=[...document.querySelectorAll(\"[role=dialog],[role=alertdialog]\")].filter(e=>!false||e.innerText.includes(\"\"));const el=true?els[els.length-1]:els[0];if(!el){out='DIFERENTE: sem elemento';}else{const t=norm(el.innerText);const falta=esp.filter(e=>!t.includes(norm(e)));if(!falta.length)return 'OK: '+esp.join(' | ');out='DIFERENTE: faltou '+JSON.stringify(falta)+' em: '+t.slice(0,240);}await new Promise(r=>setTimeout(r,300));}return out})()",
+   "label": "confere Cód. 778, o produto e o NCM recusados e a dica nova (1.60.44)"
   },
   {
    "do": "mark",
    "name": "L4",
-   "at": 42.76
+   "at": 45.5
   },
   {
    "do": "click",
    "target": {
     "selector": "[role=dialog] button:has-text('Histórico')"
    },
-   "at": 46.07,
+   "at": 48.81,
    "label": "Histórico (no alto do Visualizar)"
   },
   {
@@ -216,7 +228,7 @@
     "selector": "[role=dialog] :text-is('Transmissão do documento fiscal')"
    },
    "seconds": 0.15,
-   "at": 48.75,
+   "at": 51.49,
    "label": "Transmissão do documento fiscal (Registro)",
    "optional": true,
    "timeout": 4
@@ -227,7 +239,7 @@
     "selector": "[role=dialog] :text-is('Documento rejeitado')"
    },
    "seconds": 0.8,
-   "at": 49.59,
+   "at": 52.32,
    "label": "Documento rejeitado (Erro)",
    "optional": true,
    "timeout": 4
@@ -243,7 +255,7 @@
     "selector": "[role=dialog] button:text-is('Fechar')",
     "nth": -1
    },
-   "at": 51.74,
+   "at": 54.48,
    "label": "fecha o Histórico (Fechar)"
   },
   {
@@ -280,7 +292,7 @@
   {
    "do": "mark",
    "name": "L5",
-   "at": 52.44
+   "at": 55.18
   },
   {
    "do": "hover",
@@ -288,7 +300,7 @@
     "selector": "main tbody tr:has-text('#1252') td:last-child button"
    },
    "seconds": 0.4,
-   "at": 52.97,
+   "at": 55.7,
    "label": "abre o menu da 1252",
    "noScroll": true,
    "optional": true,
@@ -301,7 +313,7 @@
     "name": "Editar e reenviar (mesmo número)"
    },
    "seconds": 0.8,
-   "at": 56.16,
+   "at": 58.89,
    "label": "zoom: Editar e reenviar (mesmo número)",
    "noScroll": true,
    "optional": true,
@@ -314,7 +326,7 @@
     "name": "Editar e reemitir com novo número"
    },
    "seconds": 1.0,
-   "at": 59.05,
+   "at": 61.78,
    "label": "Editar e reemitir com novo número",
    "noScroll": true,
    "optional": true,
@@ -323,7 +335,7 @@
   {
    "do": "mark",
    "name": "L6",
-   "at": 66.39
+   "at": 69.12
   },
   {
    "do": "hover",
@@ -332,7 +344,7 @@
     "name": "Inutilizar numeração"
    },
    "seconds": 1.5,
-   "at": 72.61,
+   "at": 75.34,
    "label": "zoom: Inutilizar numeração (sem clicar)",
    "noScroll": true,
    "optional": true,
@@ -356,7 +368,7 @@
   {
    "do": "mark",
    "name": "L7",
-   "at": 76.68
+   "at": 79.42
   },
   {
    "do": "click",
@@ -364,7 +376,7 @@
     "role": "menuitem",
     "name": "Editar e reenviar (mesmo número)"
    },
-   "at": 77.41,
+   "at": 80.15,
    "label": "Editar e reenviar (mesmo número)",
    "noScroll": true
   },
@@ -379,7 +391,7 @@
     "selector": "[role=dialog] :text-matches('^Reemissão com mesmo número')"
    },
    "seconds": 1.0,
-   "at": 81.23,
+   "at": 84.27,
    "label": "zoom: Reemissão com mesmo número: nº 1252",
    "optional": true,
    "timeout": 4
@@ -387,68 +399,82 @@
   {
    "do": "hover",
    "target": {
-    "selector": "[role=dialog] :text-matches('Esta nota será reemitida como')"
+    "selector": "[data-testid=nfe-ncm-rejection-banner-line]"
    },
-   "seconds": 1.0,
-   "at": 85.33,
-   "label": "Esta nota será reemitida como Série 1 / Nº 1252",
+   "seconds": 1.5,
+   "at": 87.38,
+   "label": "a faixa aponta o produto: O NCM de Alumínio perfil foi atualizado pelo cadastro do material (1.60.44)",
    "optional": true,
    "timeout": 4
   },
   {
    "do": "eval",
-   "js": "(async()=>{const norm=t=>t.replace(/[\\s\\u00a0]+/g,' ').toLowerCase();const esp=[\"Reemitir NF-e de Saída\", \"Série 1 / Nº 1252\"];let out='';for(let i=0;i<20;i++){const els=[...document.querySelectorAll(\"[role=dialog],[role=alertdialog]\")].filter(e=>!false||e.innerText.includes(\"\"));const el=true?els[els.length-1]:els[0];if(!el){out='DIFERENTE: sem elemento';}else{const t=norm(el.innerText);const falta=esp.filter(e=>!t.includes(norm(e)));if(!falta.length)return 'OK: '+esp.join(' | ');out='DIFERENTE: faltou '+JSON.stringify(falta)+' em: '+t.slice(0,240);}await new Promise(r=>setTimeout(r,300));}return out})()",
-   "label": "confere reemissão como Série 1 / Nº 1252"
+   "js": "(async()=>{const norm=t=>t.replace(/[\\s\\u00a0]+/g,' ').toLowerCase();const esp=[\"Série 1 / Nº 1252\", \"O NCM de Alumínio perfil foi atualizado pelo cadastro do material (a SEFAZ recusou 7602.00.99)\"];let out='';for(let i=0;i<20;i++){const els=[...document.querySelectorAll(\"[role=dialog],[role=alertdialog]\")].filter(e=>!false||e.innerText.includes(\"\"));const el=true?els[els.length-1]:els[0];if(!el){out='DIFERENTE: sem elemento';}else{const t=norm(el.innerText);const falta=esp.filter(e=>!t.includes(norm(e)));if(!falta.length)return 'OK: '+esp.join(' | ');out='DIFERENTE: faltou '+JSON.stringify(falta)+' em: '+t.slice(0,240);}await new Promise(r=>setTimeout(r,300));}return out})()",
+   "label": "confere reemissão nº 1252 e a faixa do NCM atualizado pelo cadastro"
   },
   {
    "do": "mark",
    "name": "L8",
-   "at": 89.71
+   "at": 93.89
   },
   {
    "do": "click",
    "target": {
     "selector": "[role=dialog] button:text-is('Itens')"
    },
-   "at": 90.71,
+   "at": 94.89,
    "label": "aba Itens"
   },
   {
-   "do": "click",
+   "do": "eval",
+   "js": "(async()=>{const rolagem=(el)=>{let c=el&&el.parentElement;while(c&&c!==document.body){const s=getComputedStyle(c);if(/(auto|scroll)/.test(s.overflowY)&&c.scrollHeight>c.clientHeight+4)return c;c=c.parentElement;}return null};const el=[...document.querySelectorAll(\"[data-testid=nfe-item-ncm-rejection-notice]\")].filter(e=>e.offsetParent)[0];if(!el)return 'SEM ALVO';const c=rolagem(el);if(!c)return 'SEM ROLAGEM';let dy=Math.round(el.getBoundingClientRect().top-560);const y0=c.scrollTop;dy=Math.max(-y0,Math.min(c.scrollHeight-c.clientHeight-y0,dy));if(Math.abs(dy)<3)return 'ok';await new Promise(res=>{const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/700),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;c.scrollTop=y0+dy*e;p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});return Math.round(el.getBoundingClientRect().top)})()",
+   "at": 95.25,
+   "label": "rola até a linha do alumínio"
+  },
+  {
+   "do": "hover",
+   "target": {
+    "selector": "[data-testid=nfe-item-ncm-rejection-notice]"
+   },
+   "seconds": 1.5,
+   "at": 97.22,
+   "label": "zoom: a linha marcada: NCM atualizado pelo cadastro do material (a SEFAZ recusou 7602.00.99). Confira antes de enviar.",
+   "optional": true,
+   "timeout": 4
+  },
+  {
+   "do": "hover",
    "target": {
     "selector": "[role=dialog] input[placeholder='0000.00.00']",
-    "nth": 1
+    "nth": -1
    },
-   "at": 91.05,
-   "label": "zoom: NCM 7602.00.99 (clique no campo)"
-  },
-  {
-   "do": "press",
-   "key": "Control+A",
-   "label": "seleciona o NCM errado"
-  },
-  {
-   "do": "eval",
-   "js": "(()=>{const e=document.activeElement;if(!e||!/^(INPUT|TEXTAREA)$/.test(e.tagName))return 'SEM ALVO (nada em foco)';document.execCommand('insertText',false,\"76020000\");return e.value})()",
-   "at": 95.49,
-   "label": "NCM 7602.00.00 (colado de uma vez: digitando, o selo acusaria NCM inválido no meio)"
+   "seconds": 1.0,
+   "at": 103.3,
+   "label": "o NCM do cadastro na linha: 7602.00.00",
+   "optional": true,
+   "timeout": 4
   },
   {
    "do": "eval",
    "js": "(async()=>{const esp=[\"7602.00.00\"];let out='';for(let i=0;i<12;i++){const v=[...document.querySelectorAll(\"[role=dialog]\"+' input, '+\"[role=dialog]\"+' textarea')].map(e=>e.value).join(' | ');const falta=esp.filter(e=>!v.includes(e));if(!falta.length)return 'OK: '+esp.join(' | ');out='DIFERENTE: faltou '+JSON.stringify(falta)+' em: '+v.slice(0,260);await new Promise(r=>setTimeout(r,300));}return out})()",
-   "label": "confere NCM corrigido"
+   "label": "confere NCM do cadastro na linha (sem digitar)"
+  },
+  {
+   "do": "eval",
+   "js": "(async()=>{const norm=t=>t.replace(/[\\s\\u00a0]+/g,' ').toLowerCase();const esp=[\"NCM atualizado pelo cadastro do material (a SEFAZ recusou 7602.00.99). Confira antes de enviar.\"];let out='';for(let i=0;i<20;i++){const els=[...document.querySelectorAll(\"[role=dialog],[role=alertdialog]\")].filter(e=>!false||e.innerText.includes(\"\"));const el=true?els[els.length-1]:els[0];if(!el){out='DIFERENTE: sem elemento';}else{const t=norm(el.innerText);const falta=esp.filter(e=>!t.includes(norm(e)));if(!falta.length)return 'OK: '+esp.join(' | ');out='DIFERENTE: faltou '+JSON.stringify(falta)+' em: '+t.slice(0,240);}await new Promise(r=>setTimeout(r,300));}return out})()",
+   "label": "confere aviso da linha"
   },
   {
    "do": "mark",
    "name": "L9",
-   "at": 102.89
+   "at": 116.18
   },
   {
    "do": "click",
    "target": {
     "selector": "[role=dialog] button:text-is('Reemitir NF-e')"
    },
-   "at": 103.77,
+   "at": 117.06,
    "label": "Reemitir NF-e",
    "noScroll": true
   },
@@ -478,7 +504,7 @@
     "selector": "main tbody tr:has-text('#1252') td:has-text('Autorizada')"
    },
    "seconds": 0.15,
-   "at": 109.72,
+   "at": 123.01,
    "label": "#1252 Autorizada",
    "optional": true,
    "timeout": 4
@@ -486,12 +512,12 @@
   {
    "do": "mark",
    "name": "L10",
-   "at": 110.68
+   "at": 123.97
   },
   {
    "do": "mark",
    "name": "L11",
-   "at": 135.25
+   "at": 148.54
   },
   {
    "do": "eval",
@@ -501,7 +527,7 @@
   {
    "do": "mark",
    "name": "FIM",
-   "at": 150.49
+   "at": 163.78
   }
  ]
 }

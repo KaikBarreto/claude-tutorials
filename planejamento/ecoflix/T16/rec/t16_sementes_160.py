@@ -41,7 +41,10 @@ def rejeitada():
         'fiscal_status_confirmation': {'status': 'rejected', 'key': chave, 'environment': '1', 'cstat': '778', 'source': 'sefaz_xml',
                                        'observed_at': Z},
     })
-    item.update({'id': iid, 'invoice_id': nid, 'ncm': '76020099', 'quantity': 150, 'total_price': 1560, 'created_at': Z})
+    # 1.60.44+: a emissão carimba invoice_items.nfe_item_number (o nItem transmitido); a recusa 778 aponta o item 1 e a tela
+    # nomeia o produto ('item 1: Alumínio perfil, NCM 7602.00.99') e marca a linha na nota reaberta
+    item.update({'id': iid, 'invoice_id': nid, 'ncm': '76020099', 'quantity': 150, 'total_price': 1560, 'created_at': Z,
+                 'nfe_item_number': 1})
     emp = nota['company_id']
     ev = [
         {'id': '@id:t16.nota1252.ev1', 'company_id': emp, 'invoice_id': nid, 'event_type': 'emissao', 'status': 'enviado',
@@ -49,7 +52,7 @@ def rejeitada():
         {'id': '@id:t16.nota1252.ev2', 'company_id': emp, 'invoice_id': nid, 'event_type': 'rejeicao', 'status': 'error',
          'message': MSG, 'payload': None, 'plugnotas_response': None, 'created_at': '2026-11-10T11:30:00.500Z'},
     ]
-    return {'_doc': 'T16 (1.60.10) · a NF-e 1252 da Serra Fina já recusada pela SEFAZ (778, NCM 7602.00.99 no item), com o Histórico. '
+    return {'_doc': 'T16 (1.60.10; nItem carimbado desde o 1.60.45) · a NF-e 1252 da Serra Fina já recusada pela SEFAZ (778, NCM 7602.00.99 no item 1), com o Histórico. '
                     'Partida do capítulo da rejeição. Gerado por rec/t16/t16_sementes_160.py rejeitada.',
             'invoices': [nota], 'invoice_items': [item], 'nfe_events': ev}
 
