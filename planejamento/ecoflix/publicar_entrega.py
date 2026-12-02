@@ -97,6 +97,15 @@ def main():
             time.sleep(1)
         if mesma(mp4, alvo):
             linhas.append(f"{nome}  ({duracao(mp4)}){extra}")
+    # aulas já entregues cujo $TUT_HOME sumiu (troca de contêiner de 02/12): vale o que está na pasta de entrega,
+    # senão o LEIA-ME ficava só com as aulas que ainda têm pasta local
+    feitas = {l.split("  (")[0] for l in linhas}
+    for pasta in sorted(DEST.glob("EcoFlix T[0-9][0-9] - *")):
+        alvo = pasta / f"{pasta.name}.mp4"
+        if pasta.is_dir() and pasta.name not in feitas and alvo.exists():
+            vert = pasta / f"{pasta.name} (vertical).mp4"
+            linhas.append(f"{pasta.name}  ({duracao(alvo)})" + ("  + vertical 9:16" if vert.exists() else ""))
+    linhas.sort()
     (DEST / "LEIA-ME.txt").write_text(
         "Aulas EcoFlix prontas para subir (1080p, com legendas .srt e .vtt).\n"
         "Cada pasta tem o vídeo e as legendas da aula.\n\n" + "\n".join(linhas) + "\n", encoding="utf-8")

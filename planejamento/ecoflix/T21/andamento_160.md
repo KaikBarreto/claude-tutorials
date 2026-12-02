@@ -132,3 +132,12 @@ O overlay da T21 (`$TUT_HOME/rec/t21/overlay/`) tinha se perdido por nunca ter i
 - **ensaio.py:** aceita sufixo `NNb`; cria `_ens/arquivos` (link) para os passos `upload`.
 - **Não reproduzido:** "Ver itens e tributos" (o app não renderiza `CatoFiscalDetails`); rótulos dos cartões seguem o código do app, não o roteiro.md; `capNN.json` gerados com fala estimada (a voz real regera).
 - `copiar_robos.py` rodado: `T21/rec/overlay/` criado, 37 arquivos; sem commit.
+
+## 02/12 · fechamento
+- Aula final: 17:46,7 (1066,7 s), 1920x1080, -16,4 LUFS, pico real -3,9 dBTP, 360 legendas. Varredura de tela parada: nenhum trecho branco de 3 s ou mais. Maior trecho sem zoom/destaque/ilustração: 17,3 s (cap12), abaixo de 20 s.
+- Voz real 1.60.22 (19 MP3) processada sem palavra trocada; respiros inseridos nos cap03, 04, 05, 06, 08, 09, 10, 11, 12, 13, 15 e 16 (originais em narracao/emendas/capNN.orig.json) e gravações refeitas com gerar.py ajustado (cap01, 03, 04, 15).
+- Costuras: cap02 e cap15 com o corte do Marcos no lugar da janela parada (originais em rec/t21/_fontes); cap17 é montagem de trechos dos outros capítulos (t21_costura17.py).
+- Ilustrações v3: 7 renderizadas (comprovante real da compra #1759 rasterizado do PDF do cap07) mais o cartão do próximo tutorial. ilu06 com 5 piscadas pequenas, aceitas.
+- Mix: aula de 17,7 min estourava a memória em music_bed.py/mix.py; usadas cópias float32 (t21/edit/t21_music_bed.py, t21_mix.py, MIX_PY no finish.py). Vale levar para a skill.
+- Achados para MELHORIAS: lucide-static perdeu o node_modules na troca de contêiner (instalado em t21/edit/cenas); gestos residuais cap03 1,14, cap04 L1 1,10, cap14 FIM 1,03, cap15 0,85; ASR fraco só em números e DANFE.
+- Prévia 720p: 27,4 MiB em entrega_previa. Entrega copiada para /mnt/attach/outputs/EcoFlix/EcoFlix T21 - Cato, o assistente/ (mp4, srt, vtt). publicar_entrega.py não rodado.
