@@ -3,6 +3,7 @@
 # 28/11 (app 1.60.39): cap04 L6 e cap23 L2, L3, L4 (nova) e L8 trocados à mão, junto com o roteiro.md (andamento_160.md).
 # 02/12 (app 1.60.45): cap15 L3, L7 e L8 (recusa por NCM com o produto, nota reaberta marcada) e cap23 L2, L3 e L4 (Importar nota com a
 # aba Arquivo XML: o Importar XML saiu da aba NF-e) trocados à mão, junto com o roteiro.md (andamento_160.md, seção "02/12 · 1.60.45").
+# 02/12 (voz real 1.60.45): cap23 L5 "com um material" -> "com o material", como a voz disse (a legenda segue a fala; mesmo sentido).
 # Trocas de pronúncia usadas (legenda -> fala; tabela do PERFIL de 10/11 01:20, com o IPA de NF-e, NFS-e e ICMS):
 #   Fiscal & Ambiental -> "Fiscal e Ambiental" | EcoSistema -> "Ecossistema" | NFS-e -> "/ˈẽːniˈɛːfiˈɛːsiˈeː/" | SEFAZ -> "sefás" | DANFE -> "dânfi" | NF-e -> "/ˈẽniˈɛfiˈe/" | CFOP -> "cê-éfe-ó-pê" | ICMS -> "/iˈseˈɛmiˈɛːsːi/" | CC-e -> "cê-cê-ê" | NCM -> "ene-cê-ême" | MTR -> "ême-tê-érre" | CDF -> "cê-dê-éfe" | XML -> "xis-ême-éle" | PDF -> "pê-dê-éfe" | DRE -> "dê-érri-ê" | pfx -> "pê-éfe-xis" | IBS -> "i-bê-ésse" | CBS -> "cê-bê-ésse" | A1 -> "á-um"
 # Novas desta aula (testar num trecho curto antes da voz): CC-e, A1, pfx, IBS, CBS, Fiscal & Ambiental.
@@ -200,7 +201,7 @@ Clico em Importar nota. Dá pra trazer a nota pelos quarenta e quatro números d
 Vou na aba Arquivo xis-ême-éle e escolho o arquivo da cooperativa. A tela lembra: o destinatário do xis-ême-éle tem que ser o CNPJ da Recicla Vale.
 Importar nota. Pronto: nota importada, e ela entra na lista com as outras.
 Agora, Lançar compra. O sistema lê o xis-ême-éle e acha o fornecedor pelo CNPJ.
-E casa cada item com um material do cadastro. A latinha do xis-ême-éle tem o mesmo nome do material, então a confiança é alta.
+E casa cada item com o material do cadastro. A latinha do xis-ême-éle tem o mesmo nome do material, então a confiança é alta.
 O PET prensado tem palavras em comum com o Plástico PET, e o selo pede pra conferir. Quando a confiança é baixa, o material fica pra você escolher.
 A nota traz só o peso líquido. E Conferir na tela de compra leva os itens pra tela de Compra, onde você confere os valores e escolhe como pagou. No mesmo menu, a nota recebida também pode virar despesa ou ir pro saldo do fornecedor. No próximo tutorial, esta nota vira compra.""",
 24: """Pronto! Recapitulando: a gente subiu o certificado á-um, preencheu a empresa e os impostos no Lucro Real e criou um cenário, sempre com o que o contador passou.
