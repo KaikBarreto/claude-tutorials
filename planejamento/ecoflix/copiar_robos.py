@@ -36,6 +36,18 @@ for aula in sorted(os.listdir(rec)):
         if f.endswith(('.actions.json', '.telemetry.json')) or os.path.getsize(p) > 2_000_000:
             continue
         n += copia(p, os.path.join(dst, f))
+    # subpastas de código da aula (overlay/ com handlers próprios, etc.): a T21 perdeu o overlay do Cato na troca do
+    # contêiner de 02/12 porque só o nível de cima era copiado
+    for sub in sorted(os.listdir(os.path.join(rec, aula))):
+        base = os.path.join(rec, aula, sub)
+        if not os.path.isdir(base) or sub.startswith(('_', '.')) or sub in MOLDE or sub in ('arquivos', 'node_modules'):
+            continue
+        for raiz, dirs, arqs in os.walk(base):
+            dirs[:] = [d for d in dirs if d not in ('node_modules', '.runtime') and not d.startswith('_')]
+            for f in arqs:
+                p = os.path.join(raiz, f)
+                if f.endswith(TEXTO) and not f.endswith(('.actions.json', '.telemetry.json')) and os.path.getsize(p) <= 2_000_000:
+                    n += copia(p, os.path.join(dst, os.path.relpath(p, os.path.join(rec, aula))))
 mundo = os.path.join(rec, 'mundo')
 for raiz, dirs, arqs in os.walk(mundo):
     dirs[:] = [d for d in dirs if d not in ('node_modules', '.runtime')]
