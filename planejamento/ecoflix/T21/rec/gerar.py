@@ -616,7 +616,7 @@ def cap01():
     c = Cap(1, S_BASE, pace=0.6, mostrar_cato=True)
     chave = f'cato_adoption_nudge_{EMPRESA}_{RAFAEL}'
     c.mark(1)
-    c.hover(FAB, seconds=2.2, at=c.A(1, 'botão', 0.7), label='ZOOM botão redondo do Cato (Abrir o Cato)', noScroll=True)
+    c.hover(FAB, seconds=1.5, at=c.A(1, 'botão', 0.7), label='ZOOM botão redondo do Cato (Abrir o Cato)', noScroll=True)
     c.rolar(0, at=c.A(1, 'qualquer', 0.3), ponto=(520, 470), duration=0.8, label='cursor solta o botão (em qualquer tela)')
     c.mark(2)
     # o balão de dica nasce 15 s depois de o botão montar e some em 11 s: a ilustração (L2) esconde a tela, então a página recarrega
@@ -626,8 +626,8 @@ def cap01():
     c.waitfor(selector='button[aria-label="Abrir o Cato"]', timeout=30)
     c.mark(3)
     c.add({'do': 'clock', 'forward': '00:00:16', 'at': round(c.L(3) - 0.5, 2), 'label': 'avança o relógio: o balão de dica aparece'})
-    c.hover(SEL('[role=status]:has-text("Abrir Cato")'), seconds=1.0, at=c.A(3, 'dica', 0.3), label='balão de dica do Cato', noScroll=True, optional=True, timeout=6)
-    c.hover(SEL('button[aria-label="Fechar dica do Cato"]'), seconds=1.2, at=c.A(3, 'xis', 0.6), label='ZOOM xis Fechar dica do Cato (sem clicar)', noScroll=True, optional=True, timeout=4)
+    c.hover(SEL('[role=status]:has-text("Abrir Cato")'), seconds=0.7, at=c.A(3, 'dica', 0.3), label='balão de dica do Cato', noScroll=True, optional=True, timeout=6)
+    c.hover(SEL('button[aria-label="Fechar dica do Cato"]'), seconds=0.5, at=c.A(3, 'fechar', 0.0), label='ZOOM xis Fechar dica do Cato (sem clicar)', noScroll=True, optional=True, timeout=4)
     c.mark(4)
     c.add({'do': 'goto', 'url': '/configuracoes?tab=users', 'at': round(c.L(4) - 0.2, 2), 'label': 'Usuários e Permissões'})
     c.waitfor(text='Marcos Antunes', timeout=20)
@@ -701,10 +701,10 @@ def cap03():
     MEM = '[role=dialog]:has-text("Memória do Cato")'
     c.mark(1)
     c.click(FAB, at=0.25, label='abre o Cato', noScroll=True)
-    c.add({'do': 'eval', 'label': 'garante a janela de memória aberta', 'js': "(async()=>{const has=()=>document.body.innerText.includes('Quer que o Cato lembre de você?');await new Promise(r=>setTimeout(r,700));if(has())return 'ok';"
+    c.add({'do': 'eval', 'label': 'garante a janela de memória aberta', 'js': "(async()=>{const has=()=>document.body.innerText.includes('Quer que o Cato lembre de você?');await new Promise(r=>setTimeout(r,250));if(has())return 'ok';"
            "const b=document.querySelector('button[aria-label^=\"Abrir\"][aria-label*=\"Cato\"]');if(b)b.click();for(let i=0;i<24;i++){await new Promise(r=>setTimeout(r,250));if(has())return 'abriu no segundo toque'}return 'SEM ALVO: janela de memória'})()"})
     c.waitfor(text='Quer que o Cato lembre de você?', timeout=8)
-    c.hover(TXT('Quer que o Cato lembre de você?'), seconds=1.0, at=c.A(1, 'pergunta', 0.6), label='janela Quer que o Cato lembre de você?', optional=True)
+    c.hover(TXT('Quer que o Cato lembre de você?'), seconds=0.4, at=c.A(1, 'pergunta', 0.4), label='janela Quer que o Cato lembre de você?', optional=True)
     c.mark(2)
     c.hover(TXTP('Ele guarda apenas preferências declaradas', within=DLG), seconds=2.5, at=c.A(2, 'guarda', 0.6), label='ZOOM Ele guarda apenas preferências declaradas e assuntos recentes. Saldos, preços e quantidades são sempre consultados novamente no sistema.')
     c.mark(3)
@@ -716,13 +716,13 @@ def cap03():
     c.waitfor(gone=DLG, timeout=8)
     c.mark(5)
     c.click(NO_PAINEL('[role=toolbar] button:has-text("Memória")'), at=c.A(5, 'Memória', 0.8), label='botão Memória (embaixo do painel)', noScroll=True)
-    c.add({'do': 'eval', 'label': 'garante a janela Memória do Cato aberta', 'js': "(async()=>{const has=()=>[...document.querySelectorAll('[role=dialog]')].some(e=>/Memória do Cato/.test(e.innerText||''));await new Promise(r=>setTimeout(r,600));if(has())return 'ok';"
+    c.add({'do': 'eval', 'label': 'garante a janela Memória do Cato aberta', 'js': "(async()=>{const has=()=>[...document.querySelectorAll('[role=dialog]')].some(e=>/Memória do Cato/.test(e.innerText||''));await new Promise(r=>setTimeout(r,200));if(has())return 'ok';"
            "const b=[...document.querySelectorAll('[role=toolbar] button')].find(x=>/Memória/.test(x.innerText));if(!b)return 'SEM ALVO: Memória';"
            "b.click();for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,250));if(has())return 'abriu no segundo toque'}return 'SEM ALVO: Memória do Cato'})()"})
     c.waitfor(text='Memória do Cato', timeout=8)
-    c.hover(TXT('Lembrar entre conversas'), seconds=0.6, at=c.A(5, 'embaixo', 0.0), label='Memória do Cato, aba Minha memória, chave Lembrar entre conversas', optional=True)
-    c.click(SEL(f'{MEM} button:has-text("Adicionar nota")'), at=c.A(5, 'escrever', 0.6), label='Adicionar nota')
-    c.type(SEL('#cato-memory-note'), 'Prefiro os valores em tabela, do maior para o menor.', at=c.A(5, 'escrever', -0.1), label='digita a nota', cps=50)
+    c.hover(TXT('Lembrar entre conversas'), seconds=0.2, at=c.A(5, 'embaixo', 0.0), label='Memória do Cato, aba Minha memória, chave Lembrar entre conversas', optional=True)
+    c.click(SEL(f'{MEM} button:has-text("Adicionar nota")'), at=c.A(5, 'escrever', 0.2), label='Adicionar nota')
+    c.type(SEL('#cato-memory-note'), 'Prefiro os valores em tabela, do maior para o menor.', at=c.A(5, 'escrever', -0.1), label='digita a nota', cps=160)
     c.click(SEL(f'{MEM} button:has-text("Salvar nota")'), at=c.A(5, 'uma', 0.3, nth=1), label='Salvar nota')
     c.waitfor(text='Prefiro os valores em tabela', timeout=8)
     c.hover(SEL(f'{MEM} button:has-text("Apagar toda a minha memória")'), seconds=0.6, at=c.A(5, 'tudo', 0.6, nth=1), label='Apagar toda a minha memória (sem clicar)', optional=True)
@@ -744,7 +744,7 @@ def cap04():
     c.click(FAB, at=0.25, label='abre o Cato (o painel abre à direita)', noScroll=True)
     c.waitfor(text='Pergunte o que quiser sobre seu negócio', timeout=8)
     c.ev("JSON.stringify({rota:location.pathname,prontas:[...document.querySelectorAll('%s button')].map(b=>b.innerText.trim()).filter(t=>t.endsWith('?')).slice(0,6)})" % PAINEL.replace('"', '\\"'), label='as perguntas prontas da tela')
-    c.hover(PRONTA(0), seconds=0.3, at=c.A(1, 'painel', 0.6), label='as quatro perguntas prontas (1ª)')
+    c.hover(PRONTA(0), seconds=0.3, at=c.A(1, 'painel', 1.3), label='as quatro perguntas prontas (1ª)')
     c.ev("(async()=>{const b=document.querySelector('button[aria-label=\"Próximo em Sugestões para começar\"]');if(!b)return 'SEM ALVO: seta do carrossel';"
          "for(let i=0;i<3;i++){if(!b.disabled)b.click();await new Promise(r=>setTimeout(r,420))}return 'quarta pergunta à vista'})()",
          at=c.A(1, 'prontas', 2.2), label='o carrossel passa até a 4ª pergunta pronta')
@@ -762,8 +762,8 @@ def cap04():
          "b.click();for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,250));if(has())return 'abriu no segundo toque'}return 'SEM ALVO: Suas conversas'})()",
          label='garante Suas conversas aberta')
     c.press('Escape', at=c.A(3, 'nova', 0.7), label='fecha Suas conversas', optional=True)
-    c.hover(SEL(f'{PAINEL} [role=toolbar] button[aria-label="Nova conversa"]'), seconds=0.5, at=c.A(3, 'nova', 0.4), label='botão Nova (nova conversa)', noScroll=True)
-    c.hover(SEL(f'{PAINEL} [role=toolbar] button:has-text("Memória")'), seconds=0.8, at=c.A(3, 'memória', 0.6), label='botão Memória', noScroll=True)
+    c.hover(SEL(f'{PAINEL} [role=toolbar] button[aria-label="Nova conversa"]'), seconds=0.3, at=c.A(3, 'começar', 0.3), label='botão Nova (nova conversa)', noScroll=True)
+    c.hover(SEL(f'{PAINEL} [role=toolbar] button:has-text("Memória")'), seconds=0.4, at=c.A(3, 'nova', 0.2), label='botão Memória', noScroll=True)
     c.mark(4)
     c.click(SEL(f'{PAINEL} button[aria-label="Mais opções do Cato"]'), at=c.A(4, 'pontinhos', 0.8), label='três pontinhos (Mais opções do Cato)', noScroll=True)
     c.waitfor(text='Acompanhar pedidos', timeout=6)
@@ -1185,8 +1185,7 @@ def cap15():
     c.waitfor(text='Marcos Antunes', timeout=20)
     c.add({'do': 'eval', 'label': 'o painel do Cato volta fechado depois de recarregar', 'js': "(async()=>{for(let i=0;i<6;i++){const b=document.querySelector('button[aria-label=\"Fechar o Cato\"]');if(!b)return 'painel fechado';b.click();await new Promise(r=>setTimeout(r,400))}return 'painel fechado'})()"})
     c.click(TXT('Marcos Antunes'), at=c.A(4, 'quem', 0.8), label='escolhe Marcos Antunes na lista')
-    c.waitfor(text='Permissões concedidas', timeout=2, optional=True)
-    c.add({'do': 'eval', 'label': 'garante o detalhe do Marcos aberto', 'js': "(async()=>{const has=()=>document.body.innerText.includes('Permissões concedidas');if(has())return 'ok';"
+    c.add({'do': 'eval', 'label': 'garante o detalhe do Marcos aberto', 'js': "(async()=>{const has=()=>document.body.innerText.includes('Permissões concedidas');await new Promise(r=>setTimeout(r,500));if(has())return 'ok';"
            "const e=[...document.querySelectorAll('button,[role=button],div,li')].filter(x=>x.children.length<8&&/Marcos Antunes/.test(x.innerText||'')&&x.innerText.length<80).pop();if(!e)return 'SEM ALVO: linha do Marcos';"
            "e.click();for(let i=0;i<24;i++){await new Promise(r=>setTimeout(r,250));if(has())return 'abriu no segundo toque'}return 'SEM ALVO: detalhe do Marcos'})()"})
     c.click(BTN('Editar'), at=c.A(4, 'restrição', 0.8), label='Editar (permissões do Marcos)')
