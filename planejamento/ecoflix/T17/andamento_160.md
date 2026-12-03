@@ -202,3 +202,26 @@ relatório `_ens/ens1202.txt` e `ens1202b.txt`).
   edição (acelerar) ou a fala da L13 ganhar uma frase. Não mexi na fala.
 - Os caps 19 e 20 são só ilustração/montagem (1 a 2 passos, tela parada): ok.
 - Nenhuma fala mudou; nenhuma proposta nova.
+
+## 03/12 · fechamento
+**Gravação final com a voz real (1.60.45 na 8081, instância 54317):** 21 capítulos, **0 passo falho, 0 DIFERENTE, 0 SEM ALVO**, todos com maxLate < 0,8 (cap00 0,76; 01 0,45;
+02 0,71; 03 0,10; 04 0,75; 05 0,25; 06 0,54; 07 0,14; 08 0,32; 09 0,07; 10 0,38; 11 0,69; 12 0,65; 13 0,39; 14 0,09; 15 0,66; 16 0,48; 17 0,76; 18 0,66; 19 0,12; 20 0,10).
+O "DIFERENTE 1" de cada linha do `final.log` era só a contagem da linha de cabeçalho do resumo ("conferências tela x fala: N feitas, 0 DIFERENTE(S)"): nenhuma conferência divergiu.
+O TimeoutError do cap01 (00:20) era o `/login` do aquecimento com o app ainda subindo; com a 8081 de pé, a mesma gravação passou.
+**Respiros** (`pausas.py`, pontos em s da narração original; nenhuma fala mudou): cap01 `1.44:0.9`; cap03 `0.0:1.3`, com a aba Manifestos saindo em `at=0.2` (a aba custa 2,3 s e a fala já
+chegava em "Configurações"; o respiro no começo só vale porque o clique sai antes da primeira palavra; mark L1 em 0); cap05 `16.04:1.8 17.48:1.6 27.85:1.8 29.33:1.2 34.81:4.0` (mais o
+`menu` 2,4 e `noScroll` nos hovers das Ações, do dia anterior); cap06 `9.52:1.3` (+ `A(2,'menu',2.0)`); cap14 `8.76:1.0`; cap16 `33.90:1.3` com o clique em "Cobre mel" ancorado em
+"devolução?" (o filtro leva ~3 s e a fala "Fundição ... quarenta" tem 2 s). O `pausas.py` recusa ponto dentro de voz (energia > -60 dB): onde só havia vão assim, o respiro foi para o começo
+do capítulo e o passo lento passou a sair antes da fala. Lição: respiro antes de dois passos ancorados em palavras próximas os desloca juntos; para ganhar tempo, o respiro tem de cair ENTRE eles
+ou o primeiro passo tem de sair mais cedo.
+**cap08 L14:** a NFS-e fica Autorizada em ~107,4 s (a fala volta em 108,2); `acelera [[103.6, 107.2, 4]]` no `out/ajustes.json` cobre a espera (voz em silêncio) sem mudar a fala.
+**Câmera:** cap04 (clique em "Veículo", 90% visível) e cap08 (tecla Escape, 45%) reprovavam a checagem; `camera.depth 1.6` nos dois (1,8 no resto). Zooms extras nos 3 trechos mais longos parados
+(cap08 ISS/retenções, cap12 três cartões, cap17 linha do metal amarelo; `zooms_extra`).
+**Ilustrações:** as que faltavam (ilu15_estorno, ilu15_devolucao, ilu10_fiscal_operacional, ilu12_pacote) renderizadas pela fila, 0 piscada, folha de quadros vista (sem texto cortado, nada
+inventado). As antigas só mudaram de `at` (os respiros caíram antes das janelas; durações iguais), então ficaram como estavam.
+**Mix:** `t17_mix.py` e `t17_music_bed.py` trocados pelas versões em blocos/float32 da T16 (antigas em `*.antigo.py`): aula de 23:45, **-16,3 LUFS, pico -3,7 dBTP**.
+**Varredura final** (`varrer_final.py` 6 s): 32 paradas >= 6 s, todas com a voz explicando o que está na tela (formulário do MDF-e, janelas, tabelas); as 3 piores (25, 19,5 e 18 s nos
+caps 08, 12 e 17) caíram para 6 a 11 s com os zooms; ficam >= 15 s: cap01 16,5 s (a dica "quem precisa emitir depende da operação e do estado", tela do Transporte vazia; sem ilustração
+prevista), cap04 15 s (revisão do MDF-e, voz na contingência) e cap20 40 s (resumo falado sobre a lista com Rejeitado e Encerrado, que é o que a fala resume). Verde no canto: 25 quadros, todos
+selos "Autorizada"/"Pronta pra emitir"/botão do app, nenhum balão do WhatsApp. "Branco" >= 3 s: 6, todos formulários/tabelas brancas com zoom, nenhuma tela vazia.
+Números conferidos na tela (evals do robô): cap11 R$ 7.550,00; cap12 97.315,00 e "9 notas" (saldo 71.625,00 na tela); cap17 "-500 sem nota" e "+600 nota a mais"; cap18 "21 notas, 12 saída, 9 entrada".

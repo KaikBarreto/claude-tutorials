@@ -523,8 +523,9 @@ def cap02():
 def cap03():
     """Configurações do MDF-e: série 1, próximo 1; a ponte para a Frota; o percurso é ilustração (L4 a L6)."""
     c = Cap(3, start=(900, 440), setup=setup_em('/fiscal-ambiental/transporte/frota', aquece=['/fiscal-ambiental/transporte']))
-    c.mark(1)
-    c.click(SUBABA('Manifestos'), at=c.A(1, 'frota', 0.6), label='aba Manifestos')
+    c.steps.append({'do': 'mark', 'name': 'L1', 'at': 0})   # 03/12: a aba abre antes da primeira palavra (respiro de 1,3 s no começo)
+    # 03/12: a aba custa ~2,3 s e a fala chega em 'Configurações' pouco depois: a aba abre cedo (respiro de 1,3 s no começo da fala, pausas.py 03 0.0:1.3)
+    c.click(SUBABA('Manifestos'), at=0.2, label='aba Manifestos')
     c.waitfor(text='Nenhum MDF-e encontrado', timeout=15)
     c.click(BTN('Configurações do MDF-e'), at=c.A(1, 'Configurações', 0.8), label='Configurações do MDF-e')
     c.waitfor(text='Útil quando a empresa já emitiu MDF-e em outro sistema.', timeout=10)
@@ -1153,7 +1154,7 @@ def cap16():
     c.hover(SEL("main tbody tr:has-text('Estorno') td >> nth=-1"), 1.5, at=c.A(4, 'saldo', 0.9), label='coluna Depois do estorno')
     c.mark(5)
     c.click(BTN('Limpar filtros'), at=c.A(5, 'devolução?', 0.6), label='Limpar filtros')
-    c.click(SEL(f"{MATERIAIS} button", hasText='Cobre mel'), at=c.A(5, 'Fundição', 0.6), label='Materiais: Cobre mel')
+    c.click(SEL(f"{MATERIAIS} button", hasText='Cobre mel'), at=c.A(5, 'devolução?', -0.4), label='Materiais: Cobre mel')   # 03/12: o filtro custa ~3 s; respiro de 1,3 s depois de 'devolução?' (pausas.py 16 33.90:1.3)
     c.waitfor(target=LINHA('1253'), timeout=10)
     c.hover(LINHA('1253', 'td >> nth=1'), 0.8, at=c.A(5, 'quarenta', 0.6), label='NF-e 1253: devolução da Fundição')
     c.hover(LINHA('1253', "td:has-text('CFOP')"), 1.2, at=c.A(5, 'nota', 0.6), label='NF-e 1253, CFOP de devolução, +40 kg')
