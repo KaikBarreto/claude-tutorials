@@ -120,7 +120,8 @@ if partes:
 if "--unico" in argv and not SO_LEG:
     # a aula inteira num arquivo só que cabe no envio do chat (Kaik 30/10 17:03: "junte tudo num vídeo só"):
     # 720p (1280x720; 720x1280 se o vídeo for vertical), duas passadas no tamanho exato, AAC 80k, legendas embutidas (faixa mov_text, desligada por padrão)
-    alvo = os.path.join(ENT, f"{NOME} (720p).mp4"); A_KB = 80; pl = os.path.join(ENT, "_2pass")
+    # aula longa (30 min ou mais) no limite de 28 MiB: A_KB=64 devolve bitrate ao vídeo (T16, T17)
+    alvo = os.path.join(ENT, f"{NOME} (720p).mp4"); A_KB = int(os.environ.get("A_KB", "80")); pl = os.path.join(ENT, "_2pass")
     for frac in (0.965, 0.93, 0.89):
         vbr = int((MAXB * 8 * frac - A_KB * 1e3 * D) / D); tmpf = alvo + ".tmp.mp4"
         comum = ["-vf", f"scale={'720:1280' if v['height'] > v['width'] else '1280:720'}:flags=lanczos", "-c:v", "libx264", "-preset", "medium", "-b:v", str(vbr), "-g", "300",

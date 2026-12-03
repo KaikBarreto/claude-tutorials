@@ -45,5 +45,6 @@ ilustração, cartela); copia o vídeo e as legendas com o nome amigável em `ou
 vinhetas de capítulo indicadas (`--partes`, só se pedirem), com legendas no relógio de cada parte.
 Legenda corrigida depois? `--so-legendas` refaz as legendas da aula e das partes sem reencodar nada.
 Padrão: **um vídeo só, completo**. `--unico` (720p ≤ 29 MiB) e `--partes` existem só para um pedido explícito.
+No `--unico`, `A_KB=64` (padrão 80) devolve bitrate ao vídeo em aula de 25 min ou mais.
 `--refazer 3` reencoda só a parte 3 quando um capítulo daquela parte mudou.
 O arquivo completo vai direto no chat (em 30/10 passaram 187 MB); se um dia o envio recusar, salve numa pasta do computador da pessoa (sessão vinculada ao computador) ou outro canal que ela indicar.
