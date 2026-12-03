@@ -230,3 +230,32 @@ previsões `t16-capNN.prever.txt`, linha por capítulo em `_ens/_lote.txt`, apó
 - Atraso previsto (voz ESTIMADA, passos colados do rápido; mesmo perfil do 1.60.45 anterior): cap12 5,8 s (caixa do Marcos), cap13 5,3 s (Incluir),
   cap11 4,3 s (Soma das parcelas), cap14 3,0 s, cap22 2,0 s, cap24 1,7 s, cap15/17/18/20/16 ~1,0 a 1,6 s. Nada novo; medir de novo com a voz real.
 - Nenhuma fala da T16 mudou; nenhuma proposta nova.
+
+## 02/12 · fechamento
+Voz real 1.60.45 (25 MP3, `proc_1.60.45.log` sem palavra trocada: as fracas são DANFE/NF-e/"reais" do reconhecedor). Gravação final no 1.60.45
+(8081 + `APP_ORIGIN`, instância 54316, `FAKE_NOW` 2026-11-10T08:30-03:00, senha aleatória só no ambiente), edição em `$TUT_HOME/t16/edit/`.
+
+**Robô com a voz real** (`gerar.py` + `prever.py`; antes/depois em `T16_*` do scratchpad):
+- Respiros (`pausas.py`, originais em `narracao/emendas/capNN.orig.json`): cap05 33,29:1,4 54,18:1,2; cap09 77,95:0,6; cap11 76,06:1,4 88,404:4,6;
+  cap12 68,78:3,0; cap13 29,95:5,4; cap14 2,40:3,5 62,25:4,4 64,58:2,6 74,6:0,6; cap15 25,2:1,0 47,076:1,9 99,4:2,4; cap17 42,865:1,3 92,596:2,3;
+  cap18 65,716:2,1; cap20 51,85:3,4; cap22 25,40:2,7; cap23 30,5:1,0; cap24 17,95:3,4 35,40:2,0. Os da espera da SEFAZ (12, 15, 17, 18) ficam
+  antes do "Pronto"; os do robô ocupado (11, 13, 14, 24) ganham `acelera` 2x na edição (`edit/out/ajustes.json`).
+- `gerar.py`: a âncora do primeiro passo de cada cadeia lenta passou para o FIM da linha anterior (`c.W(..., fim=True)`), para a cadeia correr
+  dentro do respiro em vez de andar com ele (caps 05, 11, 13, 14, 15, 20, 22, 24); cap12 `noScroll` no "fecha o calendário (clique fora)" (o título
+  é mais largo que a janela e o `ensureVisible` rolava à toa ~6,5 s: telemetria do ensaio); cap09 o "Desconto geral" estava preso ao 1º
+  "desconto" da linha (o do item): agora no "botão".
+- Gravação (`rec/t16/t16_final.sh` + `t16_final_lote.sh`, `final.log`): 25 de 25 com 0 passo falho, 0 SEM ALVO, 45 conferências tela x fala
+  com 0 DIFERENTE. Regravados: cap11 (A prazo/Boleto/Adicionar parcela 1,62 s), cap05 (1,77) e cap20 (1,54), com respiro e âncora novos;
+  o cap04 passou na 2ª tentativa. Atraso de gesto (marcas fora) < 0,8 s em 20; resíduo em frase sem vão de silêncio: cap05 1,11 (o resto em
+  Qualquer), cap14 0,87 (Descartar), cap16 1,05 (Carta de Correção de novo), cap20 1,17 (Emitido por), cap24 1,78 (recapitulação, hovers na lista).
+
+**Ilustrações v3** (`T16/cenas_v3/cena.html` e `comprovante.html`; `cenas/ilustracoes.json` com 11 janelas; auditoria `--larg 1422` aprovada;
+render `edit/ilus_t16.sh` pela fila, `out/ilus/`): ilu00_abertura (do certificado à nota autorizada; Recicla Vale e Fundição; a carga só sai com a
+NF-e), ilu02_assina_ordem (quem assina a nota, e a ordem das etapas), ilu08_cota (o que conta e a barra âmbar/vermelho/+5/cadeado),
+ilu11b_origem_imposto, ilu15b_rejeitada, ilu15c_recusas, ilu16b_prazo, ilu18b_diferenca, ilu13_inutilizar (todas no escuro);
+ilu20_notinha_danfe (papéis reais lado a lado: a Notinha do app, PDF da gravação final, e a DANFE de demonstração v2 `t16/papel/`, dados
+fictícios) e ilu24b_danfe_pdf. Saíram (a tela mostra, ideia repetida ou 3D pesado): ilu00_carga, ilu01, ilu02_assina, ilu03, ilu04, ilu05,
+ilu06, ilu07, ilu09, ilu10, ilu11_consolida, ilu12, ilu14b, ilu14_danfe_xml, ilu15_recebida, ilu16_manifestar, ilu17b, ilu17c, ilu17_casamento;
+ilu20b e ilu20c viraram uma janela só (as janelas se encostavam). Piscadas: 0 em 10; ilu15c com 10 pequenas (0,4 a 2,5% da tela, deriva da
+câmera sobre o vidro), nada some no olho. Zooms tirados por cair na ilustração: cap02 "1 Certificado digital · primeira etapa" (a cena mostra) e
+cap20 "o menu da 1250". cap04: zoom aberto (escala 1,3) no "Importar dados", que ficava na borda (`auditar_camera` 0 problema em todos).

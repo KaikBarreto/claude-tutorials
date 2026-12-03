@@ -7,6 +7,8 @@
                                                    A Fundição Bandeira do Vale compra cobre dela toda semana. E a carga só sai do pátio com a nota ..."
        cap02 · assinaOrdem ilu02_assina_ordem     "É o certificado digital que assina a nota ... chega na SEFAZ." e, descendo, "Por isso o certificado é a primeira
                                                    etapa. Depois vêm os dados da empresa, e por último os impostos." (duas estações, a câmera desce de uma à outra)
+       cap06 · sequencia   ilu06_sequencia        "Toda nota tem uma série e um número. ... a última foi a mil duzentos e quarenta e oito, então a numeração precisa continuar dali."
+       cap10 · liquido     ilu10_liquido          "A balança marcou quinhentos e seis, mas seis quilos foram de tara e impureza. A nota leva sempre o peso líquido ..."
        cap08 · cota        ilu08_cota             "Toda nota que você emite conta ... Aí é subir de nível, e vale na hora." (o que conta; a barra: âmbar, vermelho, +5, cadeado)
        cap11 · origem      ilu11b_origem_imposto  "É assim que a nota se monta: o cenário muda só o que ele diz, o cadastro do cliente entra com a parte dele,
                                                    e o resto vem do padrão. Se algum código parecer estranho, quem confirma é o contador."
@@ -20,11 +22,11 @@
      Ícones lucide usados: 'shield-check' 'building-2' 'percent' 'sliders-horizontal' 'user-check' 'layers' 'file-text' 'user' 'file-x' 'circle-x'
      'hash' 'ban' 'refresh-cw' 'badge-check' 'clock' 'hourglass' 'lock' 'undo-2' 'handshake' 'file-check' 'file-plus'
      'building' 'file-key' 'cloud-off' 'send' 'check' 'circle-alert' 'key-round' 'list-checks' 'factory' 'truck' 'landmark' 'gauge' 'briefcase'
-     'recycle' 'inbox' 'circle-arrow-up' 'plus'
+     'recycle' 'inbox' 'circle-arrow-up' 'plus' 'scale' 'list-ordered'
      Auditoria: auditar.cjs --aula planejamento/ecoflix/T16 --larg 1422 -->
 </head><body>
 <script type="module">
-import { pr, eo, W, ic, vis, pulso, titulo, posTitulo, GL, camera, cena, clima, lugar, htmlChip, htmlCartao, htmlFluxo, fluxo, enquadraRet, uneRet }
+import { pr, eo, W, ic, vis, pulso, titulo, posTitulo, GL, camera, cena, clima, lugar, htmlChip, htmlCartao, htmlOp, htmlFluxo, fluxo, enquadraRet, uneRet }
   from '../../../../perfis/ecoflix/cenas_v3/motor.js';
 import { mundoEscuro } from '../../../../perfis/ecoflix/cenas_v3/fundo.js';
 import { htmlFluxoCartoes, fluxoCartoes, parte } from '../../../../perfis/ecoflix/cenas_v3/dados/fluxoCartoes.js';
@@ -88,6 +90,51 @@ function assinaOrdem() {
     abre(); posTitulo(tit1, t, t0 - .9, t0 - .45, tPo - .4); posTitulo(tit2, t, tPo + .35, tPo + .7);
     fluxoCartoes(a.e, t, tCe - .5, 1e9, { tempos: [tCe - .1, tAs - .1, tSz - .45] }); pulso(parte(a.e, 0), t, tEm, .04, .8); um(sm, t, tSem);
     fluxoCartoes(f.e, t, tC2 - .5, 1e9, { tempos: [tC2 - .1, tE2 - .1, tIm - .1] }); pulso(parte(f.e, 0), t, tPr, .04, .8);
+  };
+}
+
+// =====================================================================================================================
+// cap06, linhas 0 e 1 · toda nota tem série e número (a série é a sequência, o número sobe de um em um); quem já emite continua a sequência: a
+// Recicla Vale usa a série 1 e a última foi a 1248, então a próxima é a 1249.
+function sequencia() {
+  const t0 = W(0, 'toda'), tSe = W(0, 'serie'), tNu = W(0, 'numero', 2), tSo = W(0, 'sobe'), tQu = W(1, 'quem'), tS1 = W(1, 'serie'), tUl = W(1, 'ultima'),
+    tOi = W(1, 'oito'), tCo = W(1, 'continuar'), tfim = W(1, 'dali', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const f = X(htmlFluxoCartoes({ cartoes: [['file-check', 'Nº 1248', 'a última nota', 'n'], ['file-plus', 'Nº 1249', 'a numeração continua daqui', 'res']], cw: 260 }), 0, 70);
+  const xc = -f.w / 2 + (f.w - 74) / 4;   // o centro do 1º cartão da fileira de baixo: os de cima ficam na mesma coluna
+  const se = X(cartaoP('list-ordered', 'Série', 'a sequência', 'n', (f.w - 74) / 2), xc, -140), nu = X(cartaoP('hash', 'Número', 'sobe de um em um', 'n', (f.w - 74) / 2), -xc, -140);
+  const s1 = chip(X, 'list-ordered', 'Série 1 da Recicla Vale', 0, -30, 'n');
+  const tit = titulo('Numeração', 'A sequência continua', 'escuro');
+  const S = enquadraRet(EIXO, uneRet(se.ret(), nu.ret(), s1.ret(), f.ret()), { az: -.02, max: 1.4 / EE, margem: 84 });
+  camera([[t0 - 3, S], [tQu, deriva(S, .985, .03), 'lin'], [tfim + 2.5, deriva(S, .97, -.015), 'lin']]);
+  return t => {
+    abre(); posTitulo(tit, t, t0 - .9, t0 - .45);
+    um(se, t, tSe); um(nu, t, tNu); pulso(parte(nu.e, 0), t, tSo, .04, .8); um(s1, t, tS1);
+    fluxoCartoes(f.e, t, tUl - .5, 1e9, { tempos: [tUl - .1, tCo - .1] }); pulso(parte(f.e, 0), t, tOi, .04, .8);
+  };
+}
+
+// =====================================================================================================================
+// cap10, linhas 3 a 5 · bruto, tara e impureza, líquido: a balança marcou 506 kg, 6 kg foram de tara e impureza, a nota leva os 500 kg;
+// 500 kg de cobre mel a R$ 47,90 = R$ 23.950,00; no fim, o ticket é o bruto e a nota é o líquido.
+function liquido() {
+  const t0 = W(3, 'balanca'), tMa = W(3, 'marcou'), tTa = W(3, 'tara'), tLi = W(4, 'liquido'), tCo = W(4, 'cobre'), tVi = W(4, 'vinte'),
+    tTi = W(5, 'ticket'), tBr = W(5, 'bruto'), tfim = W(5, 'liquido', 1, 'e');
+  const { EIXO, E, X } = mundo(); E.fundo(0, 0, { aneis: false });
+  const CW = 260, DX = 330, Y1 = -120;
+  const br = X(htmlCartao('scale', 'Peso bruto', 'a balança marcou', '506 kg', { w: CW, h: 132, fn: 34 }), -DX, Y1);
+  const ta = X(htmlCartao('weight', 'Tara e impureza', 'saem do peso', '6 kg', { w: CW, h: 132, fn: 34 }), 0, Y1);
+  const li = X(htmlCartao('scale', 'Peso líquido', 'vai pra nota', '500 kg', { w: CW, h: 132, fn: 34, res: true }), DX, Y1);
+  const o1 = X(htmlOp('−'), -DX / 2, Y1), o2 = X(htmlOp('='), DX / 2, Y1);
+  const nf = X(htmlCartao('file-text', 'NF-e · Cobre mel', '500 kg × R$ 47,90', 'R$ 23.950,00', { w: 400, h: 132, fn: 34, res: true }), 0, 80);
+  const tk = chip(X, 'scale', 'O ticket mostra o bruto; a nota leva o líquido', 0, 200, 'n');
+  const tit = titulo('Peso da nota', 'Bruto, tara e líquido', 'escuro');
+  const S = enquadraRet(EIXO, uneRet(br.ret(), ta.ret(), li.ret(), nf.ret(), tk.ret()), { az: -.02, max: 1.4 / EE, margem: 84 });
+  camera([[t0 - 3, S], [tCo, deriva(S, .985, .03), 'lin'], [tfim + 2.5, deriva(S, .97, -.015), 'lin']]);
+  return t => {
+    abre(); posTitulo(tit, t, t0 - .9, t0 - .45);
+    um(br, t, tMa); um(o1, t, tTa - .2); um(ta, t, tTa); um(o2, t, tLi - .2); um(li, t, tLi); pulso(li.e.querySelector('.num'), t, tLi + .3, .05, .7);
+    um(nf, t, tCo); pulso(nf.e.querySelector('.num'), t, tVi, .05, .8); um(tk, t, tTi); pulso(br.e.querySelector('.num'), t, tBr, .05, .7);
   };
 }
 
@@ -251,6 +298,6 @@ function inutilizar() {
   };
 }
 
-const CAPS = { 0: abertura, 2: assinaOrdem, 8: cota, 11: origem, 15: sefaz, 16: prazo, 18: diferenca, 19: inutilizar };
+const CAPS = { 0: abertura, 2: assinaOrdem, 6: sequencia, 8: cota, 10: liquido, 11: origem, 15: sefaz, 16: prazo, 18: diferenca, 19: inutilizar };
 cena(d => CAPS[d.cap](d), { fov: 26 });
 </script></body></html>
